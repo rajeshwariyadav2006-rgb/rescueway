@@ -1,0 +1,266 @@
+{
+  "description": "GPS misclassification confusion analysis",
+  "n_seeds": 3,
+  "misclass_probs": [
+    0.0,
+    0.3
+  ],
+  "controllers": [
+    "dqn",
+    "rule_based"
+  ],
+  "results": {
+    "0.0": {
+      "dqn": {
+        "total_emergency_steps": 80,
+        "misclassified_count": 0,
+        "misclassification_rate": 0.0,
+        "correct_action_count": 1,
+        "correct_action_rate": 1.2,
+        "followed_gps_report": 1,
+        "followed_gps_rate": 1.2,
+        "action_confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            32,
+            0,
+            0
+          ],
+          [
+            23,
+            0,
+            8,
+            0
+          ]
+        ],
+        "gps_report_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            31
+          ]
+        ]
+      },
+      "rule_based": {
+        "total_emergency_steps": 80,
+        "misclassified_count": 0,
+        "misclassification_rate": 0.0,
+        "correct_action_count": 80,
+        "correct_action_rate": 100.0,
+        "followed_gps_report": 80,
+        "followed_gps_rate": 100.0,
+        "action_confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            31
+          ]
+        ],
+        "gps_report_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            31
+          ]
+        ]
+      }
+    },
+    "0.3": {
+      "dqn": {
+        "total_emergency_steps": 80,
+        "misclassified_count": 29,
+        "misclassification_rate": 36.2,
+        "correct_action_count": 1,
+        "correct_action_rate": 1.2,
+        "followed_gps_report": 1,
+        "followed_gps_rate": 1.2,
+        "action_confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            30,
+            0,
+            0
+          ],
+          [
+            2,
+            18,
+            11,
+            0
+          ]
+        ],
+        "gps_report_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            29,
+            2
+          ]
+        ]
+      },
+      "rule_based": {
+        "total_emergency_steps": 80,
+        "misclassified_count": 29,
+        "misclassification_rate": 36.2,
+        "correct_action_count": 51,
+        "correct_action_rate": 63.7,
+        "followed_gps_report": 80,
+        "followed_gps_rate": 100.0,
+        "action_confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            29,
+            2
+          ]
+        ],
+        "gps_report_matrix": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            29,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "matrix_legend": {
+    "action_confusion_matrix": "Rows = true ambulance zone (1-4), Cols = zone the controller chose to green (1-4)",
+    "gps_report_matrix": "Rows = true ambulance zone (1-4), Cols = zone GPS reported (1-4)"
+  }
+}

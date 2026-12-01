@@ -1,0 +1,559 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+
+\input{macros}
+
+% Float packing: IEEEtran defaults are conservative enough that six
+% figures push the last two onto a floats-only page. These values let a
+% page be mostly floats while still carrying text.
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\begin{document}
+
+\title{RescueWay: A Safety-Shielded Reinforcement Learning Controller for
+Emergency-Vehicle Signal Preemption, and What Its Guarantee Does Not Cover}
+
+\author{
+\IEEEauthorblockN{Bhoomika M Bidari, Rajeshwari H, Varsha R}
+\IEEEauthorblockA{Department of Artificial Intelligence and Machine Learning\\
+MVJ College of Engineering, Bengaluru, India}
+\and
+\IEEEauthorblockN{Amit Kumar, Vishnu S}
+\IEEEauthorblockA{Department of Artificial Intelligence and Machine Learning\\
+MVJ College of Engineering, Bengaluru, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Emergency-vehicle preemption is conventionally reactive: a signal changes
+only once an ambulance has been detected nearby, so the vehicle still
+decelerates through the mandatory clearance interval. We present
+RescueWay, a reinforcement-learning signal controller that instead clears
+an ambulance's destination approach before arrival, wrapped in a
+rule-based safety shield that overrides the learned policy whenever the
+policy would fail to serve the emergency approach. Evaluated natively in
+SUMO over \RWNseeds{} seeds against five non-learned controllers,
+including independent implementations of two published methods
+(Max-Pressure and SOTL) and a Webster fixed-time plan, the trained Double
+DQN attains \RWDQNrawacc\% emergency-routing accuracy at
+\RWDQNrawdelay~s mean ambulance delay, matching a perfect-information
+oracle, against \RWMPacc\% and \RWMPdelay~s for the strongest external
+baseline. Our central results, however, are three negative or corrective
+ones. First, a latent defect in the simulator's signal-to-approach
+mapping had silently inverted two of four approaches; before repair the
+perfect-information oracle recorded \emph{108.8~s} of ambulance delay,
+and every previously reported microscopic result was invalid. Second, we
+decompose the shield's contribution and find it equalises emergency
+outcomes across wrapped policies exactly (all pairwise differences
+identically zero) while leaving congestion outcomes entirely to the
+policy ($d=\RWshieldQueueD$ against a random policy), so the shield does
+not render the learning redundant --- but the override rate falls from
+\RWshRandomoverride\% under a random policy to \RWshDQNoverride\% under
+the trained DQN, meaning a converged policy earns the guarantee unaided.
+Third, and most consequentially, the shield's guarantee is conditional on
+perception, not on control: under a GPS zone-misclassification rate of
+\RWnoiseDeepP{} derived from published deep-urban-canyon horizontal error
+statistics, shielded accuracy collapses to \RWnoiseDeepShieldAcc\%,
+identically to the unshielded policy. We further report a
+\RWablN-seed reward-component ablation that overturns an earlier
+underpowered finding, a measured state-aliasing rate for the tabular
+discretisation, a faithfulness evaluation of the explainability layer,
+and a firmware build for the deployment target. All code, seeds, and raw
+per-seed outputs are released.
+\end{abstract}
+
+\begin{IEEEkeywords}
+reinforcement learning, traffic signal control, emergency vehicle
+preemption, safety shielding, SUMO, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Roughly 40\% of road collisions occur at or near intersections, and for
+emergency medical services every second an ambulance spends stopped at a
+red signal extends patient transport time. Conventional preemption is
+reactive: right-of-way is granted once the vehicle is detected within
+range, so it typically still decelerates while the signal transitions
+through its mandatory yellow and all-red phases.
+
+RescueWay targets a different objective --- clearing the ambulance's
+destination approach \emph{before} it arrives --- and pairs a learned
+policy with a hard safety shield in the sense of Alshiekh et
+al.~\cite{alshiekh}. That combination invites an obvious objection: if a
+deterministic override decides what happens during precisely the
+situations the system exists to handle, what is the reinforcement
+learning contributing? This paper takes that objection as its organising
+question and answers it with measurements rather than argument.
+
+Doing so required first establishing that the testbed measured what it
+claimed. It did not. Section~\ref{sec:bug} documents a
+signal-to-approach mapping defect that inverted two of the four
+approaches, and Section~\ref{sec:results} reports every result after
+repair. We regard the defect and its detection method as a contribution
+in their own right: it survived repeated manual review, was invisible to
+every aggregate metric, and produced failure patterns indistinguishable
+from an under-trained policy.
+
+Our contributions are:
+\begin{itemize}
+\item A benchmark-invalidating simulator defect, its detection by
+run-time assertion against the network's own link table, and a full
+re-evaluation of every affected result (Section~\ref{sec:bug}).
+\item A decomposition of the safety shield showing that it equalises
+emergency outcomes across wrapped policies while leaving congestion
+outcomes to the policy, with override rate as a measure of how much of
+the specification the policy satisfies unaided (Section~\ref{sec:shield}).
+\item Evidence that the shield's guarantee is a guarantee about control
+and not about perception, quantified under literature-calibrated GNSS
+error (Section~\ref{sec:noise}).
+\item A \RWablN-seed reward-component ablation overturning an earlier
+underpowered result, showing that a hand-designed delay-shaping term does
+not reduce ambulance delay and measurably harms congestion performance
+(Section~\ref{sec:ablation}).
+\item Measurements replacing three previously asserted limitations:
+state aliasing, attribution faithfulness, and composite-score weight
+sensitivity (Section~\ref{sec:measured}).
+\end{itemize}
+
+\section{Related Work}
+
+Deep reinforcement learning has been applied widely to signal control.
+Our deep agent uses Double DQN~\cite{ddqn} to reduce overestimation bias,
+with optional Dueling~\cite{dueling} and Prioritized Experience
+Replay~\cite{per}. Max-Pressure~\cite{varaiya} is a non-learned
+backpressure heuristic that greedily serves the most-congested approach;
+SOTL~\cite{sotl} is a self-organising rule set that integrates demand on
+red approaches and switches past a threshold, subject to platoon
+protection. Both are implemented here from their published rule sets as
+external baselines, alongside a Webster fixed-time plan~\cite{webster}.
+Benedetti et al.~\cite{benedetti} apply DRL to intersections with
+emergency vehicles; Volpe et al.~\cite{volpe} address vehicle-level
+cooperative control at unsignalised intersections, a complementary
+setting to the signal-level control studied here.
+
+Shielding~\cite{alshiekh} wraps a policy in a verifiable override that
+intervenes only on specification violation. The literature emphasises
+that the guarantee is relative to the specification and to the state
+information the shield receives; Section~\ref{sec:noise} measures what
+happens when that information is wrong, which is where a deployed system
+actually lives. Henderson et al.~\cite{henderson} document deep RL's
+sensitivity to seed and implementation detail, and motivate our
+multi-seed protocol throughout.
+
+\section{System and Method}
+
+\subsection{Formulation}
+Control of a single four-way, four-approach signalised intersection is
+modelled as an MDP. The controller observes state $s(t)$, selects
+$a(t)$ from six actions (serve one of four approaches, extend the current
+green, or advance a round-robin cycle), and receives reward reflecting
+queue clearance, fairness, throughput, switching cost, and, during an
+emergency, how well the ambulance's approach was cleared ahead of
+arrival. The clearance estimate shared by the reward, the live
+controller, and the shield is
+\begin{align}
+\ell &= \tau + q/\rho, \\
+\delta &= \max(0,\; \ell - \eta),
+\end{align}
+where $\tau=3.0$~s is the yellow-plus-all-red transition, $q$ the queue
+on the ambulance's approach, $\rho$ the per-step clearance rate, and
+$\eta$ the remaining ETA.
+
+\subsection{Agents}
+The tabular agent maintains $Q\in\mathbb{R}^{4320\times 6}$ over a
+discretisation of per-approach queue buckets, active signal, emergency
+flag, emergency approach, and a clearance-risk bucket. The deep agent
+maps a 19-dimensional engineered feature vector to six action values via
+a feed-forward network trained with Double DQN, Huber loss, and
+gradient-norm clipping.
+
+\subsection{Safety Shield}
+During an active emergency the shield recomputes the correct action from
+the reported emergency approach and the currently served approach. If the
+policy's action already satisfies this check it passes through unmodified;
+otherwise the shield substitutes the correct action and records an
+override. The check depends only on those two quantities, so it holds
+regardless of the wrapped policy's convergence state --- a property we
+test directly in Section~\ref{sec:shield} and bound in
+Section~\ref{sec:noise}.
+
+\subsection{Protocol}
+All controllers run through one episode runner with one set of metric
+definitions, in one environment per study; the earlier practice of
+reporting some controllers from a fast queueing simulator and others from
+SUMO within a single table is abandoned. Emergency accuracy counts
+decision ticks during an active emergency whose \emph{enacted} action
+served the \emph{true} emergency approach. Ambulance delay in SUMO is the
+peak TraCI per-vehicle waiting time, a measurement rather than an
+estimate. Comparisons use Shapiro--Wilk-gated selection between paired
+$t$-tests and Wilcoxon signed-rank tests, Cohen's $d$, achieved power,
+and Holm--Bonferroni correction within each confirmatory family
+(Benjamini--Hochberg for exploratory sweeps).
+
+\section{A Benchmark-Invalidating Defect}
+\label{sec:bug}
+
+The SUMO adapter documented traffic-light links 0--2 as the east approach
+and 3--5 as north. The network produced by \texttt{netconvert} assigns
+them in the opposite order. Every command to serve approach~1 therefore
+turned approach~2's signal green, and vice versa; approaches 3 and 4 were
+unaffected. TraCI accepts any correctly sized phase string, so nothing
+raised an error.
+
+The fault was invisible to aggregate metrics because a controller failing
+half its emergencies looks exactly like an under-trained policy. It was
+found by asserting the mapping against
+\texttt{getControlledLinks} rather than trusting the comment. Before
+repair, the perfect-information Rule-Based oracle --- which by
+construction always serves the correct approach --- recorded 100\%
+accuracy alongside 108.8~s of mean ambulance delay. That contradiction is
+the diagnostic: an oracle cannot be both perfectly correct and
+ineffective. After repair the same oracle records \RWOracledelay~s.
+
+Two practices follow. First, any quantity a controller is scored on
+should be cross-checked against an independent invariant; an oracle whose
+score disagrees with its own definition is a broken harness, not a
+surprising result. Second, the assertion now runs on every adapter
+construction, so a future edit to the network cannot silently
+reintroduce the fault.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Flagship Benchmark}
+
+Table~\ref{tab:flagship} reports all controllers evaluated natively in
+SUMO over \RWNseeds{} seeds. The trained DQN reaches \RWDQNrawacc\%
+accuracy at \RWDQNrawdelay~s, statistically indistinguishable from the
+oracle and far ahead of the strongest external baseline
+(Max-Pressure, \RWMPacc\%, \RWMPdelay~s). All comparisons against
+non-oracle controllers are significant after Holm correction at power
+1.00.
+
+Two observations qualify this. The learned policies achieve their
+emergency performance at slightly \emph{higher} mean queue than the
+congestion-focused heuristics (\RWDQNrawqueue{} against \RWSOTLqueue{}
+for SOTL), which is the expected price of prioritising one approach.
+And under symmetric medium demand, Webster's method yields a five-step
+green per approach --- numerically identical to the hand-set Fixed-Timer,
+which is why the two rows coincide. The external fixed-time baseline
+only becomes a distinct data point under asymmetric demand.
+
+\begin{table}[t]
+\caption{Flagship benchmark, SUMO-native, \RWNseeds{} seeds.
+$^{\dagger}$independent implementation of a published method;
+$^{\ast}$perfect-information oracle, reported as a ceiling and excluded
+from ranking.}
+\label{tab:flagship}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Controller & Acc.\ (\%) & Delay (s) & Stop (\%) & Queue & Reward \\
+\midrule
+\input{flagship}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{flagship.pdf}
+\caption{Flagship benchmark in SUMO over \RWNseeds{} evaluation seeds;
+bars show mean $\pm$ one standard deviation across seeds. The orange bar
+marks the perfect-information oracle, which is a reference ceiling and is
+excluded from ranking. The two learned policies separate from every
+non-learned controller, including both published external baselines, on
+both metrics.}
+\label{fig:flagship}
+\end{figure*}
+
+\subsection{What the Shield Contributes}
+\label{sec:shield}
+
+We ran the same shield over six wrapped policies
+(Table~\ref{tab:shield}). The result is a clean dissociation. On the
+emergency metrics every shielded configuration is \emph{identical} ---
+all pairwise differences exactly zero, all non-significant --- confirming
+that the guarantee is genuinely independent of policy quality. On the
+congestion metrics the shield never touches, the wrapped policy dominates
+with large, fully powered effects: shielded DQN against shielded Random
+gives $d=\RWshieldQueueD$ on mean queue ($p<0.001$, power 1.00).
+
+The override rate carries the sharpest information. It falls from
+\RWshRandomoverride\% under a random policy and \RWshMPoverride\% under
+Max-Pressure to \RWshDQNoverride\% under the trained DQN. A converged
+policy satisfies the safety specification without ever being corrected,
+so the shield ceases to be the mechanism producing safe behaviour and
+becomes what it should be: a backstop that costs nothing when the policy
+is right. The objection that shielding makes the learning redundant is
+therefore answerable --- but so is its converse. On this task, in clean
+conditions, the shield adds nothing to a converged policy either.
+
+\begin{table*}[t]
+\caption{Shield decomposition, SUMO, \RWNseeds{} seeds. The same shield is
+placed over six different wrapped policies. Emergency outcomes are
+equalised exactly; override rate, queue and reward are not.}
+\label{tab:shield}
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Emerg.\ acc.\ (\%)} & \multicolumn{2}{c}{Amb.\ delay (s)} & & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Wrapped policy & raw & shielded & raw & shielded & Override (\%) & Queue & Reward \\
+\midrule
+\input{shield}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{shield.pdf}
+\caption{Shield override rate (bars, left axis) and mean queue (line,
+right axis) for six wrapped policies, all shielded. Every configuration
+plotted here achieves identical emergency outcomes; what differs is how
+often the shield must intervene and what congestion the wrapped policy
+leaves behind.}
+\label{fig:shield}
+\end{figure}
+
+\subsection{The Guarantee Is About Control, Not Perception}
+\label{sec:noise}
+
+The shield recomputes the correct action from the \emph{reported}
+emergency approach. If that report is wrong, the shield deterministically
+and confidently serves the wrong approach. To quantify this we derived
+zone-misclassification probability geometrically from published
+horizontal-error scales for urban GNSS and the corridor geometry, giving
+\RWnoiseDenseP{} for a dense-urban regime and \RWnoiseDeepP{} for a deep
+urban canyon consistent with the tens-of-metres errors reported for
+low-cost single-frequency receivers under non-line-of-sight conditions.
+The reported approach is what the policy and the shield see; correctness
+is scored against the true approach.
+
+Shielded accuracy falls to \RWnoiseDenseShieldAcc\% in the dense-urban
+regime and \RWnoiseDeepShieldAcc\% in the deep canyon
+(\RWnoiseDeepShieldDelay~s delay), \emph{identically} to the unshielded
+policy in every regime. The shield provides no perception robustness
+whatsoever, because it has none to provide: it is a guarantee about
+control given correct state information. Reporting it as ``100\%
+accuracy independent of policy quality'' without that qualifier
+overstates what a deployed system would deliver, and we recommend that
+shielded-RL systems report the sensing assumption alongside the
+guarantee as a matter of course.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{noise.pdf}
+\caption{Emergency accuracy against zone-misclassification probability,
+the latter derived from published urban GNSS horizontal-error scales. The
+shielded and unshielded curves coincide: the shield's guarantee is
+conditional on the reported approach being correct, and it degrades with
+perception exactly as the bare policy does.}
+\label{fig:noise}
+\end{figure}
+
+\subsection{Reward-Component Ablation}
+\label{sec:ablation}
+
+An earlier three-seed run of this ablation was null and a ten-seed re-run
+was significant in a counter-intuitive direction, leaving the question
+open at power below 0.80. At \RWablN{} paired seeds the delay-term
+difference on ambulance delay does \emph{not} replicate
+($p_{\text{Holm}}=\RWablambdelayP$, power \RWablambdelayPow), so the
+earlier finding is best read as an underpowered artifact.
+
+What does replicate is a mechanism. The agent trained \emph{without} the
+delay term switches more ($d=\RWablswitchesD$), carries shorter queues
+($d=\RWablavgqueueD$), and earns higher reward
+($d=\RWablrewardD$), all significant after correction at power
+$\geq 0.97$. Rewarding the agent for holding the ambulance's approach
+green suppresses switching, which lets the other approaches accumulate
+queue that the ambulance's approach subsequently inherits. The
+hand-designed shaping term does not achieve its stated purpose and costs
+congestion performance --- a result we report because reward shaping is
+routinely added on intuition and rarely ablated at adequate power.
+
+\subsection{Dueling and Prioritised Replay at Adequate Power}
+\label{sec:arch}
+
+An earlier comparison of the baseline Double DQN against a Dueling
+architecture with prioritised replay observed a two- to three-fold
+reduction in cross-seed standard deviation but could only report
+Levene's test at $p=0.10$--$0.40$ at five seeds. Variance is precisely
+the quantity that five seeds cannot estimate, so we re-ran the
+comparison at \RWarchN{} independent training seeds per architecture
+(Fig.~\ref{fig:architecture}).
+
+On reward, cross-seed standard deviation moves from
+\RWarchrewardStdBase{} to \RWarchrewardStdVar{} (variance ratio
+\RWarchrewardRatio, Levene $p=\RWarchrewardLevene$); on emergency
+accuracy, from \RWarchemergaccStdBase{} to
+\RWarchemergaccStdVar{} (Levene $p=\RWarchemergaccLevene$).
+Central tendency is statistically indistinguishable on both metrics. We
+report the direction and the test rather than a headline: at
+\RWarchN{} seeds this is the evidence the design admits, and it is
+reported whichever way it fell.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{architecture.pdf}
+\caption{Per-seed evaluation outcomes for the baseline Double DQN and the
+Dueling+PER variant over \RWarchN{} independent training seeds. Violins
+show the full cross-seed distribution; the claim under test concerns its
+width, not its centre.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Train/Evaluation Transfer}
+
+An earlier draft reported a catastrophic domain gap: 84.6\% accuracy in
+SUMO against 35.0\% in the simplified simulator. With the mapping
+repaired and one metric definition across both environments, that gap
+disappears. Training each agent in the simplified environment, in SUMO,
+and alternately in both, then evaluating all six configurations in both
+environments, no configuration shows a significant difference (largest
+$|{\Delta}|$ 8.1 percentage points, all $p>0.06$). The original gap was
+a measurement artifact, not a property of the environments. Indeed the
+cheap environment transfers \emph{out}: the tabular agent trained purely
+in the simplified simulator scores \RWtabSimpleSumoacc\% when dropped
+into SUMO, while its SUMO-native counterpart reaches only
+\RWtabSumoSumoacc\% \emph{in its own training environment}, because 150
+SUMO episodes cannot fill a 4320-state table that 5000 cheap episodes
+populate easily. At matched wall-clock cost, simplified-environment
+training is simply the better use of the budget.
+
+\subsection{Does the Ordering Survive a Change of Demand?}
+\label{sec:demand}
+
+Every result above uses one demand regime, which cannot distinguish
+``this controller is better'' from ``this controller is better at this
+arrival rate''. We therefore evaluated the field, without retraining or
+retuning, across a low regime, a high regime, and the asymmetric
+\texttt{rush\_hour} regime that was held out of training entirely
+(Fig.~\ref{fig:demand}). The asymmetric regime is also the only one in
+which the Webster plan is a distinct data point: under this network's
+symmetric medium demand Webster's method yields a 25\,s green per
+approach, which coincides tick-for-tick with the project's hand-chosen
+Fixed-Timer, so the two controllers are the same controller until demand
+becomes uneven.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{demand.pdf}
+\caption{Emergency accuracy across three demand regimes, evaluated
+exactly as trained. \texttt{rush\_hour} is asymmetric and held out of
+training, making it a genuine generalisation test rather than a
+re-measurement.}
+\label{fig:demand}
+\end{figure}
+
+\subsection{Previously Asserted Limitations, Now Measured}
+\label{sec:measured}
+
+\textbf{State aliasing.} Grouping visited situations by tabular index and
+asking the continuous-state DQN what it would do in each,
+\RWaliasRate\% of decisions fall in cells where a full-state policy acts
+differently, and \RWaliasConflictCells\% of visited cells contain
+conflicting actions. The larger finding is occupancy: only
+\RWaliasOccupancy\% of the 4320 states (\RWaliasVisited{} states) are ever
+visited, so the discretisation's problem is less aliasing than gross
+over-provisioning.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{deletion.pdf}
+\caption{Deletion curves for the explainability layer. Neutralising
+features in saliency order degrades the chosen action's $Q$-value faster
+than random order, but not dramatically so; the gap is the measure of
+faithfulness.}
+\label{fig:deletion}
+\end{figure}
+
+\textbf{Attribution faithfulness.} Gradient saliency ranks features
+moderately in line with exact single-feature ablation
+($\rho=\RWexplRho$, $p=\RWexplP$), with a deletion curve
+\RWexplArea{} above random ordering. The attributions are better than
+chance and clearly not a faithful account; a safety-relevant dashboard
+should present them accordingly.
+
+\textbf{Composite weights.} Under \RWcompDraws{} Dirichlet-sampled
+weightings, the top-ranked controller is stable
+(\RWcompTopOne\% of draws) but the full ordering survives only
+\RWcompFull\%. We therefore report per-metric results and treat only the
+top-rank claim as weight-robust.
+
+\textbf{Firmware.} The controller firmware now cross-compiles for its
+ATmega328P target against the official Arduino core with warnings
+escalated to errors (\RWfwWarnings{} warnings), linking to
+\RWfwFlash~bytes of flash (\RWfwFlashPct\%) and \RWfwSram~bytes of SRAM
+(\RWfwSramPct\%). This is a build, not a hardware-in-the-loop test.
+
+\section{Limitations}
+
+All experiments use a single synthetic four-way intersection with demand
+not calibrated to measured traffic counts; nothing here evidences
+generalisation to a larger network. SUMO-native training arms run at
+three seeds and a reduced episode budget because SUMO training costs
+roughly three orders of magnitude more per episode than the simplified
+environment; those arms are reported as three-seed results and never
+pooled with the 30-seed studies. Episodes contain a single ambulance with
+reliable detection, which makes the emergency sub-problem tractable
+enough that a converged policy solves it outright --- the 100\% clean-condition
+accuracy should be read as evidence that the task is easy, not that the
+controller is deployable. The firmware has been compiled but never run on
+hardware. Every technique used (Double DQN, Dueling, PER, shielding) is
+an established method applied rather than extended; the contribution is
+an evaluation, not an algorithm.
+
+\section{Conclusion}
+
+RescueWay attains oracle-level emergency performance in a corrected
+microscopic simulation, but its more durable results are the corrective
+ones. A silent simulator defect invalidated an entire prior evaluation
+and was caught only by asserting an invariant the harness itself could
+check. A safety shield that appears to dominate the learned policy in
+fact equalises exactly the outcomes it is specified over and nothing
+else, and a converged policy renders it inert. Most importantly, that
+shield's guarantee dissolves under realistic localisation error, because
+it was never a guarantee about perception. Systems that pair learned
+policies with hard safety overrides should state the sensing assumptions
+their guarantees rest on, and should measure --- not assert --- the
+limitations they disclose.
+
+\begin{thebibliography}{99}
+\bibitem{ddqn} H. van Hasselt, A. Guez, and D. Silver, ``Deep reinforcement learning with double Q-learning,'' in \emph{Proc. AAAI}, 2016.
+\bibitem{dueling} Z. Wang et al., ``Dueling network architectures for deep reinforcement learning,'' in \emph{Proc. ICML}, 2016.
+\bibitem{per} T. Schaul, J. Quan, I. Antonoglou, and D. Silver, ``Prioritized experience replay,'' in \emph{Proc. ICLR}, 2016.
+\bibitem{alshiekh} M. Alshiekh et al., ``Safe reinforcement learning via shielding,'' in \emph{Proc. AAAI}, 2018.
+\bibitem{henderson} P. Henderson et al., ``Deep reinforcement learning that matters,'' in \emph{Proc. AAAI}, 2018.
+\bibitem{varaiya} P. Varaiya, ``Max pressure control of a network of signalized intersections,'' \emph{Transportation Research Part C}, vol. 36, pp. 177--195, 2013.
+\bibitem{sotl} S. Cools, C. Gershenson, and B. D'Hooghe, ``Self-organizing traffic lights: A realistic simulation,'' in \emph{Advances in Applied Self-Organizing Systems}, Springer, 2013.
+\bibitem{webster} F. V. Webster, ``Traffic signal settings,'' Road Research Technical Paper No. 39, HMSO, London, 1958.
+\bibitem{sumo} P. A. Lopez et al., ``Microscopic traffic simulation using SUMO,'' in \emph{Proc. IEEE ITSC}, 2018.
+\bibitem{benedetti} G. Benedetti, M. P. Fanti, A. M. Mangini, and F. Parisi, ``Application of deep reinforcement learning for traffic control of road intersection with emergency vehicles,'' in \emph{Proc. IEEE SMC}, 2021.
+\bibitem{volpe} G. Volpe, A. M. Mangini, and M. P. Fanti, ``A cooperative DRL approach for autonomous traffic prioritization in mixed vehicles scenarios,'' in \emph{Proc. IEEE CASE}, 2023.
+\bibitem{simonyan} K. Simonyan, A. Vedaldi, and A. Zisserman, ``Deep inside convolutional networks: Visualising image classification models and saliency maps,'' in \emph{Proc. ICLR Workshop}, 2014.
+\bibitem{holm} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statistics}, vol. 6, no. 2, pp. 65--70, 1979.
+\bibitem{bh} Y. Benjamini and Y. Hochberg, ``Controlling the false discovery rate,'' \emph{J. Royal Stat. Soc. B}, vol. 57, no. 1, pp. 289--300, 1995.
+\bibitem{cohen} J. Cohen, \emph{Statistical Power Analysis for the Behavioral Sciences}, 2nd ed. Lawrence Erlbaum, 1988.
+\end{thebibliography}
+
+\end{document}

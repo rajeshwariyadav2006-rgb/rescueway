@@ -1,0 +1,1319 @@
+{
+  "description": "Multi-ambulance paired significance testing",
+  "n_seeds": 15,
+  "scenarios": [
+    "two_opposing",
+    "two_adjacent",
+    "triple_rapid",
+    "close_vs_far",
+    "far_then_close",
+    "four_simultaneous",
+    "two_waves",
+    "random"
+  ],
+  "strategies": [
+    "FIFO",
+    "ETA-Based",
+    "Congestion-Weighted"
+  ],
+  "comparisons": [
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 506.115,
+      "mean_b": 489.775,
+      "mean_diff": 16.339,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 2.7185,
+        "p_value": 0.016644,
+        "significant": true,
+        "stars": "*",
+        "p_value_holm_adjusted": 0.4161,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 28.0,
+        "p_value": 0.072998
+      },
+      "effect_size": {
+        "cohens_d": 0.702,
+        "magnitude": "medium",
+        "favors": "FIFO"
+      },
+      "scenario": "two_opposing"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 4.5,
+      "mean_b": 2.0,
+      "mean_diff": 2.5,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": Infinity,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "two_opposing"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 506.115,
+      "mean_b": 498.243,
+      "mean_diff": 7.872,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.6282,
+        "p_value": 0.125772,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 21.0,
+        "p_value": 0.286003
+      },
+      "effect_size": {
+        "cohens_d": 0.42,
+        "magnitude": "small",
+        "favors": "FIFO"
+      },
+      "scenario": "two_opposing"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 4.5,
+      "mean_b": 2.667,
+      "mean_diff": 1.833,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 6.2048,
+        "p_value": 2.3e-05,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.000828,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000911
+      },
+      "effect_size": {
+        "cohens_d": 1.602,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "two_opposing"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 489.775,
+      "mean_b": 498.243,
+      "mean_diff": -8.467,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -1.7941,
+        "p_value": 0.094409,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 1.0,
+        "p_value": 0.144127
+      },
+      "effect_size": {
+        "cohens_d": -0.463,
+        "magnitude": "small",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_opposing"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 2.0,
+      "mean_b": 2.667,
+      "mean_diff": -0.667,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -2.2563,
+        "p_value": 0.040569,
+        "significant": true,
+        "stars": "*",
+        "p_value_holm_adjusted": 0.933087,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.0455
+      },
+      "effect_size": {
+        "cohens_d": -0.583,
+        "magnitude": "medium",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_opposing"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 492.302,
+      "mean_b": 486.199,
+      "mean_diff": 6.103,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.0505,
+        "p_value": 0.311284,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 43.0,
+        "p_value": 0.359131
+      },
+      "effect_size": {
+        "cohens_d": 0.271,
+        "magnitude": "small",
+        "favors": "FIFO"
+      },
+      "scenario": "two_adjacent"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 4.5,
+      "mean_b": 3.0,
+      "mean_diff": 1.5,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": Infinity,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "two_adjacent"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 492.302,
+      "mean_b": 490.464,
+      "mean_diff": 1.838,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 0.3702,
+        "p_value": 0.716779,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 20.0,
+        "p_value": 0.767097
+      },
+      "effect_size": {
+        "cohens_d": 0.096,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "two_adjacent"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 4.5,
+      "mean_b": 3.6,
+      "mean_diff": 0.9,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 4.5826,
+        "p_value": 0.000426,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.01491,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.0027
+      },
+      "effect_size": {
+        "cohens_d": 1.183,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "two_adjacent"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 486.199,
+      "mean_b": 490.464,
+      "mean_diff": -4.265,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -1.3339,
+        "p_value": 0.203516,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 4.0,
+        "p_value": 0.172955
+      },
+      "effect_size": {
+        "cohens_d": -0.344,
+        "magnitude": "small",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_adjacent"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 3.0,
+      "mean_b": 3.6,
+      "mean_diff": -0.6,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -3.0551,
+        "p_value": 0.008564,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.239792,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.014306
+      },
+      "effect_size": {
+        "cohens_d": -0.789,
+        "magnitude": "medium",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_adjacent"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 527.352,
+      "mean_b": 501.216,
+      "mean_diff": 26.136,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 2.3834,
+        "p_value": 0.031865,
+        "significant": true,
+        "stars": "*",
+        "p_value_holm_adjusted": 0.76476,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 23.0,
+        "p_value": 0.035339
+      },
+      "effect_size": {
+        "cohens_d": 0.615,
+        "magnitude": "medium",
+        "favors": "FIFO"
+      },
+      "scenario": "triple_rapid"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 9.67,
+      "mean_b": 5.0,
+      "mean_diff": 4.67,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.967345705397107e+16,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 5079664768823787.0,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "triple_rapid"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 527.352,
+      "mean_b": 507.509,
+      "mean_diff": 19.843,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.8971,
+        "p_value": 0.078641,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 29.0,
+        "p_value": 0.083252
+      },
+      "effect_size": {
+        "cohens_d": 0.49,
+        "magnitude": "small",
+        "favors": "FIFO"
+      },
+      "scenario": "triple_rapid"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 9.67,
+      "mean_b": 5.267,
+      "mean_diff": 4.403,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 16.5125,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000162
+      },
+      "effect_size": {
+        "cohens_d": 4.264,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "triple_rapid"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 501.216,
+      "mean_b": 507.509,
+      "mean_diff": -6.293,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -1.0,
+        "p_value": 0.334282,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.317311
+      },
+      "effect_size": {
+        "cohens_d": -0.258,
+        "magnitude": "small",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "triple_rapid"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 5.0,
+      "mean_b": 5.267,
+      "mean_diff": -0.267,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -1.0,
+        "p_value": 0.334282,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.317311
+      },
+      "effect_size": {
+        "cohens_d": -0.258,
+        "magnitude": "small",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "triple_rapid"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 489.707,
+      "mean_b": 456.427,
+      "mean_diff": 33.279,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 3.5568,
+        "p_value": 0.003158,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.097898,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 10.0,
+        "p_value": 0.002625
+      },
+      "effect_size": {
+        "cohens_d": 0.918,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "close_vs_far"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 6.0,
+      "mean_b": 2.0,
+      "mean_diff": 4.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": Infinity,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "close_vs_far"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 489.707,
+      "mean_b": 456.427,
+      "mean_diff": 33.279,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 3.5568,
+        "p_value": 0.003158,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.097898,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 10.0,
+        "p_value": 0.002625
+      },
+      "effect_size": {
+        "cohens_d": 0.918,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "close_vs_far"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 6.0,
+      "mean_b": 2.0,
+      "mean_diff": 4.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": Infinity,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "close_vs_far"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 456.427,
+      "mean_b": 456.427,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "close_vs_far"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 2.0,
+      "mean_b": 2.0,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "close_vs_far"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 489.707,
+      "mean_b": 489.707,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "ETA-Based"
+      },
+      "scenario": "far_then_close"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 5.5,
+      "mean_b": 5.5,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "ETA-Based"
+      },
+      "scenario": "far_then_close"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 489.707,
+      "mean_b": 489.707,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "far_then_close"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 5.5,
+      "mean_b": 5.5,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "far_then_close"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 489.707,
+      "mean_b": 489.707,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "far_then_close"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 5.5,
+      "mean_b": 5.5,
+      "mean_diff": 0.0,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": NaN,
+        "p_value": NaN,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "far_then_close"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 510.936,
+      "mean_b": 587.495,
+      "mean_diff": -76.559,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -6.2747,
+        "p_value": 2e-05,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.00074,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 6.1e-05
+      },
+      "effect_size": {
+        "cohens_d": -1.62,
+        "magnitude": "large",
+        "favors": "ETA-Based"
+      },
+      "scenario": "four_simultaneous"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 16.5,
+      "mean_b": 11.0,
+      "mean_diff": 5.5,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": Infinity,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 0.0,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "four_simultaneous"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 510.936,
+      "mean_b": 624.927,
+      "mean_diff": -113.991,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -8.4166,
+        "p_value": 1e-06,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 3.8e-05,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 6.1e-05
+      },
+      "effect_size": {
+        "cohens_d": -2.173,
+        "magnitude": "large",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "four_simultaneous"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 16.5,
+      "mean_b": 12.045,
+      "mean_diff": 4.455,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 16.0484,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000613
+      },
+      "effect_size": {
+        "cohens_d": 4.144,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "four_simultaneous"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 587.495,
+      "mean_b": 624.927,
+      "mean_diff": -37.432,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -3.5778,
+        "p_value": 0.003029,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.096928,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.005062
+      },
+      "effect_size": {
+        "cohens_d": -0.924,
+        "magnitude": "large",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "four_simultaneous"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 11.0,
+      "mean_b": 12.045,
+      "mean_diff": -1.045,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -3.7659,
+        "p_value": 0.002087,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.068871,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.004892
+      },
+      "effect_size": {
+        "cohens_d": -0.972,
+        "magnitude": "large",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "four_simultaneous"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 560.587,
+      "mean_b": 601.016,
+      "mean_diff": -40.429,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -2.8401,
+        "p_value": 0.013105,
+        "significant": true,
+        "stars": "*",
+        "p_value_holm_adjusted": 0.34073,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 21.0,
+        "p_value": 0.025574
+      },
+      "effect_size": {
+        "cohens_d": -0.733,
+        "magnitude": "medium",
+        "favors": "ETA-Based"
+      },
+      "scenario": "two_waves"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 11.0,
+      "mean_b": 7.33,
+      "mean_diff": 3.67,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.5460725350765276e+16,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000108
+      },
+      "effect_size": {
+        "cohens_d": 3991942120253383.0,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "two_waves"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 560.587,
+      "mean_b": 621.042,
+      "mean_diff": -60.455,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -4.0748,
+        "p_value": 0.001137,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.038658,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 12.0,
+        "p_value": 0.004272
+      },
+      "effect_size": {
+        "cohens_d": -1.052,
+        "magnitude": "large",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_waves"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 11.0,
+      "mean_b": 7.865,
+      "mean_diff": 3.135,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 12.9863,
+        "p_value": 0.0,
+        "significant": true,
+        "stars": "***",
+        "p_value_holm_adjusted": 0.0,
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.000355
+      },
+      "effect_size": {
+        "cohens_d": 3.353,
+        "magnitude": "large",
+        "favors": "FIFO"
+      },
+      "scenario": "two_waves"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 601.016,
+      "mean_b": 621.042,
+      "mean_diff": -20.026,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -2.1225,
+        "p_value": 0.052116,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.067889
+      },
+      "effect_size": {
+        "cohens_d": -0.548,
+        "magnitude": "medium",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_waves"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 7.33,
+      "mean_b": 7.865,
+      "mean_diff": -0.535,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -2.2145,
+        "p_value": 0.043886,
+        "significant": true,
+        "stars": "*",
+        "p_value_holm_adjusted": 0.965492,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.063318
+      },
+      "effect_size": {
+        "cohens_d": -0.572,
+        "magnitude": "medium",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "two_waves"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 485.541,
+      "mean_b": 476.351,
+      "mean_diff": 9.191,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.6442,
+        "p_value": 0.122392,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 4.0,
+        "p_value": 0.090969
+      },
+      "effect_size": {
+        "cohens_d": 0.425,
+        "magnitude": "small",
+        "favors": "FIFO"
+      },
+      "scenario": "random"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "ETA-Based",
+      "mean_a": 8.011,
+      "mean_b": 7.045,
+      "mean_diff": 0.967,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 2.938,
+        "p_value": 0.010799,
+        "significant": true,
+        "stars": "*",
+        "p_value_holm_adjusted": 0.291573,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.017552
+      },
+      "effect_size": {
+        "cohens_d": 0.759,
+        "magnitude": "medium",
+        "favors": "FIFO"
+      },
+      "scenario": "random"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 485.541,
+      "mean_b": 476.428,
+      "mean_diff": 9.113,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 1.4079,
+        "p_value": 0.180981,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 13.0,
+        "p_value": 0.260393
+      },
+      "effect_size": {
+        "cohens_d": 0.364,
+        "magnitude": "small",
+        "favors": "FIFO"
+      },
+      "scenario": "random"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "FIFO",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 8.011,
+      "mean_b": 7.711,
+      "mean_diff": 0.301,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": 0.7542,
+        "p_value": 0.463223,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 18.5,
+        "p_value": 0.634992
+      },
+      "effect_size": {
+        "cohens_d": 0.195,
+        "magnitude": "negligible",
+        "favors": "FIFO"
+      },
+      "scenario": "random"
+    },
+    {
+      "metric": "reward",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 476.351,
+      "mean_b": 476.428,
+      "mean_diff": -0.077,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -0.0179,
+        "p_value": 0.985944,
+        "significant": false,
+        "stars": "ns",
+        "p_value_holm_adjusted": 1.0,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 14.0,
+        "p_value": 1.0
+      },
+      "effect_size": {
+        "cohens_d": -0.005,
+        "magnitude": "negligible",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "random"
+    },
+    {
+      "metric": "delay",
+      "strategy_a": "ETA-Based",
+      "strategy_b": "Congestion-Weighted",
+      "mean_a": 7.045,
+      "mean_b": 7.711,
+      "mean_diff": -0.666,
+      "n_pairs": 15,
+      "paired_ttest": {
+        "t_stat": -3.3814,
+        "p_value": 0.004476,
+        "significant": true,
+        "stars": "**",
+        "p_value_holm_adjusted": 0.129804,
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "stat": 0.0,
+        "p_value": 0.017552
+      },
+      "effect_size": {
+        "cohens_d": -0.873,
+        "magnitude": "large",
+        "favors": "Congestion-Weighted"
+      },
+      "scenario": "random"
+    }
+  ],
+  "significant_count": 27,
+  "total_comparisons": 48
+}

@@ -1,0 +1,59 @@
+{
+  "config": {
+    "episodes": 15,
+    "pattern": "medium",
+    "duration": 300,
+    "lr": 0.0005,
+    "gamma": 0.95,
+    "batch_size": 64,
+    "buffer_size": 100000,
+    "target_update": 200,
+    "hidden_dim": 128,
+    "ambulance_prob": 0.7,
+    "base_seed": 42
+  },
+  "results": {
+    "total_episodes": 15,
+    "total_time_seconds": 16.3,
+    "final_avg_reward_20": -1445.65,
+    "best_avg_reward_20": -Infinity,
+    "final_avg_ambulance_delay_20": 28.2,
+    "final_epsilon": 0.05,
+    "train_steps": 1428,
+    "buffer_final_size": 720
+  },
+  "reward_history": [
+    -479.57,
+    -256.69,
+    -8386.03,
+    -2370.57,
+    -232.31,
+    179.54,
+    -4294.15,
+    -399.86,
+    -1637.59,
+    -1961.74,
+    -1714.31,
+    220.53,
+    326.46,
+    342.17,
+    -1020.66
+  ],
+  "ambulance_delay_history": [
+    0.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    0.0,
+    107.0,
+    43.0,
+    65.0,
+    68.0,
+    82.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

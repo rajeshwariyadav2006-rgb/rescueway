@@ -1,0 +1,150 @@
+{
+  "study": "B",
+  "description": "State representation ablation",
+  "results": {
+    "information_analysis": {
+      "n_samples": 1000,
+      "continuous_unique": 1000,
+      "discrete_unique": 169,
+      "discrete_capacity": 4320
+    },
+    "performance": {
+      "clean": {
+        "dqn_continuous": {
+          "reward": {
+            "mean": -535.006,
+            "std": 473.77,
+            "ci_95": 239.761,
+            "min": -1084.67,
+            "max": 416.5
+          },
+          "emergency_accuracy": {
+            "mean": 28.027,
+            "std": 39.526,
+            "ci_95": 20.003,
+            "min": 0.0,
+            "max": 100.0
+          }
+        },
+        "ql_discrete": {
+          "reward": {
+            "mean": 332.455,
+            "std": 131.049,
+            "ci_95": 66.32,
+            "min": 22.98,
+            "max": 622.67
+          },
+          "emergency_accuracy": {
+            "mean": 86.547,
+            "std": 11.537,
+            "ci_95": 5.838,
+            "min": 65.0,
+            "max": 100.0
+          }
+        }
+      },
+      "suburban": {
+        "dqn_continuous": {
+          "reward": {
+            "mean": -558.613,
+            "std": 453.444,
+            "ci_95": 229.475,
+            "min": -993.5,
+            "max": 389.0
+          },
+          "emergency_accuracy": {
+            "mean": 26.233,
+            "std": 39.88,
+            "ci_95": 20.182,
+            "min": 0.0,
+            "max": 100.0
+          }
+        },
+        "ql_discrete": {
+          "reward": {
+            "mean": 241.114,
+            "std": 193.034,
+            "ci_95": 97.689,
+            "min": -337.7,
+            "max": 573.91
+          },
+          "emergency_accuracy": {
+            "mean": 77.92,
+            "std": 26.652,
+            "ci_95": 13.488,
+            "min": 0.0,
+            "max": 100.0
+          }
+        }
+      },
+      "urban_dense": {
+        "dqn_continuous": {
+          "reward": {
+            "mean": -543.246,
+            "std": 432.667,
+            "ci_95": 218.96,
+            "min": -993.31,
+            "max": 340.25
+          },
+          "emergency_accuracy": {
+            "mean": 24.407,
+            "std": 39.587,
+            "ci_95": 20.034,
+            "min": 0.0,
+            "max": 100.0
+          }
+        },
+        "ql_discrete": {
+          "reward": {
+            "mean": 281.04,
+            "std": 126.184,
+            "ci_95": 63.858,
+            "min": 56.93,
+            "max": 557.5
+          },
+          "emergency_accuracy": {
+            "mean": 85.013,
+            "std": 14.325,
+            "ci_95": 7.249,
+            "min": 52.6,
+            "max": 100.0
+          }
+        }
+      },
+      "degraded": {
+        "dqn_continuous": {
+          "reward": {
+            "mean": -463.861,
+            "std": 353.51,
+            "ci_95": 178.901,
+            "min": -987.5,
+            "max": 303.5
+          },
+          "emergency_accuracy": {
+            "mean": 41.213,
+            "std": 48.203,
+            "ci_95": 24.394,
+            "min": 0.0,
+            "max": 100.0
+          }
+        },
+        "ql_discrete": {
+          "reward": {
+            "mean": 177.337,
+            "std": 180.853,
+            "ci_95": 91.524,
+            "min": -244.88,
+            "max": 404.33
+          },
+          "emergency_accuracy": {
+            "mean": 91.087,
+            "std": 13.561,
+            "ci_95": 6.863,
+            "min": 55.0,
+            "max": 100.0
+          }
+        }
+      }
+    }
+  }
+}

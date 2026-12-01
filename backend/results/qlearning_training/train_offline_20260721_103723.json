@@ -1,0 +1,57 @@
+{
+  "timestamp": "20260721_103723",
+  "episodes": 25000,
+  "seed": 42,
+  "training_patterns": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "held_out_pattern": "rush_hour",
+  "final_avg_reward_last200": 572.42,
+  "final_emergency_accuracy_pct": 47.1,
+  "final_avg_ambulance_delay": 0.088,
+  "final_ambulance_stop_rate_pct": 4.5,
+  "generalization_check": {
+    "held_out_pattern": "rush_hour",
+    "training_patterns": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "held_out_result": {
+      "pattern": "rush_hour",
+      "avg_reward": 610.08,
+      "emergency_accuracy_pct": 59.9,
+      "avg_ambulance_delay": 0.203,
+      "ambulance_stop_rate_pct": 17.2
+    },
+    "in_distribution_results": [
+      {
+        "pattern": "low",
+        "avg_reward": 668.86,
+        "emergency_accuracy_pct": 49.1,
+        "avg_ambulance_delay": 0.018,
+        "ambulance_stop_rate_pct": 0.5
+      },
+      {
+        "pattern": "medium",
+        "avg_reward": 551.75,
+        "emergency_accuracy_pct": 50.7,
+        "avg_ambulance_delay": 0.004,
+        "ambulance_stop_rate_pct": 1.0
+      },
+      {
+        "pattern": "high",
+        "avg_reward": 589.04,
+        "emergency_accuracy_pct": 57.1,
+        "avg_ambulance_delay": 0.057,
+        "ambulance_stop_rate_pct": 5.2
+      }
+    ],
+    "in_distribution_avg_reward": 603.22,
+    "in_distribution_avg_emergency_accuracy_pct": 52.3,
+    "reward_generalization_gap": 6.86,
+    "emergency_accuracy_generalization_gap_pct": 7.6
+  }
+}

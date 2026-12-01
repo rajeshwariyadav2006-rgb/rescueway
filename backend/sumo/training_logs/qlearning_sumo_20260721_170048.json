@@ -1,0 +1,17 @@
+{
+  "environment": "sumo",
+  "agent": "tabular_q_learning",
+  "episodes": 3,
+  "pattern": "medium",
+  "seed": 999,
+  "final_avg_reward_last200": 253.74,
+  "final_emergency_accuracy_pct": 0.0,
+  "final_avg_ambulance_delay_s": 0.0,
+  "total_time_seconds": 2.6,
+  "q_table_path": "C:/Users/ninga/AppData/Local/Temp/smoke_qtable.pkl",
+  "reward_history": [
+    27.21,
+    162.64,
+    571.36
+  ]
+}

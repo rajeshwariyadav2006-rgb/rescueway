@@ -1,0 +1,83 @@
+{
+  "method": "5 independent Q-learning training runs from scratch, seeds [42, 1337, 7777, 2024, 9999], 25000 episodes each, 'rush_hour' pattern held out of training for all runs (train/test split), identical hyperparameters.",
+  "source_files": [
+    "train_offline_20260721_111954.json",
+    "train_offline_20260721_112201.json",
+    "train_offline_20260721_112345.json",
+    "train_offline_20260721_112529.json",
+    "train_offline_20260721_112717.json"
+  ],
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    1337,
+    7777,
+    2024,
+    9999
+  ],
+  "final_avg_reward_last200": {
+    "mean": 570.79,
+    "std": 28.93,
+    "min": 527.21,
+    "max": 614.79,
+    "per_seed": [
+      572.42,
+      582.9,
+      556.63,
+      527.21,
+      614.79
+    ]
+  },
+  "final_emergency_accuracy_pct": {
+    "mean": 56.08,
+    "std": 0.76,
+    "min": 54.8,
+    "max": 56.9,
+    "per_seed": [
+      56.8,
+      54.8,
+      55.8,
+      56.9,
+      56.1
+    ]
+  },
+  "final_avg_ambulance_delay_s": {
+    "mean": 0.122,
+    "std": 0.034,
+    "min": 0.088,
+    "max": 0.179,
+    "per_seed": [
+      0.088,
+      0.112,
+      0.179,
+      0.141,
+      0.092
+    ]
+  },
+  "held_out_vs_in_distribution_generalization_gap": {
+    "reward_gap": {
+      "mean": -0.93,
+      "std": 11.65,
+      "per_seed": [
+        6.86,
+        8.49,
+        -9.38,
+        9.15,
+        -19.79
+      ]
+    },
+    "emergency_accuracy_gap_pp": {
+      "mean": -2.92,
+      "std": 3.77,
+      "per_seed": [
+        -1.8,
+        0.3,
+        -10.3,
+        -0.9,
+        -1.9
+      ]
+    },
+    "interpretation": "Mean gap is near zero with std comparable to or larger than the mean, in both reward and emergency accuracy -> the held-out rush_hour pattern is not systematically harder or easier than the trained-on patterns; the sign and magnitude of any single seed's gap is dominated by seed noise, not a real train/test distribution shift. This is the honest conclusion supported by 5 seeds; a single-seed run could easily have overstated (or hidden) a generalization gap that isn't actually there."
+  },
+  "production_checkpoint_note": "rl/q_table_v2.pkl is restored to the seed=42 run after this sweep (train_offline.py always saves to this fixed path, so whichever seed runs last in the sweep is what persists unless explicitly restored) \u2014 seed=42 is documented here as the canonical production checkpoint. All 5 seeds' individual results remain available in the source_files above for independent verification."
+}

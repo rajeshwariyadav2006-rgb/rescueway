@@ -1,0 +1,259 @@
+{
+  "grid": [
+    {
+      "label": "baseline",
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "target_update": 200
+    },
+    {
+      "label": "lr_low",
+      "lr": 0.0001,
+      "hidden_dim": 128,
+      "target_update": 200
+    },
+    {
+      "label": "lr_high",
+      "lr": 0.002,
+      "hidden_dim": 128,
+      "target_update": 200
+    },
+    {
+      "label": "hidden_small",
+      "lr": 0.0005,
+      "hidden_dim": 64,
+      "target_update": 200
+    },
+    {
+      "label": "hidden_large",
+      "lr": 0.0005,
+      "hidden_dim": 256,
+      "target_update": 200
+    },
+    {
+      "label": "target_update_fast",
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "target_update": 50
+    },
+    {
+      "label": "target_update_slow",
+      "lr": 0.0005,
+      "hidden_dim": 128,
+      "target_update": 500
+    }
+  ],
+  "n_seeds": 3,
+  "episodes": 100,
+  "pattern": "medium",
+  "results_by_label": {
+    "baseline": {
+      "config": {
+        "label": "baseline",
+        "lr": 0.0005,
+        "hidden_dim": 128,
+        "target_update": 200
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": -39.49,
+        "reward_std_of_means": 58.27,
+        "reward_range": [
+          -117.52,
+          22.49
+        ],
+        "emergency_accuracy_mean": 58.97,
+        "emergency_accuracy_std": 10.56
+      }
+    },
+    "lr_low": {
+      "config": {
+        "label": "lr_low",
+        "lr": 0.0001,
+        "hidden_dim": 128,
+        "target_update": 200
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": -483.94,
+        "reward_std_of_means": 99.07,
+        "reward_range": [
+          -623.47,
+          -403.23
+        ],
+        "emergency_accuracy_mean": 18.49,
+        "emergency_accuracy_std": 1.61
+      }
+    },
+    "lr_high": {
+      "config": {
+        "label": "lr_high",
+        "lr": 0.002,
+        "hidden_dim": 128,
+        "target_update": 200
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": 82.97,
+        "reward_std_of_means": 27.5,
+        "reward_range": [
+          49.27,
+          116.62
+        ],
+        "emergency_accuracy_mean": 65.95,
+        "emergency_accuracy_std": 2.34
+      }
+    },
+    "hidden_small": {
+      "config": {
+        "label": "hidden_small",
+        "lr": 0.0005,
+        "hidden_dim": 64,
+        "target_update": 200
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": -261.97,
+        "reward_std_of_means": 224.86,
+        "reward_range": [
+          -577.99,
+          -73.2
+        ],
+        "emergency_accuracy_mean": 46.04,
+        "emergency_accuracy_std": 20.53
+      }
+    },
+    "hidden_large": {
+      "config": {
+        "label": "hidden_large",
+        "lr": 0.0005,
+        "hidden_dim": 256,
+        "target_update": 200
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": 47.52,
+        "reward_std_of_means": 30.77,
+        "reward_range": [
+          10.24,
+          85.59
+        ],
+        "emergency_accuracy_mean": 70.15,
+        "emergency_accuracy_std": 5.24
+      }
+    },
+    "target_update_fast": {
+      "config": {
+        "label": "target_update_fast",
+        "lr": 0.0005,
+        "hidden_dim": 128,
+        "target_update": 50
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": -315.0,
+        "reward_std_of_means": 212.81,
+        "reward_range": [
+          -611.62,
+          -122.6
+        ],
+        "emergency_accuracy_mean": 36.95,
+        "emergency_accuracy_std": 17.92
+      }
+    },
+    "target_update_slow": {
+      "config": {
+        "label": "target_update_slow",
+        "lr": 0.0005,
+        "hidden_dim": 128,
+        "target_update": 500
+      },
+      "summary": {
+        "n_runs": 3,
+        "reward_mean_of_means": 116.93,
+        "reward_std_of_means": 102.04,
+        "reward_range": [
+          20.53,
+          258.14
+        ],
+        "emergency_accuracy_mean": 75.9,
+        "emergency_accuracy_std": 13.4
+      }
+    }
+  },
+  "comparison_vs_baseline": {
+    "lr_low": {
+      "config": {
+        "label": "lr_low",
+        "lr": 0.0001,
+        "hidden_dim": 128,
+        "target_update": 200
+      },
+      "reward_mean": -483.94,
+      "reward_vs_baseline_mean_diff": -444.45,
+      "emergency_accuracy_mean": 18.49,
+      "emergency_accuracy_vs_baseline_mean_diff": -40.48
+    },
+    "lr_high": {
+      "config": {
+        "label": "lr_high",
+        "lr": 0.002,
+        "hidden_dim": 128,
+        "target_update": 200
+      },
+      "reward_mean": 82.97,
+      "reward_vs_baseline_mean_diff": 122.46,
+      "emergency_accuracy_mean": 65.95,
+      "emergency_accuracy_vs_baseline_mean_diff": 6.98
+    },
+    "hidden_small": {
+      "config": {
+        "label": "hidden_small",
+        "lr": 0.0005,
+        "hidden_dim": 64,
+        "target_update": 200
+      },
+      "reward_mean": -261.97,
+      "reward_vs_baseline_mean_diff": -222.49,
+      "emergency_accuracy_mean": 46.04,
+      "emergency_accuracy_vs_baseline_mean_diff": -12.94
+    },
+    "hidden_large": {
+      "config": {
+        "label": "hidden_large",
+        "lr": 0.0005,
+        "hidden_dim": 256,
+        "target_update": 200
+      },
+      "reward_mean": 47.52,
+      "reward_vs_baseline_mean_diff": 87.01,
+      "emergency_accuracy_mean": 70.15,
+      "emergency_accuracy_vs_baseline_mean_diff": 11.18
+    },
+    "target_update_fast": {
+      "config": {
+        "label": "target_update_fast",
+        "lr": 0.0005,
+        "hidden_dim": 128,
+        "target_update": 50
+      },
+      "reward_mean": -315.0,
+      "reward_vs_baseline_mean_diff": -275.51,
+      "emergency_accuracy_mean": 36.95,
+      "emergency_accuracy_vs_baseline_mean_diff": -22.02
+    },
+    "target_update_slow": {
+      "config": {
+        "label": "target_update_slow",
+        "lr": 0.0005,
+        "hidden_dim": 128,
+        "target_update": 500
+      },
+      "reward_mean": 116.93,
+      "reward_vs_baseline_mean_diff": 156.42,
+      "emergency_accuracy_mean": 75.9,
+      "emergency_accuracy_vs_baseline_mean_diff": 16.93
+    }
+  },
+  "total_time_seconds": 2641.9
+}

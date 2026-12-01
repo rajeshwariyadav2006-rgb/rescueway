@@ -1,0 +1,15 @@
+{
+  "study": "state_aliasing",
+  "n_situations": 1800,
+  "table_size": 4320,
+  "states_visited": 259,
+  "state_occupancy_pct": 6.0,
+  "aliasing_rate_pct": 7.28,
+  "cells_with_conflicting_actions": 50,
+  "cells_with_conflicting_actions_pct": 19.31,
+  "mean_within_cell_maxQ_std": 18.747469398108397,
+  "median_within_cell_maxQ_std": 13.66039228439331,
+  "global_maxQ_std": 327.40521240234375,
+  "tabular_vs_dqn_action_agreement_pct": 56.17,
+  "wall_clock_s": 2.8
+}

@@ -1,0 +1,137 @@
+{
+  "config": {
+    "episodes": 2,
+    "pattern": "low",
+    "duration": 150,
+    "lr": 0.0005,
+    "gamma": 0.95,
+    "batch_size": 64,
+    "buffer_size": 100000,
+    "target_update": 200,
+    "hidden_dim": 128,
+    "ambulance_prob": 0.7,
+    "base_seed": 42
+  },
+  "results": {
+    "total_episodes": 2,
+    "total_time_seconds": 3.0,
+    "final_avg_reward_20": 76.17,
+    "best_avg_reward_20": -Infinity,
+    "final_avg_ambulance_delay_20": 19.5,
+    "final_epsilon": 0.05,
+    "train_steps": 47,
+    "buffer_final_size": 47
+  },
+  "reward_history": [
+    124.0,
+    28.34
+  ],
+  "ambulance_delay_history": [
+    20.0,
+    19.0
+  ],
+  "diagnostics": {
+    "action_distribution_all": {
+      "Zone1": 31.9,
+      "Zone2": 19.1,
+      "Zone3": 12.8,
+      "Zone4": 12.8,
+      "Extend": 12.8,
+      "Normal": 10.6
+    },
+    "action_distribution_emergency": {
+      "Zone1": 36.0,
+      "Zone2": 16.0,
+      "Zone3": 8.0,
+      "Zone4": 12.0,
+      "Extend": 12.0,
+      "Normal": 16.0
+    },
+    "emergency_accuracy_during_training": 8.0,
+    "reward_stats_all": {
+      "min": -98.5,
+      "max": 63.5,
+      "mean": 3.24,
+      "std": 29.77,
+      "p1": -87.46,
+      "p50": 2.5,
+      "p99": 63.5
+    },
+    "reward_stats_emergency": {
+      "min": -98.5,
+      "max": 63.5,
+      "mean": 4.21,
+      "std": 40.68,
+      "p1": -92.74,
+      "p50": 17.67,
+      "p99": 63.5
+    },
+    "overestimation_gap_stats": {
+      "min": 0,
+      "max": 0,
+      "mean": 0,
+      "std": 0,
+      "p1": 0,
+      "p50": 0,
+      "p99": 0
+    },
+    "probe_winner_history": {
+      "zone1_amb": [
+        {
+          "episode": 0,
+          "winner": "Normal cycle",
+          "q_values": {
+            "Green Zone 1": 0.02,
+            "Green Zone 2": -0.06,
+            "Green Zone 3": -0.23,
+            "Green Zone 4": 0.02,
+            "Extend current green": -0.15,
+            "Normal cycle": 0.12
+          }
+        }
+      ],
+      "zone2_amb": [
+        {
+          "episode": 0,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 0.23,
+            "Green Zone 2": -0.11,
+            "Green Zone 3": -0.09,
+            "Green Zone 4": 0.08,
+            "Extend current green": -0.13,
+            "Normal cycle": 0.05
+          }
+        }
+      ],
+      "zone3_amb": [
+        {
+          "episode": 0,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 0.18,
+            "Green Zone 2": 0.03,
+            "Green Zone 3": -0.08,
+            "Green Zone 4": 0.11,
+            "Extend current green": -0.26,
+            "Normal cycle": 0.04
+          }
+        }
+      ],
+      "zone4_amb": [
+        {
+          "episode": 0,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 0.22,
+            "Green Zone 2": 0.08,
+            "Green Zone 3": -0.07,
+            "Green Zone 4": -0.1,
+            "Extend current green": -0.29,
+            "Normal cycle": -0.06
+          }
+        }
+      ]
+    }
+  }
+}

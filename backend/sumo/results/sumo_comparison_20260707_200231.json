@@ -1,0 +1,110 @@
+{
+  "timestamp": "20260707_200231",
+  "config": {
+    "episodes": 5,
+    "pattern": "medium",
+    "duration": 300
+  },
+  "results": {
+    "Q-Learning RL": {
+      "name": "Q-Learning RL",
+      "episodes": 5,
+      "pattern": "medium",
+      "reward": {
+        "mean": 765.84,
+        "std": 65.79
+      },
+      "queue": {
+        "mean": 29.88
+      },
+      "wait_time": {
+        "mean": 2278.37
+      },
+      "emergency": {
+        "accuracy": 91.2,
+        "avg_response": 4.85
+      },
+      "throughput": {
+        "mean": 50.6
+      },
+      "switches": {
+        "mean": 10.6
+      }
+    },
+    "Fixed Timer": {
+      "name": "Fixed Timer",
+      "episodes": 5,
+      "pattern": "medium",
+      "reward": {
+        "mean": -87.1,
+        "std": 34.95
+      },
+      "queue": {
+        "mean": 14.87
+      },
+      "wait_time": {
+        "mean": 417.78
+      },
+      "emergency": {
+        "accuracy": 4.4,
+        "avg_response": 75.0
+      },
+      "throughput": {
+        "mean": 80.6
+      },
+      "switches": {
+        "mean": 12.0
+      }
+    },
+    "Rule-Based": {
+      "name": "Rule-Based",
+      "episodes": 5,
+      "pattern": "medium",
+      "reward": {
+        "mean": 797.6,
+        "std": 36.02
+      },
+      "queue": {
+        "mean": 29.95
+      },
+      "wait_time": {
+        "mean": 2273.7
+      },
+      "emergency": {
+        "accuracy": 100.0,
+        "avg_response": 4.77
+      },
+      "throughput": {
+        "mean": 44.8
+      },
+      "switches": {
+        "mean": 7.0
+      }
+    },
+    "Random": {
+      "name": "Random",
+      "episodes": 5,
+      "pattern": "medium",
+      "reward": {
+        "mean": -233.03,
+        "std": 233.23
+      },
+      "queue": {
+        "mean": 18.45
+      },
+      "wait_time": {
+        "mean": 553.29
+      },
+      "emergency": {
+        "accuracy": 18.7,
+        "avg_response": 28.03
+      },
+      "throughput": {
+        "mean": 86.2
+      },
+      "switches": {
+        "mean": 30.0
+      }
+    }
+  }
+}

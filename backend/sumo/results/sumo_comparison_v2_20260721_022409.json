@@ -1,0 +1,221 @@
+{
+  "timestamp": "20260721_022409",
+  "version": "v2_with_dqn",
+  "config": {
+    "episodes": 10,
+    "pattern": "medium",
+    "duration": 300
+  },
+  "results": {
+    "Double DQN": {
+      "name": "Double DQN",
+      "episodes": 10,
+      "pattern": "medium",
+      "reward": {
+        "mean": 1391.26,
+        "std": 64.51,
+        "ci_95": 39.98,
+        "per_episode": [
+          1439.5,
+          1366.09,
+          1396.05,
+          1406.93,
+          1452.12,
+          1330.36,
+          1290.0,
+          1441.17,
+          1490.55,
+          1299.79
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 0.4,
+        "total_ambulances": 1
+      },
+      "queue": {
+        "mean": 29.32
+      },
+      "wait_time": {
+        "mean": 2232.73
+      },
+      "emergency": {
+        "accuracy": 84.6,
+        "avg_response": 5.91
+      },
+      "throughput": {
+        "mean": 49.0
+      },
+      "switches": {
+        "mean": 9.7
+      }
+    },
+    "Q-Learning RL": {
+      "name": "Q-Learning RL",
+      "episodes": 10,
+      "pattern": "medium",
+      "reward": {
+        "mean": 1242.58,
+        "std": 170.26,
+        "ci_95": 105.53,
+        "per_episode": [
+          1442.49,
+          1251.57,
+          1431.2,
+          1139.35,
+          1245.58,
+          938.62,
+          1467.13,
+          1158.48,
+          1325.28,
+          1026.07
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 6.0,
+        "total_ambulances": 6
+      },
+      "queue": {
+        "mean": 30.26
+      },
+      "wait_time": {
+        "mean": 2136.31
+      },
+      "emergency": {
+        "accuracy": 74.0,
+        "avg_response": 7.03
+      },
+      "throughput": {
+        "mean": 52.6
+      },
+      "switches": {
+        "mean": 15.3
+      }
+    },
+    "Fixed Timer": {
+      "name": "Fixed Timer",
+      "episodes": 10,
+      "pattern": "medium",
+      "reward": {
+        "mean": -20.94,
+        "std": 342.73,
+        "ci_95": 212.43,
+        "per_episode": [
+          359.3,
+          -104.22,
+          -368.45,
+          -464.63,
+          -119.79,
+          552.01,
+          -78.51,
+          -265.61,
+          -214.95,
+          495.42
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 49.1,
+        "total_ambulances": 9
+      },
+      "queue": {
+        "mean": 15.94
+      },
+      "wait_time": {
+        "mean": 460.81
+      },
+      "emergency": {
+        "accuracy": 4.7,
+        "avg_response": 65.5
+      },
+      "throughput": {
+        "mean": 77.9
+      },
+      "switches": {
+        "mean": 12.0
+      }
+    },
+    "Rule-Based": {
+      "name": "Rule-Based",
+      "episodes": 10,
+      "pattern": "medium",
+      "reward": {
+        "mean": 1428.56,
+        "std": 56.9,
+        "ci_95": 35.27,
+        "per_episode": [
+          1479.32,
+          1470.33,
+          1413.05,
+          1449.3,
+          1478.5,
+          1376.86,
+          1313.2,
+          1452.83,
+          1490.55,
+          1361.65
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 0.1,
+        "total_ambulances": 1
+      },
+      "queue": {
+        "mean": 29.95
+      },
+      "wait_time": {
+        "mean": 2306.02
+      },
+      "emergency": {
+        "accuracy": 100.0,
+        "avg_response": 4.77
+      },
+      "throughput": {
+        "mean": 44.9
+      },
+      "switches": {
+        "mean": 7.0
+      }
+    },
+    "Random": {
+      "name": "Random",
+      "episodes": 10,
+      "pattern": "medium",
+      "reward": {
+        "mean": -609.57,
+        "std": 926.85,
+        "ci_95": 574.47,
+        "per_episode": [
+          -261.12,
+          508.22,
+          -2072.63,
+          -1909.72,
+          356.34,
+          -121.16,
+          -1570.03,
+          449.66,
+          -1002.12,
+          -473.15
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 57.7,
+        "total_ambulances": 9
+      },
+      "queue": {
+        "mean": 19.82
+      },
+      "wait_time": {
+        "mean": 564.89
+      },
+      "emergency": {
+        "accuracy": 16.3,
+        "avg_response": 30.18
+      },
+      "throughput": {
+        "mean": 83.4
+      },
+      "switches": {
+        "mean": 30.1
+      }
+    }
+  }
+}

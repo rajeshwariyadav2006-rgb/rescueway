@@ -1,0 +1,393 @@
+{
+  "environment": "reward_function_analytic",
+  "method": "one-weight-at-a-time perturbation (+/-50%), qualitative ordering check across representative scenarios \u2014 no retraining performed (see module docstring for why)",
+  "perturbation_factors": [
+    0.5,
+    1.5
+  ],
+  "scenarios": [
+    {
+      "name": "emergency_zone_correctness",
+      "description": "Correct emergency zone > passive normal-cycle > actively wrong zone",
+      "baseline_passed": true
+    },
+    {
+      "name": "emergency_no_stop_vs_stop",
+      "description": "No-stop outcome (delay<=0.5s) beats any nonzero measured delay",
+      "baseline_passed": true
+    },
+    {
+      "name": "congestion_serve_most_congested",
+      "description": "Serving the most congested zone beats serving an empty one",
+      "baseline_passed": true
+    },
+    {
+      "name": "fairness_balanced_vs_starved",
+      "description": "Serving a starved zone under severe imbalance beats ignoring it",
+      "baseline_passed": true
+    },
+    {
+      "name": "switching_cost_vs_maintain",
+      "description": "Maintaining the current (already-fine) green beats an unnecessary switch",
+      "baseline_passed": true
+    },
+    {
+      "name": "extend_normal_parity",
+      "description": "Extend and Normal-cycle score identically to an explicit re-selection of the same zone (non-emergency) \u2014 the reward-hacking loophole fix",
+      "baseline_passed": true
+    }
+  ],
+  "per_weight_results": {
+    "emergency_correct_zone": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "emergency_extend_correct": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "emergency_extend_wrong": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "emergency_normal_cycle": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "emergency_wrong_zone": {
+      "0.5": {
+        "emergency_zone_correctness": false,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "emergency_no_stop_bonus": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "emergency_delay_penalty_per_second": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "congestion_serve_most_congested": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "congestion_proportional_max": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "congestion_serve_empty_penalty": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "congestion_ignore_congested_penalty": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "congestion_high_total_penalty": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "congestion_low_total_bonus": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "fairness_balanced_bonus": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "fairness_serve_starved_bonus": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "fairness_ignore_starved_penalty": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "throughput_per_vehicle": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "switching_penalty": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    },
+    "switching_maintain_bonus": {
+      "0.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      },
+      "1.5": {
+        "emergency_zone_correctness": true,
+        "emergency_no_stop_vs_stop": true,
+        "congestion_serve_most_congested": true,
+        "fairness_balanced_vs_starved": true,
+        "switching_cost_vs_maintain": true,
+        "extend_normal_parity": true
+      }
+    }
+  },
+  "flips": [
+    {
+      "weight": "emergency_wrong_zone",
+      "factor": 0.5,
+      "scenario": "emergency_zone_correctness"
+    }
+  ],
+  "n_flips": 1,
+  "n_total_checks": 228
+}

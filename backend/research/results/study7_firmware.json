@@ -1,0 +1,16 @@
+{
+  "study": "firmware_build_verification",
+  "toolchain": "avr-gcc (GCC) 7.3.0",
+  "core": "official ArduinoCore-avr (cores/arduino, variants/standard)",
+  "target": "ATmega328P @ 16 MHz (Arduino Uno)",
+  "flags": "-Os -Wall -Wextra -Werror -std=gnu++11",
+  "compiled": true,
+  "linked": true,
+  "hex_produced": true,
+  "compiler_warnings": 0,
+  "flash_bytes": 6318,
+  "flash_capacity_bytes": 32256,
+  "sram_bytes": 377,
+  "sram_capacity_bytes": 2048,
+  "hex_file_bytes": 17797
+}

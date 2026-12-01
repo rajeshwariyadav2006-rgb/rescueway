@@ -1,0 +1,131 @@
+{
+  "method": "Paired comparison (5 matched seeds: 42,1337,7777,2024,9999) between baseline DQN and Dueling+PER DQN, both trained 200 episodes on medium pattern in SUMO, evaluated on identical 30-seed clean-condition custom-simulator protocol.",
+  "baseline": {
+    "reward": [
+      99.037,
+      -178.582,
+      -18.823,
+      86.627,
+      98.286
+    ],
+    "emergency_accuracy": [
+      67.34,
+      41.6,
+      60.593,
+      86.65,
+      82.457
+    ]
+  },
+  "dueling_per": {
+    "reward": [
+      -5.174,
+      46.109,
+      -16.106,
+      38.462,
+      -63.506
+    ],
+    "emergency_accuracy": [
+      72.73,
+      72.713,
+      65.967,
+      58.907,
+      64.847
+    ]
+  },
+  "mean_comparisons": {
+    "reward": {
+      "metric": "reward",
+      "controller_a": "baseline_dqn",
+      "controller_b": "dueling_per_dqn",
+      "mean_a": 17.309,
+      "mean_b": -0.043,
+      "mean_difference": 17.352,
+      "n_pairs": 5,
+      "paired_ttest": {
+        "t_statistic": 0.2611,
+        "p_value": 0.806921,
+        "significant_at_05": false,
+        "stars": "ns"
+      },
+      "wilcoxon": {
+        "statistic": 6.0,
+        "p_value": 0.8125,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.4353,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.806921,
+        "significant_at_05": false
+      },
+      "effect_size": {
+        "cohens_d": 0.117,
+        "magnitude": "negligible",
+        "favors": "baseline_dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.055,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      }
+    },
+    "emergency_accuracy": {
+      "metric": "emergency_accuracy",
+      "controller_a": "baseline_dqn",
+      "controller_b": "dueling_per_dqn",
+      "mean_a": 67.728,
+      "mean_b": 67.033,
+      "mean_difference": 0.695,
+      "n_pairs": 5,
+      "paired_ttest": {
+        "t_statistic": 0.0678,
+        "p_value": 0.949205,
+        "significant_at_05": false,
+        "stars": "ns"
+      },
+      "wilcoxon": {
+        "statistic": 7.0,
+        "p_value": 1.0,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.7276,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.949205,
+        "significant_at_05": false
+      },
+      "effect_size": {
+        "cohens_d": 0.03,
+        "magnitude": "negligible",
+        "favors": "baseline_dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.05,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      }
+    }
+  },
+  "variance_comparisons": {
+    "reward": {
+      "baseline_std": 107.4435023088879,
+      "dueling_per_std": 39.810907118527204,
+      "ratio": 2.6988458712834964,
+      "levene_stat": 0.7985368693863396,
+      "levene_p": 0.3976161331647405
+    },
+    "emergency_accuracy": {
+      "baseline_std": 16.178483723761012,
+      "dueling_per_std": 5.228097872075466,
+      "ratio": 3.0945257949691802,
+      "levene_stat": 3.5398466083149525,
+      "levene_p": 0.09668992784266649
+    }
+  }
+}

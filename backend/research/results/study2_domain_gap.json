@@ -1,0 +1,861 @@
+{
+  "study": "domain_gap_transfer_matrix",
+  "eval_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029
+  ],
+  "training_seeds": [
+    42,
+    1337,
+    7777,
+    2024,
+    9999
+  ],
+  "matrix": {
+    "tabular|train=simple|eval=simple": {
+      "reward": {
+        "mean": 655.5339333333334,
+        "std": 22.57646219750908,
+        "n": 5
+      },
+      "emerg_acc": {
+        "mean": 94.46394159307692,
+        "std": 2.6320931947909165,
+        "n": 5
+      },
+      "amb_delay": {
+        "mean": 0.009285714285714286,
+        "std": 0.02076348836249805,
+        "n": 5
+      },
+      "avg_queue": {
+        "mean": 29.05311111111111,
+        "std": 1.6894137342380322,
+        "n": 5
+      }
+    },
+    "tabular|train=simple|eval=sumo": {
+      "reward": {
+        "mean": 843.4077333333332,
+        "std": 77.03424391117666,
+        "n": 5
+      },
+      "emerg_acc": {
+        "mean": 92.09990966148862,
+        "std": 1.4820713841633555,
+        "n": 5
+      },
+      "amb_delay": {
+        "mean": 3.44,
+        "std": 1.2977330662008697,
+        "n": 5
+      },
+      "avg_queue": {
+        "mean": 18.122706616536696,
+        "std": 1.0028064623536777,
+        "n": 5
+      }
+    },
+    "dqn|train=simple|eval=simple": {
+      "reward": {
+        "mean": 743.4812666666667,
+        "std": 26.546541940942582,
+        "n": 5
+      },
+      "emerg_acc": {
+        "mean": 98.04216656359513,
+        "std": 1.975120981816339,
+        "n": 5
+      },
+      "amb_delay": {
+        "mean": 0.14285714285714285,
+        "std": 0.08645513169221575,
+        "n": 5
+      },
+      "avg_queue": {
+        "mean": 28.715111111111117,
+        "std": 1.0004812422276517,
+        "n": 5
+      }
+    },
+    "dqn|train=simple|eval=sumo": {
+      "reward": {
+        "mean": 1017.4623333333333,
+        "std": 77.99956929261434,
+        "n": 5
+      },
+      "emerg_acc": {
+        "mean": 97.731051464875,
+        "std": 4.066424824952205,
+        "n": 5
+      },
+      "amb_delay": {
+        "mean": 1.8266666666666667,
+        "std": 4.084550838899616,
+        "n": 5
+      },
+      "avg_queue": {
+        "mean": 17.49711133790055,
+        "std": 0.5384540238583325,
+        "n": 5
+      }
+    },
+    "tabular|train=sumo|eval=simple": {
+      "reward": {
+        "mean": 400.653,
+        "std": 83.35303896879428,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 63.04254792130732,
+        "std": 3.4374786746969646,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 1.4869047619047617,
+        "std": 0.3639762924925174,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 22.384814814814817,
+        "std": 0.5817856010565318,
+        "n": 3
+      }
+    },
+    "tabular|train=sumo|eval=sumo": {
+      "reward": {
+        "mean": 649.3891111111111,
+        "std": 270.4369612835111,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 67.40772170892528,
+        "std": 10.361673848515894,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 14.9,
+        "std": 8.91758562242793,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 15.010569056292374,
+        "std": 0.17785702539520887,
+        "n": 3
+      }
+    },
+    "dqn|train=sumo|eval=simple": {
+      "reward": {
+        "mean": 759.5992222222222,
+        "std": 20.801937731143518,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 97.88577097505669,
+        "std": 2.177463635867678,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 0.0619047619047619,
+        "std": 0.06863588240666463,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 25.584444444444443,
+        "std": 0.7502666192761095,
+        "n": 3
+      }
+    },
+    "dqn|train=sumo|eval=sumo": {
+      "reward": {
+        "mean": 1088.816,
+        "std": 13.23503379083125,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 99.77509636333166,
+        "std": 0.3895445255165746,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 17.014679141714865,
+        "std": 0.3733245784941429,
+        "n": 3
+      }
+    },
+    "tabular|train=mixed|eval=simple": {
+      "reward": {
+        "mean": 455.1296666666667,
+        "std": 25.086083800474878,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 55.028056547323466,
+        "std": 8.588896641385315,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 0.9500000000000001,
+        "std": 0.22099612149149986,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 20.553333333333335,
+        "std": 1.9302772781054995,
+        "n": 3
+      }
+    },
+    "tabular|train=mixed|eval=sumo": {
+      "reward": {
+        "mean": 579.3487777777779,
+        "std": 177.49817953693488,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 63.095858649133085,
+        "std": 12.35698674943337,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 16.833333333333332,
+        "std": 7.002459885243502,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 14.992593569650131,
+        "std": 0.7634055748269358,
+        "n": 3
+      }
+    },
+    "dqn|train=mixed|eval=simple": {
+      "reward": {
+        "mean": 764.7671111111111,
+        "std": 13.100032113333473,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 99.63860544217687,
+        "std": 0.424638272862206,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 0.021428571428571432,
+        "std": 0.03711537444790452,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 26.133333333333336,
+        "std": 0.564651099527422,
+        "n": 3
+      }
+    },
+    "dqn|train=mixed|eval=sumo": {
+      "reward": {
+        "mean": 1055.108,
+        "std": 8.673598433048307,
+        "n": 3
+      },
+      "emerg_acc": {
+        "mean": 100.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "amb_delay": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "avg_queue": {
+        "mean": 17.770500276731383,
+        "std": 0.49718733450471486,
+        "n": 3
+      }
+    }
+  },
+  "per_training_seed": {
+    "tabular|train=simple|eval=simple": {
+      "reward": [
+        633.9186666666666,
+        636.8386666666667,
+        676.3520000000001,
+        682.5816666666666,
+        647.9786666666666
+      ],
+      "emerg_acc": [
+        94.08630921083929,
+        91.42940924989797,
+        94.70118274582559,
+        98.62670068027212,
+        93.47610607854969
+      ],
+      "amb_delay": [
+        0.0,
+        0.0,
+        0.04642857142857143,
+        0.0,
+        0.0
+      ],
+      "avg_queue": [
+        31.53222222222222,
+        28.09777777777778,
+        30.053333333333335,
+        28.084444444444447,
+        27.49777777777778
+      ]
+    },
+    "tabular|train=simple|eval=sumo": {
+      "reward": [
+        713.6906666666667,
+        837.4253333333332,
+        908.5633333333333,
+        870.2736666666666,
+        887.0856666666666
+      ],
+      "emerg_acc": [
+        90.08632410474515,
+        91.3442257347056,
+        93.80228175390714,
+        92.04456654456655,
+        93.22215016951859
+      ],
+      "amb_delay": [
+        4.866666666666666,
+        4.233333333333333,
+        3.6666666666666665,
+        2.933333333333333,
+        1.5
+      ],
+      "avg_queue": [
+        18.801310298368783,
+        17.387436371858566,
+        19.508297924782003,
+        17.127733917904646,
+        17.78875456976949
+      ]
+    },
+    "dqn|train=simple|eval=simple": {
+      "reward": [
+        777.2746666666667,
+        704.6126666666667,
+        753.1606666666668,
+        746.739,
+        735.6193333333333
+      ],
+      "emerg_acc": [
+        100.0,
+        94.92957637600493,
+        98.363739435168,
+        99.36224489795919,
+        97.55527210884352
+      ],
+      "amb_delay": [
+        0.0,
+        0.21428571428571427,
+        0.15714285714285717,
+        0.1357142857142857,
+        0.20714285714285713
+      ],
+      "avg_queue": [
+        27.41111111111111,
+        29.050000000000004,
+        27.992222222222225,
+        29.905555555555562,
+        29.21666666666666
+      ]
+    },
+    "dqn|train=simple|eval=sumo": {
+      "reward": [
+        1096.873,
+        1042.775,
+        887.0763333333332,
+        1035.732,
+        1024.8553333333334
+      ],
+      "emerg_acc": [
+        100.0,
+        100.0,
+        90.51006591447769,
+        99.3015873015873,
+        98.84360410830999
+      ],
+      "amb_delay": [
+        0.0,
+        0.0,
+        9.133333333333333,
+        0.0,
+        0.0
+      ],
+      "avg_queue": [
+        17.490900116456835,
+        17.538811136972807,
+        16.607838675141075,
+        17.887438438378872,
+        17.960568322553158
+      ]
+    },
+    "tabular|train=sumo|eval=simple": {
+      "reward": [
+        471.53433333333334,
+        308.8243333333333,
+        421.60033333333337
+      ],
+      "emerg_acc": [
+        64.56218702976221,
+        59.10715245489682,
+        65.45830427926292
+      ],
+      "amb_delay": [
+        1.2714285714285716,
+        1.907142857142857,
+        1.282142857142857
+      ],
+      "avg_queue": [
+        21.714444444444442,
+        22.757777777777783,
+        22.68222222222222
+      ]
+    },
+    "tabular|train=sumo|eval=sumo": {
+      "reward": [
+        929.1896666666667,
+        389.40599999999995,
+        629.5716666666667
+      ],
+      "emerg_acc": [
+        78.99578745128282,
+        59.034573833308386,
+        64.19280384218465
+      ],
+      "amb_delay": [
+        5.266666666666667,
+        22.866666666666667,
+        16.566666666666666
+      ],
+      "avg_queue": [
+        15.028997511790296,
+        15.178494365359455,
+        14.824215291727366
+      ]
+    },
+    "dqn|train=sumo|eval=simple": {
+      "reward": [
+        779.3260000000001,
+        761.6043333333333,
+        737.8673333333334
+      ],
+      "emerg_acc": [
+        99.87244897959184,
+        98.22704081632652,
+        95.5578231292517
+      ],
+      "amb_delay": [
+        0.0,
+        0.049999999999999996,
+        0.1357142857142857
+      ],
+      "avg_queue": [
+        26.154444444444447,
+        25.86444444444444,
+        24.734444444444442
+      ]
+    },
+    "dqn|train=sumo|eval=sumo": {
+      "reward": [
+        1089.3593333333333,
+        1101.771,
+        1075.3176666666666
+      ],
+      "emerg_acc": [
+        100.0,
+        100.0,
+        99.32528908999498
+      ],
+      "amb_delay": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avg_queue": [
+        16.888803234316644,
+        16.720562921848767,
+        17.434671268979187
+      ]
+    },
+    "tabular|train=mixed|eval=simple": {
+      "reward": [
+        463.4703333333334,
+        426.93566666666663,
+        474.9830000000001
+      ],
+      "emerg_acc": [
+        56.378547569806976,
+        45.843917100026125,
+        62.8617049721373
+      ],
+      "amb_delay": [
+        1.0035714285714286,
+        0.7071428571428571,
+        1.1392857142857145
+      ],
+      "avg_queue": [
+        20.92444444444445,
+        18.464444444444442,
+        22.27111111111111
+      ]
+    },
+    "tabular|train=mixed|eval=sumo": {
+      "reward": [
+        527.5483333333334,
+        433.51333333333326,
+        776.9846666666668
+      ],
+      "emerg_acc": [
+        64.67362572603857,
+        50.02576548727815,
+        74.58818473408255
+      ],
+      "amb_delay": [
+        17.966666666666665,
+        23.2,
+        9.333333333333334
+      ],
+      "avg_queue": [
+        15.665047648052727,
+        14.162765268288139,
+        15.149967792609527
+      ]
+    },
+    "dqn|train=mixed|eval=simple": {
+      "reward": [
+        753.015,
+        778.8909999999998,
+        762.3953333333334
+      ],
+      "emerg_acc": [
+        99.74489795918369,
+        100.0,
+        99.17091836734694
+      ],
+      "amb_delay": [
+        0.0,
+        0.0,
+        0.0642857142857143
+      ],
+      "avg_queue": [
+        25.915555555555564,
+        25.71,
+        26.77444444444444
+      ]
+    },
+    "dqn|train=mixed|eval=sumo": {
+      "reward": [
+        1057.0459999999998,
+        1062.6486666666667,
+        1045.6293333333333
+      ],
+      "emerg_acc": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "amb_delay": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avg_queue": [
+        17.78286446972493,
+        18.261390197794054,
+        17.267246162675164
+      ]
+    }
+  },
+  "gaps": {
+    "tabular|simple": {
+      "sumo_minus_simple_pp": -2.3640319315883005,
+      "paired": {
+        "metric": "emerg_acc",
+        "controller_a": "eval=sumo",
+        "controller_b": "eval=simple",
+        "mean_a": 92.1,
+        "mean_b": 94.464,
+        "mean_difference": -2.364,
+        "n_pairs": 5,
+        "paired_ttest": {
+          "t_statistic": -1.8614,
+          "p_value": 0.136186,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.0625,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.1803,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.136186,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": -0.832,
+          "magnitude": "large",
+          "favors": "eval=simple"
+        },
+        "power_analysis": {
+          "achieved_power": 0.299,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    },
+    "tabular|sumo": {
+      "sumo_minus_simple_pp": 4.365173787617962,
+      "paired": {
+        "metric": "emerg_acc",
+        "controller_a": "eval=sumo",
+        "controller_b": "eval=simple",
+        "mean_a": 67.408,
+        "mean_b": 63.043,
+        "mean_difference": 4.365,
+        "n_pairs": 3,
+        "paired_ttest": {
+          "t_statistic": 0.8651,
+          "p_value": 0.478182,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 3.0,
+          "p_value": 1.0,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.1304,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.478182,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": 0.499,
+          "magnitude": "small",
+          "favors": "eval=sumo"
+        },
+        "power_analysis": {
+          "achieved_power": 0.084,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    },
+    "tabular|mixed": {
+      "sumo_minus_simple_pp": 8.067802101809619,
+      "paired": {
+        "metric": "emerg_acc",
+        "controller_a": "eval=sumo",
+        "controller_b": "eval=simple",
+        "mean_a": 63.096,
+        "mean_b": 55.028,
+        "mean_difference": 8.068,
+        "n_pairs": 3,
+        "paired_ttest": {
+          "t_statistic": 3.6993,
+          "p_value": 0.06593,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.25,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.9004,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.06593,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": 2.136,
+          "magnitude": "large",
+          "favors": "eval=sumo"
+        },
+        "power_analysis": {
+          "achieved_power": 0.512,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    },
+    "dqn|simple": {
+      "sumo_minus_simple_pp": -0.311115098720137,
+      "paired": {
+        "metric": "emerg_acc",
+        "controller_a": "eval=sumo",
+        "controller_b": "eval=simple",
+        "mean_a": 97.731,
+        "mean_b": 98.042,
+        "mean_difference": -0.311,
+        "n_pairs": 5,
+        "paired_ttest": {
+          "t_statistic": -0.1478,
+          "p_value": 0.889621,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 5.0,
+          "p_value": 1.0,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.3959,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.889621,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": -0.066,
+          "magnitude": "negligible",
+          "favors": "eval=simple"
+        },
+        "power_analysis": {
+          "achieved_power": 0.052,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    },
+    "dqn|sumo": {
+      "sumo_minus_simple_pp": 1.889325388274969,
+      "paired": {
+        "metric": "emerg_acc",
+        "controller_a": "eval=sumo",
+        "controller_b": "eval=simple",
+        "mean_a": 99.775,
+        "mean_b": 97.886,
+        "mean_difference": 1.889,
+        "n_pairs": 3,
+        "paired_ttest": {
+          "t_statistic": 1.7953,
+          "p_value": 0.214449,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.25,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.8944,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.214449,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": 1.037,
+          "magnitude": "large",
+          "favors": "eval=sumo"
+        },
+        "power_analysis": {
+          "achieved_power": 0.188,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    },
+    "dqn|mixed": {
+      "sumo_minus_simple_pp": 0.36139455782313235,
+      "paired": {
+        "metric": "emerg_acc",
+        "controller_a": "eval=sumo",
+        "controller_b": "eval=simple",
+        "mean_a": 100.0,
+        "mean_b": 99.639,
+        "mean_difference": 0.361,
+        "n_pairs": 3,
+        "paired_ttest": {
+          "t_statistic": 1.4741,
+          "p_value": 0.27839,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.5827,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.27839,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": 0.851,
+          "magnitude": "large",
+          "favors": "eval=sumo"
+        },
+        "power_analysis": {
+          "achieved_power": 0.145,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    }
+  },
+  "wall_clock_s": 754.7
+}

@@ -1,0 +1,690 @@
+{
+  "description": "Multi-ambulance conflict resolution benchmark",
+  "strategies": [
+    "FIFO",
+    "ETA-Based",
+    "Congestion-Weighted"
+  ],
+  "scenarios": [
+    "two_opposing",
+    "two_adjacent",
+    "triple_rapid",
+    "close_vs_far",
+    "far_then_close",
+    "four_simultaneous",
+    "two_waves",
+    "random"
+  ],
+  "n_seeds": 30,
+  "results": {
+    "two_opposing": {
+      "FIFO": {
+        "reward": {
+          "mean": 482.28,
+          "std": 29.97,
+          "ci_95": 10.73
+        },
+        "avg_queue": {
+          "mean": 26.51,
+          "std": 4.59,
+          "ci_95": 1.64
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 482.28,
+          "std": 29.97,
+          "ci_95": 10.73
+        },
+        "avg_queue": {
+          "mean": 26.51,
+          "std": 4.59,
+          "ci_95": 1.64
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 482.28,
+          "std": 29.97,
+          "ci_95": 10.73
+        },
+        "avg_queue": {
+          "mean": 26.51,
+          "std": 4.59,
+          "ci_95": 1.64
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "two_adjacent": {
+      "FIFO": {
+        "reward": {
+          "mean": 490.58,
+          "std": 36.45,
+          "ci_95": 13.05
+        },
+        "avg_queue": {
+          "mean": 28.04,
+          "std": 5.28,
+          "ci_95": 1.89
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 490.58,
+          "std": 36.45,
+          "ci_95": 13.05
+        },
+        "avg_queue": {
+          "mean": 28.04,
+          "std": 5.28,
+          "ci_95": 1.89
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 490.58,
+          "std": 36.45,
+          "ci_95": 13.05
+        },
+        "avg_queue": {
+          "mean": 28.04,
+          "std": 5.28,
+          "ci_95": 1.89
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "triple_rapid": {
+      "FIFO": {
+        "reward": {
+          "mean": 531.5,
+          "std": 38.78,
+          "ci_95": 13.88
+        },
+        "avg_queue": {
+          "mean": 31.69,
+          "std": 4.25,
+          "ci_95": 1.52
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 9.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 485.93,
+          "std": 42.71,
+          "ci_95": 15.28
+        },
+        "avg_queue": {
+          "mean": 31.17,
+          "std": 4.99,
+          "ci_95": 1.78
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 4.33,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 485.93,
+          "std": 42.71,
+          "ci_95": 15.28
+        },
+        "avg_queue": {
+          "mean": 31.17,
+          "std": 4.99,
+          "ci_95": 1.78
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 4.33,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "close_vs_far": {
+      "FIFO": {
+        "reward": {
+          "mean": 477.9,
+          "std": 31.03,
+          "ci_95": 11.1
+        },
+        "avg_queue": {
+          "mean": 30.59,
+          "std": 4.5,
+          "ci_95": 1.61
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 6.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 447.61,
+          "std": 37.3,
+          "ci_95": 13.35
+        },
+        "avg_queue": {
+          "mean": 31.86,
+          "std": 4.86,
+          "ci_95": 1.74
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 447.61,
+          "std": 37.3,
+          "ci_95": 13.35
+        },
+        "avg_queue": {
+          "mean": 31.86,
+          "std": 4.86,
+          "ci_95": 1.74
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "far_then_close": {
+      "FIFO": {
+        "reward": {
+          "mean": 477.9,
+          "std": 31.03,
+          "ci_95": 11.1
+        },
+        "avg_queue": {
+          "mean": 30.59,
+          "std": 4.5,
+          "ci_95": 1.61
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 5.5,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 477.9,
+          "std": 31.03,
+          "ci_95": 11.1
+        },
+        "avg_queue": {
+          "mean": 30.59,
+          "std": 4.5,
+          "ci_95": 1.61
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 5.5,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 477.9,
+          "std": 31.03,
+          "ci_95": 11.1
+        },
+        "avg_queue": {
+          "mean": 30.59,
+          "std": 4.5,
+          "ci_95": 1.61
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 5.5,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "four_simultaneous": {
+      "FIFO": {
+        "reward": {
+          "mean": 590.66,
+          "std": 32.85,
+          "ci_95": 11.76
+        },
+        "avg_queue": {
+          "mean": 29.1,
+          "std": 4.54,
+          "ci_95": 1.63
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 11.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 590.66,
+          "std": 32.85,
+          "ci_95": 11.76
+        },
+        "avg_queue": {
+          "mean": 29.1,
+          "std": 4.54,
+          "ci_95": 1.63
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 11.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 590.66,
+          "std": 32.85,
+          "ci_95": 11.76
+        },
+        "avg_queue": {
+          "mean": 29.1,
+          "std": 4.54,
+          "ci_95": 1.63
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 11.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "two_waves": {
+      "FIFO": {
+        "reward": {
+          "mean": 598.28,
+          "std": 26.87,
+          "ci_95": 9.61
+        },
+        "avg_queue": {
+          "mean": 29.49,
+          "std": 3.93,
+          "ci_95": 1.41
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 7.33,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 598.28,
+          "std": 26.87,
+          "ci_95": 9.61
+        },
+        "avg_queue": {
+          "mean": 29.49,
+          "std": 3.93,
+          "ci_95": 1.41
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 7.33,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 598.28,
+          "std": 26.87,
+          "ci_95": 9.61
+        },
+        "avg_queue": {
+          "mean": 29.49,
+          "std": 3.93,
+          "ci_95": 1.41
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 7.33,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "emergencies_served": {
+          "mean": 3.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        }
+      }
+    },
+    "random": {
+      "FIFO": {
+        "reward": {
+          "mean": 487.38,
+          "std": 60.23,
+          "ci_95": 21.55
+        },
+        "avg_queue": {
+          "mean": 32.74,
+          "std": 5.89,
+          "ci_95": 2.11
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 7.46,
+          "std": 4.29,
+          "ci_95": 1.54
+        },
+        "emergencies_served": {
+          "mean": 2.53,
+          "std": 0.56,
+          "ci_95": 0.2
+        }
+      },
+      "ETA-Based": {
+        "reward": {
+          "mean": 482.04,
+          "std": 52.75,
+          "ci_95": 18.88
+        },
+        "avg_queue": {
+          "mean": 32.15,
+          "std": 5.64,
+          "ci_95": 2.02
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 6.59,
+          "std": 3.89,
+          "ci_95": 1.39
+        },
+        "emergencies_served": {
+          "mean": 2.57,
+          "std": 0.56,
+          "ci_95": 0.2
+        }
+      },
+      "Congestion-Weighted": {
+        "reward": {
+          "mean": 482.04,
+          "std": 52.75,
+          "ci_95": 18.88
+        },
+        "avg_queue": {
+          "mean": 32.15,
+          "std": 5.64,
+          "ci_95": 2.02
+        },
+        "emergency_accuracy": {
+          "mean": 100.0,
+          "std": 0.0,
+          "ci_95": 0.0
+        },
+        "avg_emergency_delay": {
+          "mean": 6.59,
+          "std": 3.89,
+          "ci_95": 1.39
+        },
+        "emergencies_served": {
+          "mean": 2.57,
+          "std": 0.56,
+          "ci_95": 0.2
+        }
+      }
+    }
+  },
+  "strategy_wins": {
+    "FIFO": 8,
+    "ETA-Based": 0,
+    "Congestion-Weighted": 0
+  }
+}

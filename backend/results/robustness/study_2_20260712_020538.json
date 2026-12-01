@@ -1,0 +1,2825 @@
+{
+  "study": 2,
+  "description": "Single-factor sensitivity",
+  "factors": [
+    "sensor_gaussian_std"
+  ],
+  "results": {
+    "sensor_gaussian_std": {
+      "0.0": {
+        "dqn": {
+          "reward": {
+            "mean": 449.935,
+            "std": 74.527,
+            "ci_95": 26.669,
+            "min": 287.25,
+            "max": 655.33
+          },
+          "avg_queue": {
+            "mean": 24.837,
+            "std": 17.122,
+            "ci_95": 6.127,
+            "min": 5.93,
+            "max": 64.53
+          },
+          "throughput": {
+            "mean": 66.1,
+            "std": 26.291,
+            "ci_95": 9.408,
+            "min": 30.0,
+            "max": 118.0
+          },
+          "switches": {
+            "mean": 15.033,
+            "std": 3.209,
+            "ci_95": 1.148,
+            "min": 10.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.413,
+            "std": 2.239,
+            "ci_95": 0.801,
+            "min": 89.5,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.373,
+            "std": 0.474,
+            "ci_95": 0.169,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 433.754,
+            "std": 66.66,
+            "ci_95": 23.854,
+            "min": 284.13,
+            "max": 577.66
+          },
+          "avg_queue": {
+            "mean": 27.006,
+            "std": 16.499,
+            "ci_95": 5.904,
+            "min": 9.2,
+            "max": 65.6
+          },
+          "throughput": {
+            "mean": 64.233,
+            "std": 24.986,
+            "ci_95": 8.941,
+            "min": 25.0,
+            "max": 118.0
+          },
+          "switches": {
+            "mean": 10.7,
+            "std": 3.153,
+            "ci_95": 1.128,
+            "min": 5.0,
+            "max": 17.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.07,
+            "std": 2.415,
+            "ci_95": 0.864,
+            "min": 90.9,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.395,
+            "std": 0.466,
+            "ci_95": 0.167,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 467.433,
+            "std": 85.747,
+            "ci_95": 30.684,
+            "min": 363.28,
+            "max": 686.0
+          },
+          "avg_queue": {
+            "mean": 23.752,
+            "std": 17.288,
+            "ci_95": 6.186,
+            "min": 3.43,
+            "max": 65.47
+          },
+          "throughput": {
+            "mean": 65.7,
+            "std": 25.564,
+            "ci_95": 9.148,
+            "min": 29.0,
+            "max": 115.0
+          },
+          "switches": {
+            "mean": 11.567,
+            "std": 3.273,
+            "ci_95": 1.171,
+            "min": 7.0,
+            "max": 20.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -40.578,
+            "std": 80.939,
+            "ci_95": 28.964,
+            "min": -163.25,
+            "max": 149.09
+          },
+          "avg_queue": {
+            "mean": 30.652,
+            "std": 17.478,
+            "ci_95": 6.254,
+            "min": 9.3,
+            "max": 64.1
+          },
+          "throughput": {
+            "mean": 72.0,
+            "std": 27.806,
+            "ci_95": 9.95,
+            "min": 30.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.232,
+            "std": 127.19,
+            "ci_95": 45.514,
+            "min": -400.45,
+            "max": 97.58
+          },
+          "avg_queue": {
+            "mean": 25.9,
+            "std": 17.55,
+            "ci_95": 6.28,
+            "min": 5.63,
+            "max": 62.17
+          },
+          "throughput": {
+            "mean": 67.333,
+            "std": 28.441,
+            "ci_95": 10.177,
+            "min": 16.0,
+            "max": 121.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      },
+      "0.05": {
+        "dqn": {
+          "reward": {
+            "mean": 454.978,
+            "std": 64.306,
+            "ci_95": 23.012,
+            "min": 341.34,
+            "max": 606.63
+          },
+          "avg_queue": {
+            "mean": 24.56,
+            "std": 15.702,
+            "ci_95": 5.619,
+            "min": 5.8,
+            "max": 61.03
+          },
+          "throughput": {
+            "mean": 68.033,
+            "std": 27.698,
+            "ci_95": 9.912,
+            "min": 30.0,
+            "max": 126.0
+          },
+          "switches": {
+            "mean": 14.867,
+            "std": 3.096,
+            "ci_95": 1.108,
+            "min": 9.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.313,
+            "std": 2.936,
+            "ci_95": 1.05,
+            "min": 84.2,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.367,
+            "std": 0.469,
+            "ci_95": 0.168,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 427.398,
+            "std": 69.157,
+            "ci_95": 24.748,
+            "min": 301.34,
+            "max": 656.5
+          },
+          "avg_queue": {
+            "mean": 26.633,
+            "std": 14.752,
+            "ci_95": 5.279,
+            "min": 8.47,
+            "max": 63.53
+          },
+          "throughput": {
+            "mean": 65.733,
+            "std": 25.538,
+            "ci_95": 9.139,
+            "min": 31.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 10.867,
+            "std": 3.019,
+            "ci_95": 1.08,
+            "min": 7.0,
+            "max": 19.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.133,
+            "std": 2.246,
+            "ci_95": 0.804,
+            "min": 91.7,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.403,
+            "std": 0.487,
+            "ci_95": 0.174,
+            "min": 1.2,
+            "max": 3.73
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 445.599,
+            "std": 80.428,
+            "ci_95": 28.781,
+            "min": 334.93,
+            "max": 707.17
+          },
+          "avg_queue": {
+            "mean": 25.222,
+            "std": 17.953,
+            "ci_95": 6.424,
+            "min": 4.23,
+            "max": 67.7
+          },
+          "throughput": {
+            "mean": 67.467,
+            "std": 26.972,
+            "ci_95": 9.652,
+            "min": 36.0,
+            "max": 125.0
+          },
+          "switches": {
+            "mean": 11.3,
+            "std": 3.257,
+            "ci_95": 1.166,
+            "min": 7.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -33.186,
+            "std": 86.392,
+            "ci_95": 30.915,
+            "min": -186.6,
+            "max": 172.0
+          },
+          "avg_queue": {
+            "mean": 31.99,
+            "std": 18.744,
+            "ci_95": 6.707,
+            "min": 10.97,
+            "max": 70.73
+          },
+          "throughput": {
+            "mean": 74.1,
+            "std": 26.396,
+            "ci_95": 9.446,
+            "min": 36.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.514,
+            "std": 120.499,
+            "ci_95": 43.12,
+            "min": -357.48,
+            "max": 80.91
+          },
+          "avg_queue": {
+            "mean": 26.283,
+            "std": 17.902,
+            "ci_95": 6.406,
+            "min": 5.9,
+            "max": 70.0
+          },
+          "throughput": {
+            "mean": 68.633,
+            "std": 27.619,
+            "ci_95": 9.883,
+            "min": 22.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      },
+      "0.1": {
+        "dqn": {
+          "reward": {
+            "mean": 449.076,
+            "std": 65.892,
+            "ci_95": 23.579,
+            "min": 341.34,
+            "max": 606.63
+          },
+          "avg_queue": {
+            "mean": 24.746,
+            "std": 15.95,
+            "ci_95": 5.708,
+            "min": 5.8,
+            "max": 61.03
+          },
+          "throughput": {
+            "mean": 68.167,
+            "std": 27.437,
+            "ci_95": 9.818,
+            "min": 30.0,
+            "max": 127.0
+          },
+          "switches": {
+            "mean": 14.833,
+            "std": 3.142,
+            "ci_95": 1.124,
+            "min": 9.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.9,
+            "std": 4.01,
+            "ci_95": 1.435,
+            "min": 78.9,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.369,
+            "std": 0.479,
+            "ci_95": 0.171,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 423.078,
+            "std": 63.251,
+            "ci_95": 22.634,
+            "min": 321.3,
+            "max": 656.5
+          },
+          "avg_queue": {
+            "mean": 26.729,
+            "std": 15.171,
+            "ci_95": 5.429,
+            "min": 8.47,
+            "max": 62.47
+          },
+          "throughput": {
+            "mean": 65.8,
+            "std": 25.445,
+            "ci_95": 9.105,
+            "min": 32.0,
+            "max": 114.0
+          },
+          "switches": {
+            "mean": 11.433,
+            "std": 3.393,
+            "ci_95": 1.214,
+            "min": 7.0,
+            "max": 19.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.293,
+            "std": 2.139,
+            "ci_95": 0.765,
+            "min": 91.7,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.394,
+            "std": 0.468,
+            "ci_95": 0.167,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 440.017,
+            "std": 79.541,
+            "ci_95": 28.463,
+            "min": 334.93,
+            "max": 707.17
+          },
+          "avg_queue": {
+            "mean": 25.264,
+            "std": 17.982,
+            "ci_95": 6.435,
+            "min": 4.23,
+            "max": 67.7
+          },
+          "throughput": {
+            "mean": 68.267,
+            "std": 27.281,
+            "ci_95": 9.762,
+            "min": 36.0,
+            "max": 125.0
+          },
+          "switches": {
+            "mean": 11.3,
+            "std": 3.206,
+            "ci_95": 1.147,
+            "min": 7.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -33.186,
+            "std": 86.392,
+            "ci_95": 30.915,
+            "min": -186.6,
+            "max": 172.0
+          },
+          "avg_queue": {
+            "mean": 31.99,
+            "std": 18.744,
+            "ci_95": 6.707,
+            "min": 10.97,
+            "max": 70.73
+          },
+          "throughput": {
+            "mean": 74.1,
+            "std": 26.396,
+            "ci_95": 9.446,
+            "min": 36.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.514,
+            "std": 120.499,
+            "ci_95": 43.12,
+            "min": -357.48,
+            "max": 80.91
+          },
+          "avg_queue": {
+            "mean": 26.283,
+            "std": 17.902,
+            "ci_95": 6.406,
+            "min": 5.9,
+            "max": 70.0
+          },
+          "throughput": {
+            "mean": 68.633,
+            "std": 27.619,
+            "ci_95": 9.883,
+            "min": 22.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      },
+      "0.15": {
+        "dqn": {
+          "reward": {
+            "mean": 449.199,
+            "std": 65.916,
+            "ci_95": 23.588,
+            "min": 334.84,
+            "max": 606.63
+          },
+          "avg_queue": {
+            "mean": 24.737,
+            "std": 16.316,
+            "ci_95": 5.839,
+            "min": 5.87,
+            "max": 61.03
+          },
+          "throughput": {
+            "mean": 67.967,
+            "std": 26.812,
+            "ci_95": 9.595,
+            "min": 31.0,
+            "max": 121.0
+          },
+          "switches": {
+            "mean": 14.867,
+            "std": 3.344,
+            "ci_95": 1.197,
+            "min": 9.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.9,
+            "std": 4.01,
+            "ci_95": 1.435,
+            "min": 78.9,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.365,
+            "std": 0.484,
+            "ci_95": 0.173,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 423.349,
+            "std": 53.773,
+            "ci_95": 19.243,
+            "min": 280.0,
+            "max": 573.92
+          },
+          "avg_queue": {
+            "mean": 26.784,
+            "std": 15.316,
+            "ci_95": 5.481,
+            "min": 8.87,
+            "max": 62.47
+          },
+          "throughput": {
+            "mean": 65.533,
+            "std": 25.688,
+            "ci_95": 9.192,
+            "min": 32.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 11.3,
+            "std": 3.046,
+            "ci_95": 1.09,
+            "min": 7.0,
+            "max": 19.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.36,
+            "std": 2.509,
+            "ci_95": 0.898,
+            "min": 87.5,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.388,
+            "std": 0.451,
+            "ci_95": 0.162,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 440.157,
+            "std": 85.524,
+            "ci_95": 30.604,
+            "min": 307.69,
+            "max": 707.17
+          },
+          "avg_queue": {
+            "mean": 25.283,
+            "std": 18.218,
+            "ci_95": 6.519,
+            "min": 4.23,
+            "max": 67.7
+          },
+          "throughput": {
+            "mean": 67.367,
+            "std": 26.047,
+            "ci_95": 9.321,
+            "min": 36.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 11.433,
+            "std": 3.19,
+            "ci_95": 1.142,
+            "min": 7.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -33.186,
+            "std": 86.392,
+            "ci_95": 30.915,
+            "min": -186.6,
+            "max": 172.0
+          },
+          "avg_queue": {
+            "mean": 31.99,
+            "std": 18.744,
+            "ci_95": 6.707,
+            "min": 10.97,
+            "max": 70.73
+          },
+          "throughput": {
+            "mean": 74.1,
+            "std": 26.396,
+            "ci_95": 9.446,
+            "min": 36.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.514,
+            "std": 120.499,
+            "ci_95": 43.12,
+            "min": -357.48,
+            "max": 80.91
+          },
+          "avg_queue": {
+            "mean": 26.283,
+            "std": 17.902,
+            "ci_95": 6.406,
+            "min": 5.9,
+            "max": 70.0
+          },
+          "throughput": {
+            "mean": 68.633,
+            "std": 27.619,
+            "ci_95": 9.883,
+            "min": 22.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      },
+      "0.2": {
+        "dqn": {
+          "reward": {
+            "mean": 440.296,
+            "std": 70.172,
+            "ci_95": 25.111,
+            "min": 293.9,
+            "max": 636.88
+          },
+          "avg_queue": {
+            "mean": 24.731,
+            "std": 16.078,
+            "ci_95": 5.754,
+            "min": 6.5,
+            "max": 60.77
+          },
+          "throughput": {
+            "mean": 67.633,
+            "std": 26.566,
+            "ci_95": 9.507,
+            "min": 31.0,
+            "max": 121.0
+          },
+          "switches": {
+            "mean": 15.167,
+            "std": 3.11,
+            "ci_95": 1.113,
+            "min": 9.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.693,
+            "std": 4.106,
+            "ci_95": 1.469,
+            "min": 78.9,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.365,
+            "std": 0.483,
+            "ci_95": 0.173,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 416.116,
+            "std": 58.324,
+            "ci_95": 20.871,
+            "min": 271.5,
+            "max": 572.75
+          },
+          "avg_queue": {
+            "mean": 26.374,
+            "std": 15.312,
+            "ci_95": 5.479,
+            "min": 9.37,
+            "max": 63.93
+          },
+          "throughput": {
+            "mean": 66.1,
+            "std": 25.947,
+            "ci_95": 9.285,
+            "min": 32.0,
+            "max": 126.0
+          },
+          "switches": {
+            "mean": 11.267,
+            "std": 2.999,
+            "ci_95": 1.073,
+            "min": 7.0,
+            "max": 19.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.597,
+            "std": 3.432,
+            "ci_95": 1.228,
+            "min": 87.5,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.405,
+            "std": 0.444,
+            "ci_95": 0.159,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 437.877,
+            "std": 82.456,
+            "ci_95": 29.507,
+            "min": 315.31,
+            "max": 707.17
+          },
+          "avg_queue": {
+            "mean": 25.244,
+            "std": 18.205,
+            "ci_95": 6.515,
+            "min": 4.23,
+            "max": 67.7
+          },
+          "throughput": {
+            "mean": 67.167,
+            "std": 26.849,
+            "ci_95": 9.608,
+            "min": 30.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 11.6,
+            "std": 3.105,
+            "ci_95": 1.111,
+            "min": 7.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -33.186,
+            "std": 86.392,
+            "ci_95": 30.915,
+            "min": -186.6,
+            "max": 172.0
+          },
+          "avg_queue": {
+            "mean": 31.99,
+            "std": 18.744,
+            "ci_95": 6.707,
+            "min": 10.97,
+            "max": 70.73
+          },
+          "throughput": {
+            "mean": 74.1,
+            "std": 26.396,
+            "ci_95": 9.446,
+            "min": 36.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.514,
+            "std": 120.499,
+            "ci_95": 43.12,
+            "min": -357.48,
+            "max": 80.91
+          },
+          "avg_queue": {
+            "mean": 26.283,
+            "std": 17.902,
+            "ci_95": 6.406,
+            "min": 5.9,
+            "max": 70.0
+          },
+          "throughput": {
+            "mean": 68.633,
+            "std": 27.619,
+            "ci_95": 9.883,
+            "min": 22.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      },
+      "0.25": {
+        "dqn": {
+          "reward": {
+            "mean": 438.338,
+            "std": 69.506,
+            "ci_95": 24.872,
+            "min": 302.57,
+            "max": 636.88
+          },
+          "avg_queue": {
+            "mean": 24.436,
+            "std": 15.837,
+            "ci_95": 5.667,
+            "min": 6.5,
+            "max": 59.67
+          },
+          "throughput": {
+            "mean": 68.2,
+            "std": 27.185,
+            "ci_95": 9.728,
+            "min": 31.0,
+            "max": 127.0
+          },
+          "switches": {
+            "mean": 15.2,
+            "std": 2.891,
+            "ci_95": 1.035,
+            "min": 11.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.387,
+            "std": 4.345,
+            "ci_95": 1.555,
+            "min": 78.9,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.366,
+            "std": 0.483,
+            "ci_95": 0.173,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 421.827,
+            "std": 65.704,
+            "ci_95": 23.512,
+            "min": 271.5,
+            "max": 593.83
+          },
+          "avg_queue": {
+            "mean": 26.343,
+            "std": 15.707,
+            "ci_95": 5.621,
+            "min": 8.4,
+            "max": 63.93
+          },
+          "throughput": {
+            "mean": 65.9,
+            "std": 24.467,
+            "ci_95": 8.755,
+            "min": 29.0,
+            "max": 113.0
+          },
+          "switches": {
+            "mean": 11.467,
+            "std": 2.86,
+            "ci_95": 1.024,
+            "min": 7.0,
+            "max": 17.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.797,
+            "std": 2.915,
+            "ci_95": 1.043,
+            "min": 87.5,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.405,
+            "std": 0.472,
+            "ci_95": 0.169,
+            "min": 1.2,
+            "max": 3.73
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 429.434,
+            "std": 82.845,
+            "ci_95": 29.646,
+            "min": 303.58,
+            "max": 707.17
+          },
+          "avg_queue": {
+            "mean": 25.32,
+            "std": 18.266,
+            "ci_95": 6.536,
+            "min": 4.3,
+            "max": 67.7
+          },
+          "throughput": {
+            "mean": 66.833,
+            "std": 26.411,
+            "ci_95": 9.451,
+            "min": 30.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 11.5,
+            "std": 3.03,
+            "ci_95": 1.084,
+            "min": 7.0,
+            "max": 22.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -33.186,
+            "std": 86.392,
+            "ci_95": 30.915,
+            "min": -186.6,
+            "max": 172.0
+          },
+          "avg_queue": {
+            "mean": 31.99,
+            "std": 18.744,
+            "ci_95": 6.707,
+            "min": 10.97,
+            "max": 70.73
+          },
+          "throughput": {
+            "mean": 74.1,
+            "std": 26.396,
+            "ci_95": 9.446,
+            "min": 36.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.514,
+            "std": 120.499,
+            "ci_95": 43.12,
+            "min": -357.48,
+            "max": 80.91
+          },
+          "avg_queue": {
+            "mean": 26.283,
+            "std": 17.902,
+            "ci_95": 6.406,
+            "min": 5.9,
+            "max": 70.0
+          },
+          "throughput": {
+            "mean": 68.633,
+            "std": 27.619,
+            "ci_95": 9.883,
+            "min": 22.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      },
+      "0.3": {
+        "dqn": {
+          "reward": {
+            "mean": 432.741,
+            "std": 69.657,
+            "ci_95": 24.927,
+            "min": 302.57,
+            "max": 636.88
+          },
+          "avg_queue": {
+            "mean": 24.565,
+            "std": 15.758,
+            "ci_95": 5.639,
+            "min": 6.8,
+            "max": 59.67
+          },
+          "throughput": {
+            "mean": 67.933,
+            "std": 27.303,
+            "ci_95": 9.77,
+            "min": 29.0,
+            "max": 127.0
+          },
+          "switches": {
+            "mean": 15.0,
+            "std": 2.887,
+            "ci_95": 1.033,
+            "min": 11.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 98.2,
+            "std": 4.392,
+            "ci_95": 1.572,
+            "min": 78.9,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.368,
+            "std": 0.481,
+            "ci_95": 0.172,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "q_learning": {
+          "reward": {
+            "mean": 428.171,
+            "std": 62.635,
+            "ci_95": 22.414,
+            "min": 299.33,
+            "max": 593.83
+          },
+          "avg_queue": {
+            "mean": 26.255,
+            "std": 16.02,
+            "ci_95": 5.733,
+            "min": 6.87,
+            "max": 63.93
+          },
+          "throughput": {
+            "mean": 65.4,
+            "std": 24.052,
+            "ci_95": 8.607,
+            "min": 28.0,
+            "max": 113.0
+          },
+          "switches": {
+            "mean": 11.833,
+            "std": 2.672,
+            "ci_95": 0.956,
+            "min": 8.0,
+            "max": 19.0
+          },
+          "emergency_accuracy": {
+            "mean": 99.627,
+            "std": 1.425,
+            "ci_95": 0.51,
+            "min": 93.3,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.387,
+            "std": 0.465,
+            "ci_95": 0.167,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "rule_based": {
+          "reward": {
+            "mean": 430.567,
+            "std": 83.463,
+            "ci_95": 29.867,
+            "min": 293.28,
+            "max": 707.17
+          },
+          "avg_queue": {
+            "mean": 25.536,
+            "std": 18.496,
+            "ci_95": 6.619,
+            "min": 4.43,
+            "max": 67.7
+          },
+          "throughput": {
+            "mean": 66.0,
+            "std": 26.502,
+            "ci_95": 9.483,
+            "min": 35.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 11.733,
+            "std": 2.792,
+            "ci_95": 0.999,
+            "min": 8.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 100.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "avg_emergency_response": {
+            "mean": 2.377,
+            "std": 0.463,
+            "ci_95": 0.166,
+            "min": 1.2,
+            "max": 3.5
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "fixed": {
+          "reward": {
+            "mean": -33.186,
+            "std": 86.392,
+            "ci_95": 30.915,
+            "min": -186.6,
+            "max": 172.0
+          },
+          "avg_queue": {
+            "mean": 31.99,
+            "std": 18.744,
+            "ci_95": 6.707,
+            "min": 10.97,
+            "max": 70.73
+          },
+          "throughput": {
+            "mean": 74.1,
+            "std": 26.396,
+            "ci_95": 9.446,
+            "min": 36.0,
+            "max": 117.0
+          },
+          "switches": {
+            "mean": 6.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "emergency_accuracy": {
+            "mean": 84.08,
+            "std": 6.676,
+            "ci_95": 2.389,
+            "min": 68.8,
+            "max": 94.1
+          },
+          "avg_emergency_response": {
+            "mean": 2.417,
+            "std": 0.438,
+            "ci_95": 0.157,
+            "min": 1.33,
+            "max": 3.43
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        },
+        "random": {
+          "reward": {
+            "mean": -163.514,
+            "std": 120.499,
+            "ci_95": 43.12,
+            "min": -357.48,
+            "max": 80.91
+          },
+          "avg_queue": {
+            "mean": 26.283,
+            "std": 17.902,
+            "ci_95": 6.406,
+            "min": 5.9,
+            "max": 70.0
+          },
+          "throughput": {
+            "mean": 68.633,
+            "std": 27.619,
+            "ci_95": 9.883,
+            "min": 22.0,
+            "max": 119.0
+          },
+          "switches": {
+            "mean": 16.633,
+            "std": 1.975,
+            "ci_95": 0.707,
+            "min": 12.0,
+            "max": 21.0
+          },
+          "emergency_accuracy": {
+            "mean": 31.853,
+            "std": 14.362,
+            "ci_95": 5.139,
+            "min": 10.5,
+            "max": 71.4
+          },
+          "avg_emergency_response": {
+            "mean": 2.197,
+            "std": 0.899,
+            "ci_95": 0.322,
+            "min": 0.67,
+            "max": 4.0
+          },
+          "false_positives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "false_negatives": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "packet_drops": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "zone_misclassifications": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "avg_latency": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "n_seeds": 30
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "study": "dueling_per_30seed",
+  "environment": "simplified queueing simulator",
+  "train_seeds": [
+    42,
+    1337,
+    7777,
+    2024,
+    9999,
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    111,
+    222,
+    333,
+    444,
+    555,
+    666,
+    777,
+    888,
+    999,
+    1212,
+    2323,
+    3434,
+    4545,
+    5656,
+    6767,
+    7878
+  ],
+  "eval_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+  ],
+  "episodes_per_agent": 300,
+  "summary": {
+    "baseline": {
+      "reward": {
+        "mean": 785.5250888888888,
+        "std": 15.37733373446443,
+        "n": 30
+      },
+      "emerg_acc": {
+        "mean": 98.46940267335005,
+        "std": 2.420400560506665,
+        "n": 30
+      },
+      "amb_delay": {
+        "mean": 0.026518518518518518,
+        "std": 0.08238656731334752,
+        "n": 30
+      },
+      "avg_queue": {
+        "mean": 30.48133333333333,
+        "std": 1.326978290541136,
+        "n": 30
+      }
+    },
+    "dueling_per": {
+      "reward": {
+        "mean": 784.7621555555556,
+        "std": 14.212386141568098,
+        "n": 30
+      },
+      "emerg_acc": {
+        "mean": 99.44958925090505,
+        "std": 0.6657549301371816,
+        "n": 30
+      },
+      "amb_delay": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 30
+      },
+      "avg_queue": {
+        "mean": 31.46585185185185,
+        "std": 1.5578877408659288,
+        "n": 30
+      }
+    }
+  },
+  "raw": {
+    "baseline": {
+      "reward": [
+        757.554,
+        759.9753333333333,
+        794.2560000000001,
+        792.2473333333332,
+        790.0386666666667,
+        781.2713333333332,
+        788.538,
+        807.7573333333333,
+        777.6686666666667,
+        786.7413333333333,
+        786.0893333333333,
+        771.1133333333332,
+        789.4713333333334,
+        796.172,
+        797.3686666666666,
+        796.9326666666667,
+        789.7639999999999,
+        794.4879999999998,
+        772.9786666666666,
+        788.8726666666668,
+        788.198,
+        798.6759999999998,
+        792.1466666666664,
+        788.7466666666667,
+        798.4826666666664,
+        733.7786666666667,
+        784.5880000000001,
+        805.0686666666666,
+        767.0526666666666,
+        789.7159999999999
+      ],
+      "emerg_acc": [
+        98.25,
+        93.75689223057643,
+        98.73015873015873,
+        100.0,
+        100.0,
+        98.1984126984127,
+        99.04761904761905,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        94.1984126984127,
+        99.36507936507935,
+        100.0,
+        100.0,
+        98.73015873015873,
+        100.0,
+        100.0,
+        96.44736842105264,
+        99.68253968253968,
+        100.0,
+        99.68253968253968,
+        99.68253968253968,
+        96.59022556390977,
+        98.03174603174602,
+        89.8669590643275,
+        99.36507936507935,
+        99.44444444444444,
+        95.01190476190477,
+        100.0
+      ],
+      "amb_delay": [
+        0.17777777777777778,
+        0.10666666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.10666666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.40444444444444444,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avg_queue": [
+        31.26888888888889,
+        28.786666666666658,
+        29.257777777777783,
+        31.066666666666666,
+        29.971111111111107,
+        30.940000000000005,
+        30.14666666666666,
+        29.737777777777772,
+        31.502222222222212,
+        33.346666666666664,
+        31.660000000000004,
+        28.08222222222222,
+        31.422222222222217,
+        30.144444444444442,
+        31.11777777777778,
+        29.19111111111111,
+        32.84888888888889,
+        30.25111111111111,
+        30.591111111111104,
+        31.395555555555557,
+        29.86888888888889,
+        30.266666666666662,
+        32.03111111111111,
+        29.179999999999996,
+        30.686666666666667,
+        27.599999999999998,
+        32.04,
+        29.257777777777783,
+        29.43555555555555,
+        31.34444444444444
+      ]
+    },
+    "dueling_per": {
+      "reward": [
+        788.9719999999999,
+        804.1353333333333,
+        770.9586666666668,
+        789.7566666666665,
+        766.5413333333331,
+        786.8233333333334,
+        791.6306666666666,
+        799.6133333333332,
+        785.9606666666666,
+        787.8646666666667,
+        805.4633333333333,
+        783.6740000000001,
+        790.604,
+        797.9619999999999,
+        760.85,
+        783.3713333333334,
+        771.7673333333332,
+        784.9886666666667,
+        791.0719999999999,
+        786.4673333333334,
+        780.9146666666664,
+        766.0546666666669,
+        786.142,
+        743.2046666666666,
+        782.1406666666667,
+        804.5060000000002,
+        804.3113333333333,
+        787.2106666666665,
+        767.9953333333332,
+        791.9079999999999
+      ],
+      "emerg_acc": [
+        100.0,
+        100.0,
+        99.04761904761905,
+        100.0,
+        99.04761904761905,
+        99.04761904761905,
+        99.04761904761905,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        99.36507936507935,
+        99.04761904761905,
+        100.0,
+        100.0,
+        98.10776942355889,
+        100.0,
+        99.36507936507935,
+        98.37698412698413,
+        99.04761904761905,
+        99.36507936507935,
+        100.0,
+        100.0,
+        97.47911445279867,
+        100.0,
+        100.0,
+        100.0,
+        99.04761904761905,
+        99.04761904761905,
+        99.04761904761905
+      ],
+      "amb_delay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avg_queue": [
+        31.277777777777775,
+        29.37777777777778,
+        32.864444444444445,
+        31.726666666666667,
+        34.00444444444445,
+        31.008888888888887,
+        30.11555555555556,
+        29.61333333333333,
+        30.851111111111106,
+        31.940000000000005,
+        29.682222222222222,
+        30.266666666666666,
+        29.664444444444438,
+        30.173333333333336,
+        34.46000000000001,
+        30.866666666666664,
+        31.279999999999998,
+        33.57555555555556,
+        30.233333333333334,
+        30.253333333333334,
+        32.07333333333334,
+        32.486666666666665,
+        32.35111111111111,
+        34.135555555555555,
+        33.04222222222222,
+        30.642222222222227,
+        30.095555555555556,
+        30.515555555555554,
+        34.544444444444444,
+        30.853333333333335
+      ]
+    }
+  },
+  "variance_tests": {
+    "reward": {
+      "std_baseline": 15.37733373446443,
+      "std_dueling_per": 14.212386141568098,
+      "variance_ratio_baseline_over_variant": 1.1706527319106177,
+      "levene_p": 0.9872868323946065,
+      "bartlett_p": 0.6741791365421582,
+      "n": 30
+    },
+    "emerg_acc": {
+      "std_baseline": 2.420400560506665,
+      "std_dueling_per": 0.6657549301371816,
+      "variance_ratio_baseline_over_variant": 13.217390075945955,
+      "levene_p": 0.02942496618138463,
+      "bartlett_p": 6.278715870690975e-10,
+      "n": 30
+    },
+    "amb_delay": {
+      "std_baseline": 0.08238656731334752,
+      "std_dueling_per": 0.0,
+      "variance_ratio_baseline_over_variant": 6787546.473676742,
+      "levene_p": 0.08316749297111185,
+      "bartlett_p": 0.0,
+      "n": 30
+    },
+    "avg_queue": {
+      "std_baseline": 1.326978290541136,
+      "std_dueling_per": 1.5578877408659288,
+      "variance_ratio_baseline_over_variant": 0.7255299017343042,
+      "levene_p": 0.4422862873101623,
+      "bartlett_p": 0.392692937204676,
+      "n": 30
+    }
+  },
+  "central_tendency": [
+    {
+      "metric": "reward",
+      "controller_a": "baseline",
+      "controller_b": "dueling_per",
+      "mean_a": 785.525,
+      "mean_b": 784.762,
+      "mean_difference": 0.763,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 0.1767,
+        "p_value": 0.860936,
+        "significant_at_05": false,
+        "stars": "ns"
+      },
+      "wilcoxon": {
+        "statistic": 206.0,
+        "p_value": 0.597808,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.1739,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.860936,
+        "significant_at_05": false
+      },
+      "effect_size": {
+        "cohens_d": 0.032,
+        "magnitude": "negligible",
+        "favors": "baseline"
+      },
+      "power_analysis": {
+        "achieved_power": 0.053,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      }
+    },
+    {
+      "metric": "emerg_acc",
+      "controller_a": "baseline",
+      "controller_b": "dueling_per",
+      "mean_a": 98.469,
+      "mean_b": 99.45,
+      "mean_difference": -0.98,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.2022,
+        "p_value": 0.035757,
+        "significant_at_05": true,
+        "stars": "*"
+      },
+      "wilcoxon": {
+        "statistic": 64.0,
+        "p_value": 0.073255,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.073255,
+        "significant_at_05": false
+      },
+      "effect_size": {
+        "cohens_d": -0.402,
+        "magnitude": "small",
+        "favors": "dueling_per"
+      },
+      "power_analysis": {
+        "achieved_power": 0.567,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      }
+    },
+    {
+      "metric": "amb_delay",
+      "controller_a": "baseline",
+      "controller_b": "dueling_per",
+      "mean_a": 0.027,
+      "mean_b": 0.0,
+      "mean_difference": 0.027,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 1.763,
+        "p_value": 0.088436,
+        "significant_at_05": false,
+        "stars": "ns"
+      },
+      "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0656,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.0656,
+        "significant_at_05": false
+      },
+      "effect_size": {
+        "cohens_d": 0.322,
+        "magnitude": "small",
+        "favors": "baseline"
+      },
+      "power_analysis": {
+        "achieved_power": 0.399,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      }
+    },
+    {
+      "metric": "avg_queue",
+      "controller_a": "baseline",
+      "controller_b": "dueling_per",
+      "mean_a": 30.481,
+      "mean_b": 31.466,
+      "mean_difference": -0.985,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.5967,
+        "p_value": 0.014627,
+        "significant_at_05": true,
+        "stars": "*"
+      },
+      "wilcoxon": {
+        "statistic": 128.0,
+        "p_value": 0.030985,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.1438,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.014627,
+        "significant_at_05": true
+      },
+      "effect_size": {
+        "cohens_d": -0.474,
+        "magnitude": "small",
+        "favors": "dueling_per"
+      },
+      "power_analysis": {
+        "achieved_power": 0.709,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      }
+    }
+  ],
+  "wall_clock_s": 1648.3
+}

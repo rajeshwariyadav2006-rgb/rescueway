@@ -1,0 +1,31 @@
+{
+  "config": {
+    "episodes": 5,
+    "pattern": "medium",
+    "duration": 300,
+    "lr": 0.0005,
+    "gamma": 0.95,
+    "batch_size": 64,
+    "buffer_size": 100000,
+    "target_update": 1000,
+    "hidden_dim": 128,
+    "ambulance_prob": 0.7,
+    "base_seed": 42
+  },
+  "results": {
+    "total_episodes": 5,
+    "total_time_seconds": 12.4,
+    "final_avg_reward_20": 6.27,
+    "best_avg_reward_20": -Infinity,
+    "final_epsilon": 0.05,
+    "train_steps": 264,
+    "buffer_final_size": 264
+  },
+  "reward_history": [
+    -395.3,
+    -232.35,
+    675.81,
+    -874.96,
+    858.14
+  ]
+}

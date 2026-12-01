@@ -1,0 +1,181 @@
+{
+  "timestamp": "20260720_221846",
+  "version": "v2_with_dqn",
+  "config": {
+    "episodes": 2,
+    "pattern": "medium",
+    "duration": 150
+  },
+  "results": {
+    "Double DQN": {
+      "name": "Double DQN",
+      "episodes": 2,
+      "pattern": "medium",
+      "reward": {
+        "mean": -524.86,
+        "std": 89.76,
+        "ci_95": 124.4,
+        "per_episode": [
+          -435.1,
+          -614.62
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 42.0,
+        "total_ambulances": 2
+      },
+      "queue": {
+        "mean": 14.1
+      },
+      "wait_time": {
+        "mean": 546.96
+      },
+      "emergency": {
+        "accuracy": 0.0,
+        "avg_response": 0.0
+      },
+      "throughput": {
+        "mean": 9.5
+      },
+      "switches": {
+        "mean": 1.0
+      }
+    },
+    "Q-Learning RL": {
+      "name": "Q-Learning RL",
+      "episodes": 2,
+      "pattern": "medium",
+      "reward": {
+        "mean": 688.78,
+        "std": 24.78,
+        "ci_95": 34.34,
+        "per_episode": [
+          664.0,
+          713.56
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 0.0,
+        "total_ambulances": 0
+      },
+      "queue": {
+        "mean": 11.75
+      },
+      "wait_time": {
+        "mean": 410.71
+      },
+      "emergency": {
+        "accuracy": 9.6,
+        "avg_response": 10.5
+      },
+      "throughput": {
+        "mean": 17.0
+      },
+      "switches": {
+        "mean": 4.0
+      }
+    },
+    "Fixed Timer": {
+      "name": "Fixed Timer",
+      "episodes": 2,
+      "pattern": "medium",
+      "reward": {
+        "mean": 114.4,
+        "std": 474.4,
+        "ci_95": 657.48,
+        "per_episode": [
+          -360.0,
+          588.8
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 30.0,
+        "total_ambulances": 2
+      },
+      "queue": {
+        "mean": 9.6
+      },
+      "wait_time": {
+        "mean": 252.26
+      },
+      "emergency": {
+        "accuracy": 5.9,
+        "avg_response": 59.5
+      },
+      "throughput": {
+        "mean": 20.5
+      },
+      "switches": {
+        "mean": 6.0
+      }
+    },
+    "Rule-Based": {
+      "name": "Rule-Based",
+      "episodes": 2,
+      "pattern": "medium",
+      "reward": {
+        "mean": 945.16,
+        "std": 33.17,
+        "ci_95": 45.96,
+        "per_episode": [
+          912.0,
+          978.33
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 0.0,
+        "total_ambulances": 0
+      },
+      "queue": {
+        "mean": 12.52
+      },
+      "wait_time": {
+        "mean": 459.26
+      },
+      "emergency": {
+        "accuracy": 100.0,
+        "avg_response": 4.71
+      },
+      "throughput": {
+        "mean": 15.5
+      },
+      "switches": {
+        "mean": 4.5
+      }
+    },
+    "Random": {
+      "name": "Random",
+      "episodes": 2,
+      "pattern": "medium",
+      "reward": {
+        "mean": -184.46,
+        "std": 537.45,
+        "ci_95": 744.87,
+        "per_episode": [
+          -721.91,
+          352.99
+        ]
+      },
+      "ambulance_delay": {
+        "mean": 47.0,
+        "total_ambulances": 2
+      },
+      "queue": {
+        "mean": 12.12
+      },
+      "wait_time": {
+        "mean": 279.15
+      },
+      "emergency": {
+        "accuracy": 18.4,
+        "avg_response": 26.38
+      },
+      "throughput": {
+        "mean": 26.5
+      },
+      "switches": {
+        "mean": 15.0
+      }
+    }
+  }
+}

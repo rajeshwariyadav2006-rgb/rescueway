@@ -1,0 +1,62 @@
+{
+  "study": "composite_weight_robustness",
+  "n_weight_draws": 10000,
+  "metrics": [
+    "amb_delay",
+    "emerg_acc",
+    "reward",
+    "avg_queue",
+    "stop_rate",
+    "switches"
+  ],
+  "hand_chosen_weights": {
+    "amb_delay": 0.3,
+    "emerg_acc": 0.21,
+    "reward": 0.14,
+    "avg_queue": 0.11,
+    "stop_rate": 0.11,
+    "switches": 0.07
+  },
+  "ranking_under_hand_weights": [
+    "Q-Learning + Shield",
+    "DQN (raw)",
+    "DQN + Shield",
+    "DQN-mixed (raw)",
+    "Q-Learning (raw)",
+    "Q-Learning-mixed (raw)",
+    "SOTL [external]",
+    "Max-Pressure [external]",
+    "Fixed-Timer",
+    "Webster [fixed-time]",
+    "Random"
+  ],
+  "composite_scores_hand_weights": {
+    "Q-Learning + Shield": 0.8622699713999549,
+    "DQN (raw)": 0.8513868962881166,
+    "DQN + Shield": 0.8513868962881166,
+    "DQN-mixed (raw)": 0.816356800418393,
+    "Q-Learning (raw)": 0.7138532686143828,
+    "Q-Learning-mixed (raw)": 0.4989850431388879,
+    "SOTL [external]": 0.3120416226054478,
+    "Max-Pressure [external]": 0.2837864952308347,
+    "Fixed-Timer": 0.1771204173537783,
+    "Webster [fixed-time]": 0.1771204173537783,
+    "Random": 0.09652345191823981
+  },
+  "p_first_place": {
+    "Fixed-Timer": 0.0256,
+    "Random": 0.0,
+    "Webster [fixed-time]": 0.0,
+    "SOTL [external]": 0.0673,
+    "Max-Pressure [external]": 0.0,
+    "Q-Learning (raw)": 0.0027,
+    "Q-Learning + Shield": 0.9013,
+    "DQN (raw)": 0.0031,
+    "DQN + Shield": 0.0,
+    "DQN-mixed (raw)": 0.0,
+    "Q-Learning-mixed (raw)": 0.0
+  },
+  "p_top1_matches_hand_weights": 0.9013,
+  "p_full_ranking_matches_hand_weights": 0.264,
+  "wall_clock_s": 0.0
+}

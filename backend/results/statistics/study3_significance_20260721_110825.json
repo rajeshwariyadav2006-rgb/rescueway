@@ -1,0 +1,2117 @@
+{
+  "study": "3_significance",
+  "comparisons": [
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": -48.582,
+      "mean_b": 204.93,
+      "mean_difference": -253.512,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -4.8362,
+        "p_value": 4e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 48.0,
+        "p_value": 4.4e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0712,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 4e-05,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000274,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.883,
+        "magnitude": "large",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.997,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 64.37,
+      "mean_b": 79.733,
+      "mean_difference": -15.363,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -1.803,
+        "p_value": 0.081795,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 126.0,
+        "p_value": 0.130134,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.1475,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.081795,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.100671,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.329,
+        "magnitude": "small",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.414,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": -48.582,
+      "mean_b": 430.523,
+      "mean_difference": -479.105,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -13.0253,
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.0,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.2069,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.0,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -2.378,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 64.37,
+      "mean_b": 100.0,
+      "mean_difference": -35.63,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -5.4477,
+        "p_value": 7e-06,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 8.8e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0008,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 8.8e-05,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000376,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.995,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": -48.582,
+      "mean_b": -155.693,
+      "mean_difference": 107.111,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 3.3124,
+        "p_value": 0.002486,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 93.0,
+        "p_value": 0.003223,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.9687,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.002486,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.005188,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.605,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.893,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 64.37,
+      "mean_b": 26.577,
+      "mean_difference": 37.793,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 5.5605,
+        "p_value": 5e-06,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 23.5,
+        "p_value": 7e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0857,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 5e-06,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 4e-05,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 1.015,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": -48.582,
+      "mean_b": -273.597,
+      "mean_difference": 225.015,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 4.6549,
+        "p_value": 6.6e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 54.0,
+        "p_value": 8.9e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.503,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 6.6e-05,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000346,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.85,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.994,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 64.37,
+      "mean_b": 20.027,
+      "mean_difference": 44.343,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 6.425,
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 28.0,
+        "p_value": 3e-06,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0501,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.0,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 1.173,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "clean"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": -22.471,
+      "mean_b": 139.492,
+      "mean_difference": -161.963,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -3.0754,
+        "p_value": 0.004552,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 104.0,
+        "p_value": 0.007111,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.4833,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.004552,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.008535,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.561,
+        "magnitude": "medium",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.844,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 54.743,
+      "mean_b": 73.037,
+      "mean_difference": -18.293,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.4603,
+        "p_value": 0.020079,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 114.0,
+        "p_value": 0.071514,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0144,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.071514,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.090333,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.449,
+        "magnitude": "small",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.662,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": -22.471,
+      "mean_b": 321.394,
+      "mean_difference": -343.865,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -6.6225,
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 27.0,
+        "p_value": 2e-06,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.1072,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.0,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -1.209,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 54.743,
+      "mean_b": 92.1,
+      "mean_difference": -37.357,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -4.9564,
+        "p_value": 2.9e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 9.0,
+        "p_value": 0.000134,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0042,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.000134,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000459,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.905,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.998,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": -22.471,
+      "mean_b": -139.116,
+      "mean_difference": 116.645,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 2.7722,
+        "p_value": 0.009626,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 101.0,
+        "p_value": 0.005776,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.1397,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.009626,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.015933,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.506,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.764,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 54.743,
+      "mean_b": 26.023,
+      "mean_difference": 28.72,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 4.0366,
+        "p_value": 0.000362,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 61.0,
+        "p_value": 0.001221,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0036,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.001221,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.002714,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.737,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.974,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": -22.471,
+      "mean_b": -258.38,
+      "mean_difference": 235.909,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 4.476,
+        "p_value": 0.000108,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 56.0,
+        "p_value": 0.000111,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.9777,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.000108,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000399,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.817,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.991,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 54.743,
+      "mean_b": 20.423,
+      "mean_difference": 34.32,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 4.3289,
+        "p_value": 0.000163,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 60.0,
+        "p_value": 0.00066,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0461,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.00066,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.00176,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.79,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.987,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "suburban"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 20.179,
+      "mean_b": 164.118,
+      "mean_difference": -143.939,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -3.0692,
+        "p_value": 0.004623,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 106.0,
+        "p_value": 0.008143,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.5045,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.004623,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.008535,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.56,
+        "magnitude": "medium",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.843,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 56.103,
+      "mean_b": 75.023,
+      "mean_difference": -18.92,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.3721,
+        "p_value": 0.024538,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 116.0,
+        "p_value": 0.047535,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0145,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.047535,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.06338,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.433,
+        "magnitude": "small",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.63,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 20.179,
+      "mean_b": 335.312,
+      "mean_difference": -315.133,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -7.9457,
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 6.0,
+        "p_value": 0.0,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0115,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.0,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.0,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -1.451,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 56.103,
+      "mean_b": 93.443,
+      "mean_difference": -37.34,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -5.5292,
+        "p_value": 6e-06,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 5.9e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0007,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 5.9e-05,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000346,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -1.009,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 20.179,
+      "mean_b": -130.642,
+      "mean_difference": 150.821,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 3.9141,
+        "p_value": 0.000505,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 73.0,
+        "p_value": 0.000608,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.1246,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.000505,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.001426,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.715,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.966,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 56.103,
+      "mean_b": 23.183,
+      "mean_difference": 32.92,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 4.5523,
+        "p_value": 8.8e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 49.0,
+        "p_value": 0.000453,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0286,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.000453,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.001359,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.831,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.993,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 20.179,
+      "mean_b": -232.737,
+      "mean_difference": 252.916,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 6.1744,
+        "p_value": 1e-06,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 32.0,
+        "p_value": 5e-06,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.5223,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 1e-06,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 1e-05,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 1.127,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 1.0,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 56.103,
+      "mean_b": 18.153,
+      "mean_difference": 37.95,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 5.3468,
+        "p_value": 1e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 31.5,
+        "p_value": 9.4e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0201,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 9.4e-05,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000376,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.976,
+        "magnitude": "large",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.999,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "urban_dense"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": -22.406,
+      "mean_b": 72.728,
+      "mean_difference": -95.134,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -1.9441,
+        "p_value": 0.061642,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 121.0,
+        "p_value": 0.02085,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.1371,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.061642,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.079968,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.355,
+        "magnitude": "small",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.468,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 60.467,
+      "mean_b": 64.707,
+      "mean_difference": -4.24,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -0.5225,
+        "p_value": 0.605271,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 100.5,
+        "p_value": 0.60203,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0622,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.605271,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.631587,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.095,
+        "magnitude": "negligible",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.08,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": -22.406,
+      "mean_b": 130.468,
+      "mean_difference": -152.874,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.5878,
+        "p_value": 0.014935,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 111.0,
+        "p_value": 0.011303,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.5044,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.014935,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.022402,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.472,
+        "magnitude": "small",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.706,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 60.467,
+      "mean_b": 70.247,
+      "mean_difference": -9.78,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -1.2465,
+        "p_value": 0.222567,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 43.5,
+        "p_value": 0.205128,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0036,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.205128,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.22898,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.228,
+        "magnitude": "small",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.226,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": -22.406,
+      "mean_b": -79.244,
+      "mean_difference": 56.838,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 1.3045,
+        "p_value": 0.20233,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 168.0,
+        "p_value": 0.19093,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.04,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.19093,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.218206,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.238,
+        "magnitude": "small",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.243,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 60.467,
+      "mean_b": 39.443,
+      "mean_difference": 21.023,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 2.8692,
+        "p_value": 0.0076,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 66.0,
+        "p_value": 0.009411,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0205,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.009411,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.015933,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.524,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.792,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": -22.406,
+      "mean_b": -188.416,
+      "mean_difference": 166.01,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 3.6256,
+        "p_value": 0.001094,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 84.0,
+        "p_value": 0.001583,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0676,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.001094,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.002714,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.662,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.939,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 60.467,
+      "mean_b": 30.95,
+      "mean_difference": 29.517,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 3.7877,
+        "p_value": 0.00071,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 37.0,
+        "p_value": 0.001244,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0151,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.001244,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.002714,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.692,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.955,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "poor_gps"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": -7.197,
+      "mean_b": 121.444,
+      "mean_difference": -128.641,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -3.5853,
+        "p_value": 0.001217,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 86.0,
+        "p_value": 0.001864,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.1661,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.001217,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.002714,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.655,
+        "magnitude": "medium",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.934,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 65.447,
+      "mean_b": 85.81,
+      "mean_difference": -20.363,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.4093,
+        "p_value": 0.022557,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 60.0,
+        "p_value": 0.03082,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.041,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.03082,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.043511,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.44,
+        "magnitude": "small",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.644,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": -7.197,
+      "mean_b": 178.393,
+      "mean_difference": -185.59,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -4.6226,
+        "p_value": 7.2e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 53.0,
+        "p_value": 7.9e-05,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.121,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 7.2e-05,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000346,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.844,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.994,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 65.447,
+      "mean_b": 98.03,
+      "mean_difference": -32.583,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -4.6357,
+        "p_value": 7e-05,
+        "significant_at_05": true,
+        "stars": "***",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 0.0,
+        "p_value": 0.000287,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.000287,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.000918,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.846,
+        "magnitude": "large",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.994,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": -7.197,
+      "mean_b": -67.168,
+      "mean_difference": 59.971,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 1.6596,
+        "p_value": 0.10778,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 154.0,
+        "p_value": 0.109432,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.3136,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.10778,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.129336,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.303,
+        "magnitude": "small",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.361,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 65.447,
+      "mean_b": 46.69,
+      "mean_difference": 18.757,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 2.7301,
+        "p_value": 0.010653,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 34.0,
+        "p_value": 0.014058,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0528,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.010653,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.017045,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.498,
+        "magnitude": "small",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.751,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": -7.197,
+      "mean_b": -127.318,
+      "mean_difference": 120.121,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 2.5266,
+        "p_value": 0.017229,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 127.0,
+        "p_value": 0.029326,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.5098,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.017229,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.02506,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.461,
+        "magnitude": "small",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.685,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 65.447,
+      "mean_b": 40.187,
+      "mean_difference": 25.26,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 2.9619,
+        "p_value": 0.006046,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 50.5,
+        "p_value": 0.013592,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0041,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.013592,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.021046,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.541,
+        "magnitude": "medium",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.817,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "degraded"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": -42.625,
+      "mean_b": 34.073,
+      "mean_difference": -76.699,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -3.2073,
+        "p_value": 0.003257,
+        "significant_at_05": true,
+        "stars": "**",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 104.0,
+        "p_value": 0.007111,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.388,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.003257,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.006514,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.586,
+        "magnitude": "medium",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.873,
+        "adequately_powered": true,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "q_learning",
+      "mean_a": 76.197,
+      "mean_b": 84.913,
+      "mean_difference": -8.717,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -1.9063,
+        "p_value": 0.066567,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 21.5,
+        "p_value": 0.169646,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.169646,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.19861,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.348,
+        "magnitude": "small",
+        "favors": "q_learning"
+      },
+      "power_analysis": {
+        "achieved_power": 0.454,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": -42.625,
+      "mean_b": -8.937,
+      "mean_difference": -33.689,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -1.0724,
+        "p_value": 0.292406,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 200.0,
+        "p_value": 0.515848,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.1764,
+        "differences_look_normal": true
+      },
+      "primary": {
+        "test": "t_test",
+        "p_value": 0.292406,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.318988,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.196,
+        "magnitude": "negligible",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.179,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "rule_based",
+      "mean_a": 76.197,
+      "mean_b": 88.677,
+      "mean_difference": -12.48,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -2.6119,
+        "p_value": 0.014114,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 1.5,
+        "p_value": 0.008004,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.008004,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.014229,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.477,
+        "magnitude": "small",
+        "favors": "rule_based"
+      },
+      "power_analysis": {
+        "achieved_power": 0.714,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": -42.625,
+      "mean_b": -36.378,
+      "mean_difference": -6.248,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": -0.1616,
+        "p_value": 0.87275,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 216.0,
+        "p_value": 0.745655,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0453,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.745655,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.76152,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": -0.03,
+        "magnitude": "negligible",
+        "favors": "fixed"
+      },
+      "power_analysis": {
+        "achieved_power": 0.053,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "fixed",
+      "mean_a": 76.197,
+      "mean_b": 70.923,
+      "mean_difference": 5.273,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 0.8114,
+        "p_value": 0.423733,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 28.5,
+        "p_value": 0.409937,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0002,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.409937,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.437266,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.148,
+        "magnitude": "negligible",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.123,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "reward",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": -42.625,
+      "mean_b": -96.047,
+      "mean_difference": 53.421,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 0.9644,
+        "p_value": 0.342795,
+        "significant_at_05": false,
+        "stars": "ns",
+        "significant_at_05_corrected": false
+      },
+      "wilcoxon": {
+        "statistic": 222.0,
+        "p_value": 0.839393,
+        "significant_at_05": false
+      },
+      "normality_check": {
+        "shapiro_p": 0.0115,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.839393,
+        "significant_at_05": false,
+        "p_value_bh_adjusted": 0.839393,
+        "significant_at_05_corrected": false,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.176,
+        "magnitude": "negligible",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.154,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    },
+    {
+      "metric": "emergency_accuracy",
+      "controller_a": "dqn",
+      "controller_b": "random",
+      "mean_a": 76.197,
+      "mean_b": 54.323,
+      "mean_difference": 21.873,
+      "n_pairs": 30,
+      "paired_ttest": {
+        "t_statistic": 2.3825,
+        "p_value": 0.02397,
+        "significant_at_05": true,
+        "stars": "*",
+        "significant_at_05_corrected": true
+      },
+      "wilcoxon": {
+        "statistic": 27.0,
+        "p_value": 0.033882,
+        "significant_at_05": true
+      },
+      "normality_check": {
+        "shapiro_p": 0.0009,
+        "differences_look_normal": false
+      },
+      "primary": {
+        "test": "wilcoxon",
+        "p_value": 0.033882,
+        "significant_at_05": true,
+        "p_value_bh_adjusted": 0.046467,
+        "significant_at_05_corrected": true,
+        "correction_method": "bh"
+      },
+      "effect_size": {
+        "cohens_d": 0.435,
+        "magnitude": "small",
+        "favors": "dqn"
+      },
+      "power_analysis": {
+        "achieved_power": 0.634,
+        "adequately_powered": false,
+        "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+      },
+      "condition": "extreme"
+    }
+  ]
+}

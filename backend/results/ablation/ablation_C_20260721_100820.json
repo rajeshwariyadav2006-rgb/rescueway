@@ -1,0 +1,114 @@
+{
+  "C": {
+    "study": "C",
+    "description": "Reward-component ablation \u2014 genuinely retrained (not a re-scoring of a frozen policy). Removes the ambulance-delay reward term from training entirely via TrafficEnv(disable_ambulance_delay_reward=True) and compares the resulting trained policy's real, held-out ambulance-delay outcome against an identically-seeded baseline.",
+    "config": {
+      "n_seeds": 3,
+      "episodes": 10000,
+      "n_eval_episodes": 300
+    },
+    "per_seed": {
+      "baseline_avg_ambulance_delay": [
+        0.017,
+        0.016,
+        0.026
+      ],
+      "ablated_avg_ambulance_delay": [
+        0.002,
+        0.01,
+        0.031
+      ],
+      "baseline_stop_rate": [
+        0.041,
+        0.013,
+        0.033
+      ],
+      "ablated_stop_rate": [
+        0.01,
+        0.013,
+        0.033
+      ]
+    },
+    "significance": {
+      "avg_ambulance_delay": {
+        "metric": "avg_ambulance_delay",
+        "controller_a": "baseline",
+        "controller_b": "ablated (no delay term)",
+        "mean_a": 0.02,
+        "mean_b": 0.014,
+        "mean_difference": 0.005,
+        "n_pairs": 3,
+        "paired_ttest": {
+          "t_statistic": 0.9222,
+          "p_value": 0.453769,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 1.0,
+          "p_value": 0.5,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.8899,
+          "differences_look_normal": true
+        },
+        "primary": {
+          "test": "t_test",
+          "p_value": 0.453769,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": 0.532,
+          "magnitude": "medium",
+          "favors": "baseline"
+        },
+        "power_analysis": {
+          "achieved_power": 0.089,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      },
+      "ambulance_stop_rate": {
+        "metric": "ambulance_stop_rate",
+        "controller_a": "baseline",
+        "controller_b": "ablated (no delay term)",
+        "mean_a": 0.029,
+        "mean_b": 0.019,
+        "mean_difference": 0.01,
+        "n_pairs": 3,
+        "paired_ttest": {
+          "t_statistic": 1.0,
+          "p_value": 0.42265,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 1.0,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": 0.0,
+          "differences_look_normal": false
+        },
+        "primary": {
+          "test": "wilcoxon",
+          "p_value": 1.0,
+          "significant_at_05": false
+        },
+        "effect_size": {
+          "cohens_d": 0.577,
+          "magnitude": "medium",
+          "favors": "baseline"
+        },
+        "power_analysis": {
+          "achieved_power": 0.095,
+          "adequately_powered": false,
+          "note": "Post hoc power for the observed effect size/n \u2014 a 'not significant' result with low achieved_power should be read as inconclusive, not as evidence of no effect."
+        }
+      }
+    }
+  },
+  "environment": "simplified_traffic_env"
+}

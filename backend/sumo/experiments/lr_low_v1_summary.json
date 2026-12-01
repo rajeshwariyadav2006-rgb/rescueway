@@ -1,0 +1,1288 @@
+{
+  "name": "lr_low_v1",
+  "config": {
+    "episodes": 250,
+    "pattern": "medium",
+    "duration": 300,
+    "lr": 0.00025,
+    "gamma": 0.95,
+    "batch_size": 64,
+    "buffer_size": 100000,
+    "target_update": 200,
+    "hidden_dim": 128,
+    "ambulance_prob": 0.7,
+    "base_seed": 42
+  },
+  "train_results": {
+    "total_episodes": 250,
+    "total_time_seconds": 308.5,
+    "final_avg_reward_20": 778.11,
+    "best_avg_reward_20": 874.1,
+    "final_avg_ambulance_delay_20": 2.9,
+    "final_epsilon": 0.05,
+    "train_steps": 11912,
+    "buffer_final_size": 11912
+  },
+  "train_time_seconds": 311.6,
+  "diagnostics": {
+    "action_distribution_all": {
+      "Zone1": 25.6,
+      "Zone2": 8.7,
+      "Zone3": 15.2,
+      "Zone4": 15.5,
+      "Extend": 22.9,
+      "Normal": 12.1
+    },
+    "action_distribution_emergency": {
+      "Zone1": 22.8,
+      "Zone2": 9.3,
+      "Zone3": 14.7,
+      "Zone4": 19.7,
+      "Extend": 25.3,
+      "Normal": 8.2
+    },
+    "emergency_accuracy_during_training": 32.45,
+    "reward_stats_all": {
+      "min": -123.5,
+      "max": 84.0,
+      "mean": 8.13,
+      "std": 29.22,
+      "p1": -109.71,
+      "p50": 9.5,
+      "p99": 70.49
+    },
+    "reward_stats_emergency": {
+      "min": -123.5,
+      "max": 84.0,
+      "mean": 9.06,
+      "std": 54.26,
+      "p1": -120.5,
+      "p50": 28.12,
+      "p99": 84.0
+    },
+    "overestimation_gap_stats": {
+      "min": -1.89,
+      "max": 13.48,
+      "mean": 3.91,
+      "std": 2.12,
+      "p1": 0.0,
+      "p50": 3.63,
+      "p99": 10.6
+    },
+    "probe_winner_history": {
+      "zone1_amb": [
+        {
+          "episode": 0,
+          "winner": "Green Zone 2",
+          "q_values": {
+            "Green Zone 1": 0.12,
+            "Green Zone 2": 0.18,
+            "Green Zone 3": -0.07,
+            "Green Zone 4": 0.01,
+            "Extend current green": -0.05,
+            "Normal cycle": 0.06
+          }
+        },
+        {
+          "episode": 10,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 25.14,
+            "Green Zone 2": 20.53,
+            "Green Zone 3": 12.67,
+            "Green Zone 4": 19.27,
+            "Extend current green": 35.11,
+            "Normal cycle": 29.36
+          }
+        },
+        {
+          "episode": 20,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 46.5,
+            "Green Zone 2": 43.86,
+            "Green Zone 3": 36.58,
+            "Green Zone 4": 46.07,
+            "Extend current green": 57.75,
+            "Normal cycle": 54.02
+          }
+        },
+        {
+          "episode": 30,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 64.16,
+            "Green Zone 2": 55.48,
+            "Green Zone 3": 52.34,
+            "Green Zone 4": 63.43,
+            "Extend current green": 70.64,
+            "Normal cycle": 69.54
+          }
+        },
+        {
+          "episode": 40,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 66.52,
+            "Green Zone 2": 54.7,
+            "Green Zone 3": 56.45,
+            "Green Zone 4": 62.91,
+            "Extend current green": 71.24,
+            "Normal cycle": 69.27
+          }
+        },
+        {
+          "episode": 50,
+          "winner": "Normal cycle",
+          "q_values": {
+            "Green Zone 1": 64.27,
+            "Green Zone 2": 54.47,
+            "Green Zone 3": 54.59,
+            "Green Zone 4": 59.77,
+            "Extend current green": 68.54,
+            "Normal cycle": 68.97
+          }
+        },
+        {
+          "episode": 60,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 74.87,
+            "Green Zone 2": 61.57,
+            "Green Zone 3": 63.27,
+            "Green Zone 4": 72.81,
+            "Extend current green": 79.21,
+            "Normal cycle": 79.2
+          }
+        },
+        {
+          "episode": 70,
+          "winner": "Normal cycle",
+          "q_values": {
+            "Green Zone 1": 70.28,
+            "Green Zone 2": 52.82,
+            "Green Zone 3": 55.43,
+            "Green Zone 4": 65.32,
+            "Extend current green": 72.46,
+            "Normal cycle": 74.57
+          }
+        },
+        {
+          "episode": 80,
+          "winner": "Normal cycle",
+          "q_values": {
+            "Green Zone 1": 65.55,
+            "Green Zone 2": 46.84,
+            "Green Zone 3": 50.82,
+            "Green Zone 4": 61.26,
+            "Extend current green": 65.96,
+            "Normal cycle": 66.2
+          }
+        },
+        {
+          "episode": 90,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 58.46,
+            "Green Zone 2": 39.73,
+            "Green Zone 3": 44.42,
+            "Green Zone 4": 63.28,
+            "Extend current green": 58.8,
+            "Normal cycle": 58.63
+          }
+        },
+        {
+          "episode": 100,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 56.22,
+            "Green Zone 2": 39.99,
+            "Green Zone 3": 43.09,
+            "Green Zone 4": 67.06,
+            "Extend current green": 55.86,
+            "Normal cycle": 52.3
+          }
+        },
+        {
+          "episode": 110,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 52.79,
+            "Green Zone 2": 36.81,
+            "Green Zone 3": 42.18,
+            "Green Zone 4": 63.23,
+            "Extend current green": 54.09,
+            "Normal cycle": 49.03
+          }
+        },
+        {
+          "episode": 120,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 46.28,
+            "Green Zone 2": 31.41,
+            "Green Zone 3": 36.09,
+            "Green Zone 4": 52.45,
+            "Extend current green": 44.96,
+            "Normal cycle": 39.87
+          }
+        },
+        {
+          "episode": 130,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 39.02,
+            "Green Zone 2": 26.32,
+            "Green Zone 3": 32.42,
+            "Green Zone 4": 45.97,
+            "Extend current green": 40.38,
+            "Normal cycle": 33.83
+          }
+        },
+        {
+          "episode": 140,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 34.66,
+            "Green Zone 2": 23.47,
+            "Green Zone 3": 26.29,
+            "Green Zone 4": 33.8,
+            "Extend current green": 35.64,
+            "Normal cycle": 28.09
+          }
+        },
+        {
+          "episode": 150,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 40.81,
+            "Green Zone 2": 30.31,
+            "Green Zone 3": 22.76,
+            "Green Zone 4": 32.02,
+            "Extend current green": 41.56,
+            "Normal cycle": 32.61
+          }
+        },
+        {
+          "episode": 160,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 43.79,
+            "Green Zone 2": 34.6,
+            "Green Zone 3": 19.51,
+            "Green Zone 4": 30.47,
+            "Extend current green": 45.62,
+            "Normal cycle": 32.86
+          }
+        },
+        {
+          "episode": 170,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 39.11,
+            "Green Zone 2": 26.3,
+            "Green Zone 3": 11.79,
+            "Green Zone 4": 20.17,
+            "Extend current green": 36.41,
+            "Normal cycle": 22.95
+          }
+        },
+        {
+          "episode": 180,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 27.53,
+            "Green Zone 2": 18.97,
+            "Green Zone 3": -3.14,
+            "Green Zone 4": 2.62,
+            "Extend current green": 24.41,
+            "Normal cycle": 10.88
+          }
+        },
+        {
+          "episode": 190,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 36.14,
+            "Green Zone 2": 28.79,
+            "Green Zone 3": 1.3,
+            "Green Zone 4": 10.37,
+            "Extend current green": 33.61,
+            "Normal cycle": 20.07
+          }
+        },
+        {
+          "episode": 200,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 45.59,
+            "Green Zone 2": 45.48,
+            "Green Zone 3": 6.13,
+            "Green Zone 4": 17.66,
+            "Extend current green": 43.38,
+            "Normal cycle": 28.04
+          }
+        },
+        {
+          "episode": 210,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 53.93,
+            "Green Zone 2": 50.06,
+            "Green Zone 3": 10.97,
+            "Green Zone 4": 18.93,
+            "Extend current green": 47.26,
+            "Normal cycle": 35.18
+          }
+        },
+        {
+          "episode": 220,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 79.03,
+            "Green Zone 2": 76.84,
+            "Green Zone 3": 30.62,
+            "Green Zone 4": 35.26,
+            "Extend current green": 65.32,
+            "Normal cycle": 52.34
+          }
+        },
+        {
+          "episode": 230,
+          "winner": "Green Zone 2",
+          "q_values": {
+            "Green Zone 1": 86.21,
+            "Green Zone 2": 88.41,
+            "Green Zone 3": 30.88,
+            "Green Zone 4": 41.29,
+            "Extend current green": 72.8,
+            "Normal cycle": 61.29
+          }
+        },
+        {
+          "episode": 240,
+          "winner": "Green Zone 2",
+          "q_values": {
+            "Green Zone 1": 106.37,
+            "Green Zone 2": 109.99,
+            "Green Zone 3": 47.59,
+            "Green Zone 4": 62.39,
+            "Extend current green": 93.84,
+            "Normal cycle": 83.53
+          }
+        }
+      ],
+      "zone2_amb": [
+        {
+          "episode": 0,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": -0.03,
+            "Green Zone 2": 0.06,
+            "Green Zone 3": -0.11,
+            "Green Zone 4": 0.1,
+            "Extend current green": 0.05,
+            "Normal cycle": 0.0
+          }
+        },
+        {
+          "episode": 10,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 28.06,
+            "Green Zone 2": 21.64,
+            "Green Zone 3": 15.43,
+            "Green Zone 4": 19.91,
+            "Extend current green": 33.97,
+            "Normal cycle": 29.14
+          }
+        },
+        {
+          "episode": 20,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 56.99,
+            "Green Zone 2": 50.87,
+            "Green Zone 3": 46.2,
+            "Green Zone 4": 53.37,
+            "Extend current green": 60.18,
+            "Normal cycle": 57.88
+          }
+        },
+        {
+          "episode": 30,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 75.95,
+            "Green Zone 2": 60.43,
+            "Green Zone 3": 62.81,
+            "Green Zone 4": 70.5,
+            "Extend current green": 70.87,
+            "Normal cycle": 70.68
+          }
+        },
+        {
+          "episode": 40,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 80.09,
+            "Green Zone 2": 58.53,
+            "Green Zone 3": 67.0,
+            "Green Zone 4": 69.35,
+            "Extend current green": 72.53,
+            "Normal cycle": 71.33
+          }
+        },
+        {
+          "episode": 50,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 77.84,
+            "Green Zone 2": 56.6,
+            "Green Zone 3": 63.48,
+            "Green Zone 4": 65.42,
+            "Extend current green": 69.6,
+            "Normal cycle": 71.05
+          }
+        },
+        {
+          "episode": 60,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 88.06,
+            "Green Zone 2": 61.71,
+            "Green Zone 3": 71.03,
+            "Green Zone 4": 78.51,
+            "Extend current green": 80.46,
+            "Normal cycle": 81.61
+          }
+        },
+        {
+          "episode": 70,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 78.66,
+            "Green Zone 2": 47.32,
+            "Green Zone 3": 58.21,
+            "Green Zone 4": 65.46,
+            "Extend current green": 68.89,
+            "Normal cycle": 72.46
+          }
+        },
+        {
+          "episode": 80,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 76.27,
+            "Green Zone 2": 40.29,
+            "Green Zone 3": 54.42,
+            "Green Zone 4": 63.03,
+            "Extend current green": 65.73,
+            "Normal cycle": 66.93
+          }
+        },
+        {
+          "episode": 90,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 67.01,
+            "Green Zone 2": 28.97,
+            "Green Zone 3": 45.27,
+            "Green Zone 4": 62.13,
+            "Extend current green": 57.03,
+            "Normal cycle": 57.66
+          }
+        },
+        {
+          "episode": 100,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 68.25,
+            "Green Zone 2": 30.23,
+            "Green Zone 3": 47.38,
+            "Green Zone 4": 68.71,
+            "Extend current green": 58.28,
+            "Normal cycle": 55.61
+          }
+        },
+        {
+          "episode": 110,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 67.16,
+            "Green Zone 2": 25.91,
+            "Green Zone 3": 48.08,
+            "Green Zone 4": 66.62,
+            "Extend current green": 58.76,
+            "Normal cycle": 54.81
+          }
+        },
+        {
+          "episode": 120,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 73.37,
+            "Green Zone 2": 28.69,
+            "Green Zone 3": 53.66,
+            "Green Zone 4": 67.63,
+            "Extend current green": 62.46,
+            "Normal cycle": 58.66
+          }
+        },
+        {
+          "episode": 130,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 76.27,
+            "Green Zone 2": 29.46,
+            "Green Zone 3": 59.37,
+            "Green Zone 4": 70.93,
+            "Extend current green": 68.05,
+            "Normal cycle": 62.88
+          }
+        },
+        {
+          "episode": 140,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 77.43,
+            "Green Zone 2": 30.17,
+            "Green Zone 3": 59.4,
+            "Green Zone 4": 65.81,
+            "Extend current green": 69.27,
+            "Normal cycle": 63.43
+          }
+        },
+        {
+          "episode": 150,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 79.78,
+            "Green Zone 2": 32.54,
+            "Green Zone 3": 54.1,
+            "Green Zone 4": 61.61,
+            "Extend current green": 71.49,
+            "Normal cycle": 64.73
+          }
+        },
+        {
+          "episode": 160,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 82.82,
+            "Green Zone 2": 33.5,
+            "Green Zone 3": 52.23,
+            "Green Zone 4": 59.5,
+            "Extend current green": 74.72,
+            "Normal cycle": 64.7
+          }
+        },
+        {
+          "episode": 170,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 85.01,
+            "Green Zone 2": 29.61,
+            "Green Zone 3": 51.93,
+            "Green Zone 4": 56.17,
+            "Extend current green": 72.89,
+            "Normal cycle": 62.3
+          }
+        },
+        {
+          "episode": 180,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 80.78,
+            "Green Zone 2": 29.37,
+            "Green Zone 3": 46.1,
+            "Green Zone 4": 49.17,
+            "Extend current green": 69.44,
+            "Normal cycle": 59.45
+          }
+        },
+        {
+          "episode": 190,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 89.52,
+            "Green Zone 2": 38.83,
+            "Green Zone 3": 53.34,
+            "Green Zone 4": 59.5,
+            "Extend current green": 79.78,
+            "Normal cycle": 70.29
+          }
+        },
+        {
+          "episode": 200,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 99.3,
+            "Green Zone 2": 56.77,
+            "Green Zone 3": 59.69,
+            "Green Zone 4": 67.06,
+            "Extend current green": 90.32,
+            "Normal cycle": 79.3
+          }
+        },
+        {
+          "episode": 210,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 112.53,
+            "Green Zone 2": 64.34,
+            "Green Zone 3": 69.06,
+            "Green Zone 4": 74.89,
+            "Extend current green": 100.95,
+            "Normal cycle": 93.33
+          }
+        },
+        {
+          "episode": 220,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 134.44,
+            "Green Zone 2": 85.48,
+            "Green Zone 3": 88.45,
+            "Green Zone 4": 91.27,
+            "Extend current green": 117.79,
+            "Normal cycle": 109.5
+          }
+        },
+        {
+          "episode": 230,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 147.16,
+            "Green Zone 2": 98.02,
+            "Green Zone 3": 96.01,
+            "Green Zone 4": 101.95,
+            "Extend current green": 131.56,
+            "Normal cycle": 124.85
+          }
+        },
+        {
+          "episode": 240,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 156.92,
+            "Green Zone 2": 109.51,
+            "Green Zone 3": 106.46,
+            "Green Zone 4": 116.63,
+            "Extend current green": 144.08,
+            "Normal cycle": 138.68
+          }
+        }
+      ],
+      "zone3_amb": [
+        {
+          "episode": 0,
+          "winner": "Normal cycle",
+          "q_values": {
+            "Green Zone 1": -0.01,
+            "Green Zone 2": -0.0,
+            "Green Zone 3": -0.0,
+            "Green Zone 4": -0.01,
+            "Extend current green": 0.21,
+            "Normal cycle": 0.38
+          }
+        },
+        {
+          "episode": 10,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 22.35,
+            "Green Zone 2": 15.72,
+            "Green Zone 3": 11.14,
+            "Green Zone 4": 13.66,
+            "Extend current green": 24.87,
+            "Normal cycle": 20.08
+          }
+        },
+        {
+          "episode": 20,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 47.66,
+            "Green Zone 2": 40.63,
+            "Green Zone 3": 38.12,
+            "Green Zone 4": 41.33,
+            "Extend current green": 47.25,
+            "Normal cycle": 43.91
+          }
+        },
+        {
+          "episode": 30,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 72.31,
+            "Green Zone 2": 54.49,
+            "Green Zone 3": 60.81,
+            "Green Zone 4": 62.46,
+            "Extend current green": 65.19,
+            "Normal cycle": 63.22
+          }
+        },
+        {
+          "episode": 40,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 73.56,
+            "Green Zone 2": 53.08,
+            "Green Zone 3": 66.75,
+            "Green Zone 4": 61.37,
+            "Extend current green": 65.62,
+            "Normal cycle": 63.24
+          }
+        },
+        {
+          "episode": 50,
+          "winner": "Green Zone 1",
+          "q_values": {
+            "Green Zone 1": 64.18,
+            "Green Zone 2": 48.7,
+            "Green Zone 3": 62.55,
+            "Green Zone 4": 54.39,
+            "Extend current green": 57.3,
+            "Normal cycle": 58.12
+          }
+        },
+        {
+          "episode": 60,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 72.27,
+            "Green Zone 2": 55.73,
+            "Green Zone 3": 74.18,
+            "Green Zone 4": 69.12,
+            "Extend current green": 68.01,
+            "Normal cycle": 68.55
+          }
+        },
+        {
+          "episode": 70,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 71.18,
+            "Green Zone 2": 50.06,
+            "Green Zone 3": 72.37,
+            "Green Zone 4": 66.26,
+            "Extend current green": 65.83,
+            "Normal cycle": 68.33
+          }
+        },
+        {
+          "episode": 80,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 61.3,
+            "Green Zone 2": 35.96,
+            "Green Zone 3": 62.95,
+            "Green Zone 4": 55.12,
+            "Extend current green": 53.33,
+            "Normal cycle": 54.89
+          }
+        },
+        {
+          "episode": 90,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 47.21,
+            "Green Zone 2": 19.9,
+            "Green Zone 3": 51.36,
+            "Green Zone 4": 50.51,
+            "Extend current green": 39.61,
+            "Normal cycle": 40.99
+          }
+        },
+        {
+          "episode": 100,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 39.36,
+            "Green Zone 2": 13.58,
+            "Green Zone 3": 47.22,
+            "Green Zone 4": 51.56,
+            "Extend current green": 32.45,
+            "Normal cycle": 30.8
+          }
+        },
+        {
+          "episode": 110,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 17.17,
+            "Green Zone 2": -8.75,
+            "Green Zone 3": 30.98,
+            "Green Zone 4": 32.21,
+            "Extend current green": 12.15,
+            "Normal cycle": 9.63
+          }
+        },
+        {
+          "episode": 120,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 3.31,
+            "Green Zone 2": -22.36,
+            "Green Zone 3": 21.35,
+            "Green Zone 4": 17.71,
+            "Extend current green": -3.02,
+            "Normal cycle": -6.0
+          }
+        },
+        {
+          "episode": 130,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -7.1,
+            "Green Zone 2": -33.33,
+            "Green Zone 3": 17.12,
+            "Green Zone 4": 10.07,
+            "Extend current green": -9.94,
+            "Normal cycle": -14.42
+          }
+        },
+        {
+          "episode": 140,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -7.68,
+            "Green Zone 2": -34.58,
+            "Green Zone 3": 18.74,
+            "Green Zone 4": 6.42,
+            "Extend current green": -7.75,
+            "Normal cycle": -13.58
+          }
+        },
+        {
+          "episode": 150,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -13.13,
+            "Green Zone 2": -39.76,
+            "Green Zone 3": 10.51,
+            "Green Zone 4": -1.04,
+            "Extend current green": -11.36,
+            "Normal cycle": -18.16
+          }
+        },
+        {
+          "episode": 160,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -12.41,
+            "Green Zone 2": -38.69,
+            "Green Zone 3": 11.42,
+            "Green Zone 4": -0.53,
+            "Extend current green": -8.53,
+            "Normal cycle": -18.34
+          }
+        },
+        {
+          "episode": 170,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -13.31,
+            "Green Zone 2": -44.47,
+            "Green Zone 3": 11.4,
+            "Green Zone 4": -4.36,
+            "Extend current green": -12.33,
+            "Normal cycle": -22.65
+          }
+        },
+        {
+          "episode": 180,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -22.68,
+            "Green Zone 2": -49.46,
+            "Green Zone 3": 5.56,
+            "Green Zone 4": -14.49,
+            "Extend current green": -20.0,
+            "Normal cycle": -29.95
+          }
+        },
+        {
+          "episode": 190,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": -13.37,
+            "Green Zone 2": -38.52,
+            "Green Zone 3": 20.31,
+            "Green Zone 4": 0.14,
+            "Extend current green": -7.69,
+            "Normal cycle": -16.93
+          }
+        },
+        {
+          "episode": 200,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 2.69,
+            "Green Zone 2": -15.97,
+            "Green Zone 3": 38.11,
+            "Green Zone 4": 14.72,
+            "Extend current green": 9.77,
+            "Normal cycle": -1.22
+          }
+        },
+        {
+          "episode": 210,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 9.25,
+            "Green Zone 2": -13.56,
+            "Green Zone 3": 48.07,
+            "Green Zone 4": 17.74,
+            "Extend current green": 14.12,
+            "Normal cycle": 6.5
+          }
+        },
+        {
+          "episode": 220,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 30.0,
+            "Green Zone 2": 6.15,
+            "Green Zone 3": 73.63,
+            "Green Zone 4": 35.51,
+            "Extend current green": 30.7,
+            "Normal cycle": 22.82
+          }
+        },
+        {
+          "episode": 230,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 53.25,
+            "Green Zone 2": 27.63,
+            "Green Zone 3": 98.61,
+            "Green Zone 4": 58.93,
+            "Extend current green": 55.95,
+            "Normal cycle": 50.33
+          }
+        },
+        {
+          "episode": 240,
+          "winner": "Green Zone 3",
+          "q_values": {
+            "Green Zone 1": 78.89,
+            "Green Zone 2": 51.66,
+            "Green Zone 3": 133.19,
+            "Green Zone 4": 90.92,
+            "Extend current green": 85.04,
+            "Normal cycle": 81.31
+          }
+        }
+      ],
+      "zone4_amb": [
+        {
+          "episode": 0,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 0.08,
+            "Green Zone 2": 0.02,
+            "Green Zone 3": -0.08,
+            "Green Zone 4": 0.08,
+            "Extend current green": 0.16,
+            "Normal cycle": 0.07
+          }
+        },
+        {
+          "episode": 10,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 32.27,
+            "Green Zone 2": 25.19,
+            "Green Zone 3": 19.94,
+            "Green Zone 4": 26.95,
+            "Extend current green": 43.58,
+            "Normal cycle": 37.35
+          }
+        },
+        {
+          "episode": 20,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 71.2,
+            "Green Zone 2": 64.51,
+            "Green Zone 3": 65.48,
+            "Green Zone 4": 76.08,
+            "Extend current green": 86.84,
+            "Normal cycle": 80.87
+          }
+        },
+        {
+          "episode": 30,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 102.54,
+            "Green Zone 2": 84.98,
+            "Green Zone 3": 95.88,
+            "Green Zone 4": 109.83,
+            "Extend current green": 113.43,
+            "Normal cycle": 109.52
+          }
+        },
+        {
+          "episode": 40,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 105.57,
+            "Green Zone 2": 83.89,
+            "Green Zone 3": 103.67,
+            "Green Zone 4": 114.44,
+            "Extend current green": 119.52,
+            "Normal cycle": 112.51
+          }
+        },
+        {
+          "episode": 50,
+          "winner": "Extend current green",
+          "q_values": {
+            "Green Zone 1": 95.08,
+            "Green Zone 2": 78.5,
+            "Green Zone 3": 96.71,
+            "Green Zone 4": 106.52,
+            "Extend current green": 110.4,
+            "Normal cycle": 105.37
+          }
+        },
+        {
+          "episode": 60,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 95.84,
+            "Green Zone 2": 75.89,
+            "Green Zone 3": 95.95,
+            "Green Zone 4": 110.78,
+            "Extend current green": 110.5,
+            "Normal cycle": 107.02
+          }
+        },
+        {
+          "episode": 70,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 83.08,
+            "Green Zone 2": 60.48,
+            "Green Zone 3": 81.71,
+            "Green Zone 4": 98.41,
+            "Extend current green": 96.66,
+            "Normal cycle": 97.09
+          }
+        },
+        {
+          "episode": 80,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 73.47,
+            "Green Zone 2": 47.22,
+            "Green Zone 3": 72.62,
+            "Green Zone 4": 91.42,
+            "Extend current green": 85.93,
+            "Normal cycle": 86.21
+          }
+        },
+        {
+          "episode": 90,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 63.27,
+            "Green Zone 2": 36.84,
+            "Green Zone 3": 65.03,
+            "Green Zone 4": 95.26,
+            "Extend current green": 77.83,
+            "Normal cycle": 79.13
+          }
+        },
+        {
+          "episode": 100,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 78.39,
+            "Green Zone 2": 52.9,
+            "Green Zone 3": 82.97,
+            "Green Zone 4": 122.28,
+            "Extend current green": 95.29,
+            "Normal cycle": 94.03
+          }
+        },
+        {
+          "episode": 110,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 95.17,
+            "Green Zone 2": 67.57,
+            "Green Zone 3": 103.43,
+            "Green Zone 4": 146.49,
+            "Extend current green": 116.72,
+            "Normal cycle": 114.0
+          }
+        },
+        {
+          "episode": 120,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 110.28,
+            "Green Zone 2": 82.04,
+            "Green Zone 3": 121.64,
+            "Green Zone 4": 168.23,
+            "Extend current green": 133.5,
+            "Normal cycle": 132.24
+          }
+        },
+        {
+          "episode": 130,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 124.77,
+            "Green Zone 2": 98.31,
+            "Green Zone 3": 143.25,
+            "Green Zone 4": 195.69,
+            "Extend current green": 154.74,
+            "Normal cycle": 151.89
+          }
+        },
+        {
+          "episode": 140,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 155.63,
+            "Green Zone 2": 130.53,
+            "Green Zone 3": 175.08,
+            "Green Zone 4": 229.93,
+            "Extend current green": 189.44,
+            "Normal cycle": 186.66
+          }
+        },
+        {
+          "episode": 150,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 174.32,
+            "Green Zone 2": 153.32,
+            "Green Zone 3": 191.45,
+            "Green Zone 4": 254.36,
+            "Extend current green": 212.0,
+            "Normal cycle": 208.32
+          }
+        },
+        {
+          "episode": 160,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 206.93,
+            "Green Zone 2": 182.65,
+            "Green Zone 3": 223.94,
+            "Green Zone 4": 290.88,
+            "Extend current green": 247.63,
+            "Normal cycle": 241.14
+          }
+        },
+        {
+          "episode": 170,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 244.29,
+            "Green Zone 2": 210.52,
+            "Green Zone 3": 260.54,
+            "Green Zone 4": 327.47,
+            "Extend current green": 281.8,
+            "Normal cycle": 274.68
+          }
+        },
+        {
+          "episode": 180,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 265.14,
+            "Green Zone 2": 231.97,
+            "Green Zone 3": 281.32,
+            "Green Zone 4": 350.36,
+            "Extend current green": 304.77,
+            "Normal cycle": 299.11
+          }
+        },
+        {
+          "episode": 190,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 295.72,
+            "Green Zone 2": 263.19,
+            "Green Zone 3": 316.19,
+            "Green Zone 4": 391.46,
+            "Extend current green": 337.43,
+            "Normal cycle": 333.49
+          }
+        },
+        {
+          "episode": 200,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 332.77,
+            "Green Zone 2": 303.65,
+            "Green Zone 3": 347.65,
+            "Green Zone 4": 425.73,
+            "Extend current green": 373.75,
+            "Normal cycle": 369.6
+          }
+        },
+        {
+          "episode": 210,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 357.99,
+            "Green Zone 2": 320.25,
+            "Green Zone 3": 364.0,
+            "Green Zone 4": 443.04,
+            "Extend current green": 395.1,
+            "Normal cycle": 393.04
+          }
+        },
+        {
+          "episode": 220,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 378.05,
+            "Green Zone 2": 341.39,
+            "Green Zone 3": 383.78,
+            "Green Zone 4": 459.54,
+            "Extend current green": 411.4,
+            "Normal cycle": 407.38
+          }
+        },
+        {
+          "episode": 230,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 370.33,
+            "Green Zone 2": 336.14,
+            "Green Zone 3": 377.12,
+            "Green Zone 4": 453.7,
+            "Extend current green": 407.18,
+            "Normal cycle": 402.94
+          }
+        },
+        {
+          "episode": 240,
+          "winner": "Green Zone 4",
+          "q_values": {
+            "Green Zone 1": 385.7,
+            "Green Zone 2": 352.46,
+            "Green Zone 3": 391.38,
+            "Green Zone 4": 471.96,
+            "Extend current green": 424.11,
+            "Normal cycle": 420.01
+          }
+        }
+      ]
+    }
+  },
+  "holdout_eval": {
+    "reward_mean": 62.39,
+    "reward_std": 146.382,
+    "emergency_accuracy": 89.51
+  }
+}

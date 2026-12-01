@@ -1,0 +1,11 @@
+[
+  {
+    "agent": "tabular",
+    "train_env": "sumo",
+    "seed": 2024,
+    "path": "research/artifacts/tab_sumo_2024.npy",
+    "episodes": 150,
+    "final_reward_last10pct": 765.9673333333334,
+    "wall_clock_s": 169.2
+  }
+]

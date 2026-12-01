@@ -1,0 +1,90 @@
+{
+  "C": {
+    "study": "C",
+    "description": "Reward-component ablation \u2014 genuinely retrained (not a re-scoring of a frozen policy). Removes the ambulance-delay reward term from training entirely via TrafficEnv(disable_ambulance_delay_reward=True) and compares the resulting trained policy's real, held-out ambulance-delay outcome against an identically-seeded baseline.",
+    "config": {
+      "n_seeds": 2,
+      "episodes": 200,
+      "n_eval_episodes": 300
+    },
+    "per_seed": {
+      "baseline_avg_ambulance_delay": [
+        0.697,
+        0.294
+      ],
+      "ablated_avg_ambulance_delay": [
+        0.31,
+        0.117
+      ],
+      "baseline_stop_rate": [
+        0.198,
+        0.09
+      ],
+      "ablated_stop_rate": [
+        0.091,
+        0.04
+      ]
+    },
+    "significance": {
+      "avg_ambulance_delay": {
+        "metric": "avg_ambulance_delay",
+        "controller_a": "baseline",
+        "controller_b": "ablated (no delay term)",
+        "mean_a": 0.495,
+        "mean_b": 0.213,
+        "mean_difference": 0.282,
+        "n_pairs": 2,
+        "paired_ttest": {
+          "t_statistic": 2.6857,
+          "p_value": 0.226915,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": null,
+          "differences_look_normal": null
+        },
+        "effect_size": {
+          "cohens_d": 1.899,
+          "magnitude": "large",
+          "favors": "baseline"
+        }
+      },
+      "ambulance_stop_rate": {
+        "metric": "ambulance_stop_rate",
+        "controller_a": "baseline",
+        "controller_b": "ablated (no delay term)",
+        "mean_a": 0.144,
+        "mean_b": 0.066,
+        "mean_difference": 0.079,
+        "n_pairs": 2,
+        "paired_ttest": {
+          "t_statistic": 2.7544,
+          "p_value": 0.221709,
+          "significant_at_05": false,
+          "stars": "ns"
+        },
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "significant_at_05": false
+        },
+        "normality_check": {
+          "shapiro_p": null,
+          "differences_look_normal": null
+        },
+        "effect_size": {
+          "cohens_d": 1.948,
+          "magnitude": "large",
+          "favors": "baseline"
+        }
+      }
+    }
+  },
+  "environment": "simplified_traffic_env"
+}

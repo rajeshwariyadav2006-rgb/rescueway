@@ -1,0 +1,92 @@
+{
+  "scenario": "clean",
+  "description": "No noise \u2014 baseline hardware sync verification",
+  "arduino_connected": true,
+  "events": [
+    {
+      "requested_zone": 1,
+      "response": {
+        "zone": 1,
+        "traffic": "medium",
+        "active_signal": 4,
+        "signal_color": "green",
+        "duration_s": 8,
+        "arduino_ack": "OK:zone=1,signal=yellow",
+        "action": 3,
+        "action_name": "Green Zone 4",
+        "reward": -14.0,
+        "message": "EMERGENCY: Zone 1 | Distance: 40m | ETA: 5s | Green Zone 4"
+      },
+      "pre_ack": "OK:zone=1,signal=yellow",
+      "post_ack": "OK:zone=1,signal=red",
+      "commands_sent": 3,
+      "success_rate": 100.0,
+      "timestamp": 1783805443.419597
+    },
+    {
+      "requested_zone": 3,
+      "response": {
+        "zone": 3,
+        "traffic": "medium",
+        "active_signal": 3,
+        "signal_color": "green",
+        "duration_s": 18,
+        "arduino_ack": "OK:zone=1,signal=red",
+        "action": 2,
+        "action_name": "Green Zone 3",
+        "reward": 23.8,
+        "message": "EMERGENCY: Zone 3 | Distance: 300m | ETA: 18s | Green Zone 3"
+      },
+      "pre_ack": "OK:zone=1,signal=red",
+      "post_ack": "OK:zone=3,signal=green",
+      "commands_sent": 2,
+      "success_rate": 100.0,
+      "timestamp": 1783805458.4648378
+    },
+    {
+      "requested_zone": 2,
+      "response": {
+        "zone": 2,
+        "traffic": "medium",
+        "active_signal": 2,
+        "signal_color": "green",
+        "duration_s": 12,
+        "arduino_ack": "OK:zone=3,signal=green",
+        "action": 1,
+        "action_name": "Green Zone 2",
+        "reward": 22.0,
+        "message": "EMERGENCY: Zone 2 | Distance: 140m | ETA: 10s | Green Zone 2"
+      },
+      "pre_ack": "OK:zone=3,signal=green",
+      "post_ack": "OK:zone=3,signal=green",
+      "commands_sent": 0,
+      "success_rate": 100.0,
+      "timestamp": 1783805473.73213
+    },
+    {
+      "requested_zone": 4,
+      "response": {
+        "zone": 4,
+        "traffic": "medium",
+        "active_signal": 3,
+        "signal_color": "green",
+        "duration_s": 18,
+        "arduino_ack": "OK:zone=3,signal=green",
+        "action": 4,
+        "action_name": "Extend current green",
+        "reward": 10.0,
+        "message": "EMERGENCY: Zone 4 | Distance: 300m | ETA: 18s | Extend current green"
+      },
+      "pre_ack": "OK:zone=3,signal=green",
+      "post_ack": "OK:zone=3,signal=green",
+      "commands_sent": 0,
+      "success_rate": 100.0,
+      "timestamp": 1783805488.9770575
+    }
+  ],
+  "summary": {
+    "total_events": 4,
+    "successful_events": 2,
+    "success_rate": 50.0
+  }
+}

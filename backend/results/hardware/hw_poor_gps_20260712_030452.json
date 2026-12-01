@@ -1,0 +1,74 @@
+{
+  "scenario": "poor_gps",
+  "description": "High GPS errors \u2014 misclassification expected",
+  "arduino_connected": true,
+  "events": [
+    {
+      "requested_zone": 2,
+      "response": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "pre_ack": "OK:zone=1,signal=yellow",
+      "post_ack": "OK:zone=1,signal=red",
+      "commands_sent": 2,
+      "success_rate": 100.0,
+      "timestamp": 1783805623.051548
+    },
+    {
+      "requested_zone": 4,
+      "response": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "pre_ack": "OK:zone=4,signal=green",
+      "post_ack": "OK:zone=4,signal=green",
+      "commands_sent": 0,
+      "success_rate": 100.0,
+      "timestamp": 1783805645.100887
+    },
+    {
+      "requested_zone": 1,
+      "response": {
+        "zone": 1,
+        "traffic": "medium",
+        "active_signal": 3,
+        "signal_color": "green",
+        "duration_s": 37,
+        "arduino_ack": "OK:zone=3,signal=green",
+        "action": 2,
+        "action_name": "Green Zone 3",
+        "reward": 0.0,
+        "message": "Ambulance in Zone 1 HIDDEN (GPS dropout)"
+      },
+      "pre_ack": "OK:zone=3,signal=green",
+      "post_ack": "OK:zone=3,signal=green",
+      "commands_sent": 0,
+      "success_rate": 100.0,
+      "timestamp": 1783805667.1342185
+    },
+    {
+      "requested_zone": 3,
+      "response": {
+        "zone": 3,
+        "traffic": "medium",
+        "active_signal": 3,
+        "signal_color": "green",
+        "duration_s": 37,
+        "arduino_ack": "OK:zone=3,signal=green",
+        "action": 2,
+        "action_name": "Green Zone 3",
+        "reward": 0.0,
+        "message": "Ambulance in Zone 3 HIDDEN (GPS dropout)"
+      },
+      "pre_ack": "OK:zone=3,signal=green",
+      "post_ack": "OK:zone=3,signal=green",
+      "commands_sent": 0,
+      "success_rate": 100.0,
+      "timestamp": 1783805689.1616254
+    }
+  ],
+  "summary": {
+    "total_events": 4,
+    "successful_events": 1,
+    "success_rate": 25.0
+  }
+}
