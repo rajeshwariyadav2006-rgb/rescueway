@@ -57,6 +57,7 @@ try:
     from rl.emergency_scoring import is_emergency_action_correct
     from rl.safety_shield import shield_emergency_action
 except ImportError:  # standalone validation outside the repo
+
     def is_emergency_action_correct(action, emergency_zone, served_zone):
         if action < 4:
             return (action + 1) == emergency_zone
@@ -68,6 +69,7 @@ except ImportError:  # standalone validation outside the repo
         if is_emergency_action_correct(action, emergency_zone, current_zone):
             return action, False
         return emergency_zone - 1, True
+
 
 N_ZONES = 4
 ADJACENCY_DECAY = 1.0  # MUST mirror noise.noise_models.GPSNoise.ADJACENCY_DECAY
@@ -184,11 +186,15 @@ class PerceptionAwareShield:
         self.filter.update(reported_zone)
         map_zone, conf = self.filter.map_zone(steps_ahead=self.latency_ticks)
         enacted, overridden = shield_emergency_action(action, map_zone, current_zone)
-        return enacted, overridden, {
-            "map_zone": map_zone,
-            "confidence": conf,
-            "degraded": conf < self.tau,
-        }
+        return (
+            enacted,
+            overridden,
+            {
+                "map_zone": map_zone,
+                "confidence": conf,
+                "degraded": conf < self.tau,
+            },
+        )
 
 
 def score_tick(action: int, true_zone: int, current_zone: int) -> bool:

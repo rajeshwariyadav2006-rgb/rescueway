@@ -16,6 +16,7 @@ pandoc-friendly equivalent:
 
 The result is converted with pandoc and then verified by rendering.
 """
+
 import os
 import re
 import subprocess
@@ -86,22 +87,34 @@ def main():
     # from the rendered document. Every equation in this paper is simple
     # enough to write as text, which survives every renderer.
     GREEK = {
-        "\\eta": "\u03b7", "\\rho": "\u03c1", "\\tau": "\u03c4",
-        "\\delta": "\u03b4", "\\ell": "\u2113", "\\Delta": "\u0394",
-        "\\sigma": "\u03c3", "\\gamma": "\u03b3", "\\pi": "\u03c0",
+        "\\eta": "\u03b7",
+        "\\rho": "\u03c1",
+        "\\tau": "\u03c4",
+        "\\delta": "\u03b4",
+        "\\ell": "\u2113",
+        "\\Delta": "\u0394",
+        "\\sigma": "\u03c3",
+        "\\gamma": "\u03b3",
+        "\\pi": "\u03c0",
     }
 
     def demath(m):
         t = m.group(1)
         t = t.replace("p_{\\text{Holm}}", "p_Holm")
-        t = t.replace("Q\\in\\mathbb{R}^{4320\\times 6}",
-                      "Q \u2208 \u211d^(4320\u00d76)")
+        t = t.replace("Q\\in\\mathbb{R}^{4320\\times 6}", "Q \u2208 \u211d^(4320\u00d76)")
         for k, v in GREEK.items():
             t = t.replace(k, v)
-        t = (t.replace("\\geq", "\u2265").replace("\\leq", "\u2264")
-              .replace("\\times", "\u00d7").replace("\\to", "\u2192")
-              .replace("\\max", "max").replace("|{", "|").replace("}|", "|")
-              .replace("{", "").replace("}", ""))
+        t = (
+            t.replace("\\geq", "\u2265")
+            .replace("\\leq", "\u2264")
+            .replace("\\times", "\u00d7")
+            .replace("\\to", "\u2192")
+            .replace("\\max", "max")
+            .replace("|{", "|")
+            .replace("}|", "|")
+            .replace("{", "")
+            .replace("}", "")
+        )
         return t
 
     src = re.sub(r"\$\^\{\\ast\}\$", "*", src)
@@ -109,12 +122,13 @@ def main():
     src = re.sub(r"\$([^$]+)\$", demath, src)
 
     # The one display-equation block: render as plain centred lines.
-    eq_text = ("\\begin{center}\n"
-               "\u2113 = \u03c4 + q/\u03c1,~~~~~~(1)\\\\\n"
-               "\u03b4 = max(0, \u2113 \u2212 \u03b7).~~~~~~(2)\n"
-               "\\end{center}")
-    src = re.sub(r"\\begin\{align\}.*?\\end\{align\}",
-                 lambda _m: eq_text, src, flags=re.S)
+    eq_text = (
+        "\\begin{center}\n"
+        "\u2113 = \u03c4 + q/\u03c1,~~~~~~(1)\\\\\n"
+        "\u03b4 = max(0, \u2113 \u2212 \u03b7).~~~~~~(2)\n"
+        "\\end{center}"
+    )
+    src = re.sub(r"\\begin\{align\}.*?\\end\{align\}", lambda _m: eq_text, src, flags=re.S)
 
     # pandoc drops the IEEEauthorblock author field entirely; inject a
     # plain author paragraph right after \maketitle instead.
@@ -132,7 +146,8 @@ def main():
     src = re.sub(
         r"\\begin\{IEEEkeywords\}\s*(.*?)\s*\\end\{IEEEkeywords\}",
         lambda m: "\\textbf{Index Terms---}" + " ".join(m.group(1).split()),
-        src, flags=re.S,
+        src,
+        flags=re.S,
     )
 
     # Bibliography: \bibitem is invisible to pandoc's docx writer, which
@@ -147,14 +162,25 @@ def main():
         out.append("\\end{itemize}")
         return "\n".join(out)
 
-    src = re.sub(r"\\begin\{thebibliography\}\{[^}]*\}(.*?)\\end\{thebibliography\}",
-                 bib, src, flags=re.S)
+    src = re.sub(
+        r"\\begin\{thebibliography\}\{[^}]*\}(.*?)\\end\{thebibliography\}", bib, src, flags=re.S
+    )
 
     open(FRIENDLY, "w").write(src)
 
     subprocess.run(
-        ["pandoc", FRIENDLY, "--resource-path", f"{HERE}:{HERE}/figs",
-         "--from", "latex", "--to", "docx", "-o", OUT],
+        [
+            "pandoc",
+            FRIENDLY,
+            "--resource-path",
+            f"{HERE}:{HERE}/figs",
+            "--from",
+            "latex",
+            "--to",
+            "docx",
+            "-o",
+            OUT,
+        ],
         check=True,
     )
     print(f"wrote {OUT}")

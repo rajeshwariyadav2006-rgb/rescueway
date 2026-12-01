@@ -13,6 +13,7 @@ published non-learned adaptive method (Max-Pressure / Varaiya 2013), the
 perfect-information Rule-Based oracle (reported as a ceiling, excluded
 from ranking), and the learned policies raw and shielded.
 """
+
 import json
 import os
 import sys
@@ -42,7 +43,7 @@ ART = os.path.join(_BACKEND, "research", "artifacts")
 RES = os.path.join(_BACKEND, "research", "results")
 os.makedirs(RES, exist_ok=True)
 
-EVAL_SEEDS = list(range(1000, 1030))          # 30 evaluation seeds
+EVAL_SEEDS = list(range(1000, 1030))  # 30 evaluation seeds
 METRICS = ["reward", "emerg_acc", "amb_delay", "stop_rate", "avg_queue", "switches"]
 CANONICAL_SEED = 42
 
@@ -88,15 +89,16 @@ def main():
         for s in EVAL_SEEDS:
             rows.append(run_sumo_episode(policy, seed=s, shield=shield))
         raw[label] = {m: [r[m] for r in rows] for m in METRICS}
-        print(f"[{time.strftime('%H:%M:%S')}] {label:26s} "
-              f"acc={np.nanmean(raw[label]['emerg_acc']):5.1f}  "
-              f"delay={np.nanmean(raw[label]['amb_delay']):6.2f}  "
-              f"q={np.mean(raw[label]['avg_queue']):5.1f}  "
-              f"R={np.mean(raw[label]['reward']):8.1f}", flush=True)
+        print(
+            f"[{time.strftime('%H:%M:%S')}] {label:26s} "
+            f"acc={np.nanmean(raw[label]['emerg_acc']):5.1f}  "
+            f"delay={np.nanmean(raw[label]['amb_delay']):6.2f}  "
+            f"q={np.mean(raw[label]['avg_queue']):5.1f}  "
+            f"R={np.mean(raw[label]['reward']):8.1f}",
+            flush=True,
+        )
 
-    summary = {
-        label: {m: summarise(v[m]) for m in METRICS} for label, v in raw.items()
-    }
+    summary = {label: {m: summarise(v[m]) for m in METRICS} for label, v in raw.items()}
 
     # Confirmatory family: the deployed shielded DQN against every
     # rankable (non-oracle) controller, on the two metrics the system

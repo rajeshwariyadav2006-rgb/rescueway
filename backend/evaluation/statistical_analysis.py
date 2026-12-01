@@ -27,11 +27,10 @@ Usage:
 """
 import argparse
 import json
+import math
 import os
 import sys
 import time
-
-import math
 
 import numpy as np
 from scipy import stats

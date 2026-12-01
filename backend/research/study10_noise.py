@@ -31,6 +31,7 @@ TRUE zone is what correctness is scored against. That separation is the
 whole point: it measures the system as a perception-plus-control
 pipeline rather than crediting it with information it would not have.
 """
+
 import json
 import math
 import os
@@ -130,13 +131,18 @@ def main():
         for label, policy, shield in configs:
             rng = random.Random(20260810)
             noise = zone_noise_model(p, rng) if p > 0 else None
-            rows = [run_sumo_episode(policy, seed=s, shield=shield, zone_noise=noise)
-                    for s in EVAL_SEEDS]
+            rows = [
+                run_sumo_episode(policy, seed=s, shield=shield, zone_noise=noise)
+                for s in EVAL_SEEDS
+            ]
             key = f"{regime}|{label}"
             raw[key] = {m: [r[m] for r in rows] for m in METRICS}
-            print(f"[{time.strftime('%H:%M:%S')}] {key:38s} "
-                  f"acc={np.nanmean(raw[key]['emerg_acc']):5.1f} "
-                  f"delay={np.nanmean(raw[key]['amb_delay']):6.2f}", flush=True)
+            print(
+                f"[{time.strftime('%H:%M:%S')}] {key:38s} "
+                f"acc={np.nanmean(raw[key]['emerg_acc']):5.1f} "
+                f"delay={np.nanmean(raw[key]['amb_delay']):6.2f}",
+                flush=True,
+            )
 
     # Exploratory sweep across regimes: Benjamini-Hochberg, per the
     # project's own convention that FWER control is too conservative for
@@ -144,9 +150,13 @@ def main():
     comps = []
     for regime in REGIMES:
         for label, _, _ in configs:
-            c = compare(f"clean|{label}", raw[f"clean|{label}"]["emerg_acc"],
-                        f"{regime}|{label}", raw[f"{regime}|{label}"]["emerg_acc"],
-                        "emerg_acc")
+            c = compare(
+                f"clean|{label}",
+                raw[f"clean|{label}"]["emerg_acc"],
+                f"{regime}|{label}",
+                raw[f"{regime}|{label}"]["emerg_acc"],
+                "emerg_acc",
+            )
             if c:
                 comps.append(c)
 

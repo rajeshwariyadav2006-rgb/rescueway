@@ -44,18 +44,18 @@ for p in (_BACKEND, _HERE):
         sys.path.insert(0, p)
 
 import traci  # noqa: E402
+from generate_routes import generate_routes  # noqa: E402
+from sumo_adapter import SUMOAdapter  # noqa: E402
 from sumolib import checkBinary  # noqa: E402
 
-from generate_routes import generate_routes  # noqa: E402
-from sumo_adapter import SUMOAdapter, ZONE_TO_EDGE  # noqa: E402
-from rl.safety_shield import shield_emergency_action  # noqa: E402
-from rl.perception_aware_shield import PerceptionAwareShield  # noqa: E402
 from noise.noise_models import GPSNoise, NoiseConfig  # noqa: E402
+from rl.perception_aware_shield import PerceptionAwareShield  # noqa: E402
+from rl.safety_shield import shield_emergency_action  # noqa: E402
 
 DURATION = 600
-DECISION = 5          # seconds between control decisions
-YELLOW = 3            # paper's mandatory transition
-FIX_HZ = 1            # GPS fixes per simulation second
+DECISION = 5  # seconds between control decisions
+YELLOW = 3  # paper's mandatory transition
+FIX_HZ = 1  # GPS fixes per simulation second
 
 
 def max_pressure_zone(adapter):
@@ -66,16 +66,27 @@ def max_pressure_zone(adapter):
 
 
 def run_episode(seed, p_misclass, shield_kind, sumo_bin, route_file):
-    rng = np.random.default_rng(seed)          # noise realisation
-    np.random.seed(seed)                        # GPSNoise uses global np
+    np.random.default_rng(seed)  # noise realisation
+    np.random.seed(seed)  # GPSNoise uses global np
     noise = GPSNoise(NoiseConfig(gps_misclass_prob=p_misclass))
 
-    traci.start([sumo_bin, "-n", os.path.join(_HERE, "intersection.net.xml"),
-                 "-r", route_file, "--no-warnings", "--no-step-log",
-                 "--time-to-teleport", "300", "--seed", str(seed)])
+    traci.start(
+        [
+            sumo_bin,
+            "-n",
+            os.path.join(_HERE, "intersection.net.xml"),
+            "-r",
+            route_file,
+            "--no-warnings",
+            "--no-step-log",
+            "--time-to-teleport",
+            "300",
+            "--seed",
+            str(seed),
+        ]
+    )
     adapter = SUMOAdapter(verify_links=True)
-    pas = PerceptionAwareShield(assumed_misclass_prob=max(p_misclass, 0.05),
-                                advance_rate=0.0)
+    pas = PerceptionAwareShield(assumed_misclass_prob=max(p_misclass, 0.05), advance_rate=0.0)
 
     current_zone = 1
     adapter.set_signal(current_zone)
@@ -105,12 +116,10 @@ def run_episode(seed, p_misclass, shield_kind, sumo_bin, route_file):
             raw_action = max_pressure_zone(adapter) - 1  # wrapped policy
             if amb_present:
                 if shield_kind == "naive":
-                    enacted, _ = shield_emergency_action(
-                        raw_action, reported, current_zone)
+                    enacted, _ = shield_emergency_action(raw_action, reported, current_zone)
                 else:  # pas — MAP zone from the full fix history
                     map_zone, _conf = pas.filter.map_zone()
-                    enacted, _ = shield_emergency_action(
-                        raw_action, map_zone, current_zone)
+                    enacted, _ = shield_emergency_action(raw_action, map_zone, current_zone)
             else:
                 enacted = raw_action
 
@@ -124,7 +133,7 @@ def run_episode(seed, p_misclass, shield_kind, sumo_bin, route_file):
 
             if amb_present:
                 ticks_total += 1
-                ticks_ok += (current_zone == true_zone)
+                ticks_ok += current_zone == true_zone
 
         adapter.step()
 
@@ -136,22 +145,24 @@ def run_episode(seed, p_misclass, shield_kind, sumo_bin, route_file):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=30)
-    ap.add_argument("--probs", type=float, nargs="+",
-                    default=[0.0, 0.317, 0.867])
+    ap.add_argument("--probs", type=float, nargs="+", default=[0.0, 0.317, 0.867])
     args = ap.parse_args()
 
     sumo_bin = checkBinary("sumo")
     rows = {}
     for p in args.probs:
-        res = {"naive": {"acc": [], "delay": []},
-               "pas": {"acc": [], "delay": []}}
+        res = {"naive": {"acc": [], "delay": []}, "pas": {"acc": [], "delay": []}}
         for s in range(args.seeds):
             rf = os.path.join(_HERE, f"_pas_routes_{s}.rou.xml")
             zone = (s % 4) + 1
-            generate_routes(pattern="medium", duration=DURATION,
-                            ambulance_zone=zone,
-                            ambulance_time=120 + 10 * (s % 20),
-                            seed=s, output_file=rf)
+            generate_routes(
+                pattern="medium",
+                duration=DURATION,
+                ambulance_zone=zone,
+                ambulance_time=120 + 10 * (s % 20),
+                seed=s,
+                output_file=rf,
+            )
             for kind in ("naive", "pas"):
                 acc, dly = run_episode(s, p, kind, sumo_bin, rf)
                 res[kind]["acc"].append(acc)
@@ -160,12 +171,15 @@ def main():
         rows[p] = res
         na, pa = np.array(res["naive"]["acc"]), np.array(res["pas"]["acc"])
         nd, pd_ = np.array(res["naive"]["delay"]), np.array(res["pas"]["delay"])
-        print(f"p={p:.3f}  acc: naive {np.nanmean(na):5.1f}±{np.nanstd(na):4.1f}"
-              f" | PAS {np.nanmean(pa):5.1f}±{np.nanstd(pa):4.1f}   "
-              f"delay(s): naive {nd.mean():5.2f} | PAS {pd_.mean():5.2f}")
+        print(
+            f"p={p:.3f}  acc: naive {np.nanmean(na):5.1f}±{np.nanstd(na):4.1f}"
+            f" | PAS {np.nanmean(pa):5.1f}±{np.nanstd(pa):4.1f}   "
+            f"delay(s): naive {nd.mean():5.2f} | PAS {pd_.mean():5.2f}"
+        )
 
     try:
         from scipy import stats
+
         for p in args.probs:
             if p == 0:
                 continue
@@ -173,14 +187,17 @@ def main():
             pa = np.array(rows[p]["pas"]["acc"])
             w = stats.wilcoxon(pa, na)
             d = pa - na
-            print(f"p={p}: PAS-naive = +{d.mean():.1f} pts "
-                  f"(Wilcoxon p={w.pvalue:.2e}, d={d.mean()/max(d.std(),1e-9):.2f})")
+            print(
+                f"p={p}: PAS-naive = +{d.mean():.1f} pts "
+                f"(Wilcoxon p={w.pvalue:.2e}, d={d.mean()/max(d.std(),1e-9):.2f})"
+            )
             nd = np.array(rows[p]["naive"]["delay"])
             pd_ = np.array(rows[p]["pas"]["delay"])
             wd = stats.wilcoxon(nd, pd_) if np.any(nd != pd_) else None
-            print(f"      ambulance delay: naive {nd.mean():.2f}s -> PAS "
-                  f"{pd_.mean():.2f}s"
-                  + (f" (p={wd.pvalue:.2e})" if wd else " (identical)"))
+            print(
+                f"      ambulance delay: naive {nd.mean():.2f}s -> PAS "
+                f"{pd_.mean():.2f}s" + (f" (p={wd.pvalue:.2e})" if wd else " (identical)")
+            )
     except ImportError:
         pass
 

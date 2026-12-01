@@ -9,6 +9,7 @@ ever been trained in the simplified environment and the DQN had only ever
 been trained in SUMO; there was no configuration in which the same agent
 had seen both. `train(..., env_kind="mixed")` is that configuration.
 """
+
 import os
 import random
 import sys
@@ -122,18 +123,30 @@ def make_adapter(env_kind, **kw):
     if env_kind == "simple":
         return SimpleAdapter(**kw)
     if env_kind == "sumo":
-        return SumoAdapter(**{k: v for k, v in kw.items() if k in
-                              ("pattern", "duration", "ambulance_prob")})
+        return SumoAdapter(
+            **{k: v for k, v in kw.items() if k in ("pattern", "duration", "ambulance_prob")}
+        )
     raise ValueError(env_kind)
 
 
 # ───────────────────────────── tabular ───────────────────────────────
 
 
-def train_tabular(env_kind="simple", episodes=2000, seed=42, alpha=0.1, gamma=0.95,
-                  eps_start=1.0, eps_end=0.05, disable_delay_reward=False,
-                  patterns=None, pattern="medium", duration=300, mixed=False,
-                  progress=None):
+def train_tabular(
+    env_kind="simple",
+    episodes=2000,
+    seed=42,
+    alpha=0.1,
+    gamma=0.95,
+    eps_start=1.0,
+    eps_end=0.05,
+    disable_delay_reward=False,
+    patterns=None,
+    pattern="medium",
+    duration=300,
+    mixed=False,
+    progress=None,
+):
     """
     Train a tabular Q-learning agent.
 
@@ -147,8 +160,9 @@ def train_tabular(env_kind="simple", episodes=2000, seed=42, alpha=0.1, gamma=0.
     q = np.zeros((N_STATES, N_ACTIONS))
 
     simple = SimpleAdapter(disable_delay_reward=disable_delay_reward, patterns=patterns)
-    sumo = SumoAdapter(pattern=pattern, duration=duration) if (
-        env_kind == "sumo" or mixed) else None
+    sumo = (
+        SumoAdapter(pattern=pattern, duration=duration) if (env_kind == "sumo" or mixed) else None
+    )
 
     curve = []
     decay = (eps_start - eps_end) / max(1, episodes * 0.8)
@@ -178,8 +192,11 @@ def train_tabular(env_kind="simple", episodes=2000, seed=42, alpha=0.1, gamma=0.
         curve.append(total)
         eps = max(eps_end, eps - decay)
         if progress and (ep + 1) % progress == 0:
-            print(f"    ep {ep+1}/{episodes}  eps={eps:.2f}  "
-                  f"R(last50)={np.mean(curve[-50:]):.1f}", flush=True)
+            print(
+                f"    ep {ep+1}/{episodes}  eps={eps:.2f}  "
+                f"R(last50)={np.mean(curve[-50:]):.1f}",
+                flush=True,
+            )
 
     if sumo:
         sumo.close()
@@ -189,10 +206,23 @@ def train_tabular(env_kind="simple", episodes=2000, seed=42, alpha=0.1, gamma=0.
 # ─────────────────────────────── DQN ─────────────────────────────────
 
 
-def train_dqn(env_kind="sumo", episodes=250, seed=42, dueling=False, per=False,
-              alpha=5e-4, hidden_dim=128, target_update_freq=200,
-              pattern="medium", duration=300, mixed=False, patterns=None,
-              eps_start=1.0, eps_end=0.05, progress=None):
+def train_dqn(
+    env_kind="sumo",
+    episodes=250,
+    seed=42,
+    dueling=False,
+    per=False,
+    alpha=5e-4,
+    hidden_dim=128,
+    target_update_freq=200,
+    pattern="medium",
+    duration=300,
+    mixed=False,
+    patterns=None,
+    eps_start=1.0,
+    eps_end=0.05,
+    progress=None,
+):
     """Train a Double DQN agent, optionally with Dueling and/or PER."""
     import torch
 
@@ -213,8 +243,9 @@ def train_dqn(env_kind="sumo", episodes=250, seed=42, dueling=False, per=False,
     extractor = StateFeatureExtractor()
 
     simple = SimpleAdapter(patterns=patterns)
-    sumo = SumoAdapter(pattern=pattern, duration=duration) if (
-        env_kind == "sumo" or mixed) else None
+    sumo = (
+        SumoAdapter(pattern=pattern, duration=duration) if (env_kind == "sumo" or mixed) else None
+    )
 
     def feats(ctx):
         return extractor.extract(
@@ -250,8 +281,11 @@ def train_dqn(env_kind="sumo", episodes=250, seed=42, dueling=False, per=False,
         curve.append(total)
         agent.epsilon = max(eps_end, agent.epsilon - decay)
         if progress and (ep + 1) % progress == 0:
-            print(f"    ep {ep+1}/{episodes}  eps={agent.epsilon:.2f}  "
-                  f"R(last20)={np.mean(curve[-20:]):.1f}", flush=True)
+            print(
+                f"    ep {ep+1}/{episodes}  eps={agent.epsilon:.2f}  "
+                f"R(last20)={np.mean(curve[-20:]):.1f}",
+                flush=True,
+            )
 
     if sumo:
         sumo.close()

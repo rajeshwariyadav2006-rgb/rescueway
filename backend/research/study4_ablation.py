@@ -25,6 +25,7 @@ This re-run does three things the earlier one did not:
      tested alongside the delay outcome, which turns "unresolved
      discrepancy" into a falsifiable claim.
 """
+
 import json
 import os
 import sys
@@ -43,9 +44,38 @@ from research.train import train_tabular  # noqa: E402
 RES = os.path.join(_BACKEND, "research", "results")
 os.makedirs(RES, exist_ok=True)
 
-TRAIN_SEEDS = [42, 1337, 7777, 2024, 9999, 101, 202, 303, 404, 505,
-               606, 707, 808, 909, 111, 222, 333, 444, 555, 666,
-               777, 888, 999, 1212, 2323, 3434, 4545, 5656, 6767, 7878]
+TRAIN_SEEDS = [
+    42,
+    1337,
+    7777,
+    2024,
+    9999,
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    111,
+    222,
+    333,
+    444,
+    555,
+    666,
+    777,
+    888,
+    999,
+    1212,
+    2323,
+    3434,
+    4545,
+    5656,
+    6767,
+    7878,
+]
 EVAL_SEEDS = list(range(2000, 2020))
 EPISODES = 3000
 METRICS = ["amb_delay", "stop_rate", "switches", "avg_queue", "emerg_acc", "reward"]
@@ -63,17 +93,20 @@ def main():
     ablated = {m: [] for m in METRICS}
 
     for i, seed in enumerate(TRAIN_SEEDS):
-        q_base, _ = train_tabular("simple", episodes=EPISODES, seed=seed,
-                                  disable_delay_reward=False)
-        q_abl, _ = train_tabular("simple", episodes=EPISODES, seed=seed,
-                                 disable_delay_reward=True)
+        q_base, _ = train_tabular(
+            "simple", episodes=EPISODES, seed=seed, disable_delay_reward=False
+        )
+        q_abl, _ = train_tabular("simple", episodes=EPISODES, seed=seed, disable_delay_reward=True)
         rb, ra = evaluate(q_base), evaluate(q_abl)
         for m in METRICS:
             baseline[m].append(rb[m])
             ablated[m].append(ra[m])
-        print(f"[{time.strftime('%H:%M:%S')}] seed {seed} ({i+1}/{len(TRAIN_SEEDS)}) "
-              f"delay {rb['amb_delay']:.3f} vs {ra['amb_delay']:.3f}  "
-              f"switches {rb['switches']:.1f} vs {ra['switches']:.1f}", flush=True)
+        print(
+            f"[{time.strftime('%H:%M:%S')}] seed {seed} ({i+1}/{len(TRAIN_SEEDS)}) "
+            f"delay {rb['amb_delay']:.3f} vs {ra['amb_delay']:.3f}  "
+            f"switches {rb['switches']:.1f} vs {ra['switches']:.1f}",
+            flush=True,
+        )
 
     comps = []
     for m in METRICS:

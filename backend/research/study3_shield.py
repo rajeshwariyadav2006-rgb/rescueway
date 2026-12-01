@@ -19,6 +19,7 @@ measure of how much of the guarantee the policy earns unaided — a policy
 that never has to be overridden would satisfy the safety specification on
 its own.
 """
+
 import json
 import os
 import sys
@@ -77,11 +78,14 @@ def main():
             key = f"{label} + Shield" if shield else label
             rows = [run_sumo_episode(policy, seed=s, shield=shield) for s in EVAL_SEEDS]
             raw[key] = {m: [r[m] for r in rows] for m in METRICS}
-            print(f"[{time.strftime('%H:%M:%S')}] {key:24s} "
-                  f"acc={np.nanmean(raw[key]['emerg_acc']):5.1f} "
-                  f"delay={np.nanmean(raw[key]['amb_delay']):6.2f} "
-                  f"q={np.mean(raw[key]['avg_queue']):5.1f} "
-                  f"override={np.nanmean(raw[key]['shield_rate']):5.1f}%", flush=True)
+            print(
+                f"[{time.strftime('%H:%M:%S')}] {key:24s} "
+                f"acc={np.nanmean(raw[key]['emerg_acc']):5.1f} "
+                f"delay={np.nanmean(raw[key]['amb_delay']):6.2f} "
+                f"q={np.mean(raw[key]['avg_queue']):5.1f} "
+                f"override={np.nanmean(raw[key]['shield_rate']):5.1f}%",
+                flush=True,
+            )
 
     summary = {k: {m: summarise(v[m]) for m in METRICS} for k, v in raw.items()}
 
@@ -93,12 +97,19 @@ def main():
     for label, _ in wrapped_policies():
         if label == "DQN":
             continue
-        for metric, bucket in (("avg_queue", comps_congestion),
-                               ("reward", comps_congestion),
-                               ("emerg_acc", comps_emergency),
-                               ("amb_delay", comps_emergency)):
-            c = compare("DQN + Shield", raw["DQN + Shield"][metric],
-                        f"{label} + Shield", raw[f"{label} + Shield"][metric], metric)
+        for metric, bucket in (
+            ("avg_queue", comps_congestion),
+            ("reward", comps_congestion),
+            ("emerg_acc", comps_emergency),
+            ("amb_delay", comps_emergency),
+        ):
+            c = compare(
+                "DQN + Shield",
+                raw["DQN + Shield"][metric],
+                f"{label} + Shield",
+                raw[f"{label} + Shield"][metric],
+                metric,
+            )
             if c:
                 bucket.append(c)
 

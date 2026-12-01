@@ -19,6 +19,7 @@ entirely) — and reports whether the ordering of controllers is stable.
 Policies are evaluated exactly as trained: no retraining, no retuning,
 which is what makes rush_hour a genuine held-out generalisation test.
 """
+
 import json
 import os
 import sys
@@ -47,7 +48,7 @@ ART = os.path.join(_BACKEND, "research", "artifacts")
 RES = os.path.join(_BACKEND, "research", "results")
 os.makedirs(RES, exist_ok=True)
 
-EVAL_SEEDS = list(range(1000, 1015))          # 15 seeds x 3 patterns
+EVAL_SEEDS = list(range(1000, 1015))  # 15 seeds x 3 patterns
 PATTERNS = ["low", "high", "rush_hour"]
 METRICS = ["reward", "emerg_acc", "amb_delay", "avg_queue"]
 CANONICAL_SEED = 42
@@ -80,14 +81,18 @@ def main():
         for label, policy, shield, is_oracle in build():
             if is_oracle:
                 oracles.add(label)
-            rows = [run_sumo_episode(policy, seed=s, shield=shield, pattern=pattern)
-                    for s in EVAL_SEEDS]
+            rows = [
+                run_sumo_episode(policy, seed=s, shield=shield, pattern=pattern) for s in EVAL_SEEDS
+            ]
             key = f"{pattern}|{label}"
             raw[key] = {m: [r[m] for r in rows] for m in METRICS}
-            print(f"[{time.strftime('%H:%M:%S')}] {key:40s} "
-                  f"acc={np.nanmean(raw[key]['emerg_acc']):5.1f} "
-                  f"delay={np.nanmean(raw[key]['amb_delay']):6.2f} "
-                  f"q={np.mean(raw[key]['avg_queue']):5.1f}", flush=True)
+            print(
+                f"[{time.strftime('%H:%M:%S')}] {key:40s} "
+                f"acc={np.nanmean(raw[key]['emerg_acc']):5.1f} "
+                f"delay={np.nanmean(raw[key]['amb_delay']):6.2f} "
+                f"q={np.mean(raw[key]['avg_queue']):5.1f}",
+                flush=True,
+            )
 
     # Is the ordering the same in every regime?
     rankings = {}
@@ -100,11 +105,20 @@ def main():
     # Held-out generalisation: the deployed policy against each external
     # baseline on the rush_hour pattern, which no agent trained on.
     comps = []
-    for label in ["Fixed-Timer", "Webster [fixed-time]", "SOTL [external]",
-                  "Max-Pressure [external]"]:
+    for label in [
+        "Fixed-Timer",
+        "Webster [fixed-time]",
+        "SOTL [external]",
+        "Max-Pressure [external]",
+    ]:
         for metric in ("emerg_acc", "amb_delay"):
-            c = compare("DQN + Shield", raw[f"rush_hour|DQN + Shield"][metric],
-                        label, raw[f"rush_hour|{label}"][metric], metric)
+            c = compare(
+                "DQN + Shield",
+                raw["rush_hour|DQN + Shield"][metric],
+                label,
+                raw[f"rush_hour|{label}"][metric],
+                metric,
+            )
             if c:
                 comps.append(c)
 

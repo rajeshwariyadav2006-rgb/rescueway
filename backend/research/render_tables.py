@@ -6,6 +6,7 @@ Running this is the last step of the pipeline: if a study is re-run, the
 tables change automatically, and a number that appears in the paper but
 not in results/ is impossible by construction.
 """
+
 import json
 import os
 import sys
@@ -53,9 +54,17 @@ def table_flagship():
     if not d:
         return
     order = [
-        "Fixed-Timer", "Random", "Webster [fixed-time]", "SOTL [external]",
-        "Max-Pressure [external]", "Q-Learning (raw)", "Q-Learning-mixed (raw)",
-        "DQN (raw)", "DQN-mixed (raw)", "Q-Learning + Shield", "DQN + Shield",
+        "Fixed-Timer",
+        "Random",
+        "Webster [fixed-time]",
+        "SOTL [external]",
+        "Max-Pressure [external]",
+        "Q-Learning (raw)",
+        "Q-Learning-mixed (raw)",
+        "DQN (raw)",
+        "DQN-mixed (raw)",
+        "Q-Learning + Shield",
+        "DQN + Shield",
         "Rule-Based (oracle)",
     ]
     # Compact display names: the table sits in a single IEEE column, so
@@ -129,8 +138,10 @@ def table_domain():
                 m = d["matrix"].get(f"{agent}|train={tr}|eval={ev}")
                 cells.append(fmt(m["emerg_acc"]["mean"]) if m else "--")
             gap = d["gaps"].get(f"{agent}|{tr}", {})
-            lines.append(f"{row[0]} & {row[1]} & {cells[0]} & {cells[1]} & "
-                         f"{fmt(gap.get('sumo_minus_simple_pp'))} \\\\")
+            lines.append(
+                f"{row[0]} & {row[1]} & {cells[0]} & {cells[1]} & "
+                f"{fmt(gap.get('sumo_minus_simple_pp'))} \\\\"
+            )
     write("domain.tex", "\n".join(lines) + "\n")
 
 
@@ -183,12 +194,14 @@ def table_noise():
 def facts():
     """Every scalar the prose quotes, in one file, generated."""
     out = {}
-    for name, key in [("study1_flagship.json", "flagship"),
-                      ("study6_aliasing.json", "aliasing"),
-                      ("study7_firmware.json", "firmware"),
-                      ("study8_explainability.json", "explain"),
-                      ("study9_composite.json", "composite"),
-                      ("study10_noise.json", "noise")]:
+    for name, key in [
+        ("study1_flagship.json", "flagship"),
+        ("study6_aliasing.json", "aliasing"),
+        ("study7_firmware.json", "firmware"),
+        ("study8_explainability.json", "explain"),
+        ("study9_composite.json", "composite"),
+        ("study10_noise.json", "noise"),
+    ]:
         d = load(name)
         if d:
             out[key] = d
@@ -199,8 +212,15 @@ def facts():
 
 if __name__ == "__main__":
     print("rendering tables from", RES)
-    for fn in (table_flagship, table_shield, table_domain, table_ablation,
-               table_architecture, table_noise, facts):
+    for fn in (
+        table_flagship,
+        table_shield,
+        table_domain,
+        table_ablation,
+        table_architecture,
+        table_noise,
+        facts,
+    ):
         try:
             fn()
         except Exception as e:  # a missing study must not block the rest

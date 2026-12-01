@@ -22,6 +22,9 @@ ignore = [
 # layering; not worth restructuring solely to satisfy import-order rules.
 "visualize_qtable.py" = ["E402"]
 "generate_report_charts.py" = ["E402"]
+"sumo/sumo_basepaper_comparison.py" = ["E402", "E702"]
+"research/study11_demand.py" = ["E741"]
+"research/tables/build.py" = ["E741"]
 
 [tool.black]
 line-length = 100

@@ -39,21 +39,26 @@ for p in (_BACKEND, _HERE):
 
 try:
     import libsumo
+
     sys.modules["traci"] = libsumo
 except ImportError:
     pass
-import traci  # noqa: E402
-from sumolib import checkBinary  # noqa: E402
+import importlib.util as _ilu
 
+import traci  # noqa: E402
 from generate_routes import generate_routes  # noqa: E402
 from sumo_adapter import SUMOAdapter  # noqa: E402
-import importlib.util as _ilu
-_spec = _ilu.spec_from_file_location("reactive_priority", os.path.join(_BACKEND, "controllers", "reactive_priority.py"))
-_rp = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_rp)
+from sumolib import checkBinary  # noqa: E402
+
+_spec = _ilu.spec_from_file_location(
+    "reactive_priority", os.path.join(_BACKEND, "controllers", "reactive_priority.py")
+)
+_rp = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_rp)
 ReactivePriorityController = _rp.ReactivePriorityController  # noqa: E402
-from rl.safety_shield import shield_emergency_action  # noqa: E402
-from rl.perception_aware_shield import PerceptionAwareShield  # noqa: E402
 from noise.noise_models import GPSNoise, NoiseConfig  # noqa: E402
+from rl.perception_aware_shield import PerceptionAwareShield  # noqa: E402
+from rl.safety_shield import shield_emergency_action  # noqa: E402
 
 DURATION = 600
 DECISION = 5
@@ -83,15 +88,26 @@ def switch_with_yellow(adapter, current_zone, target):
 def run_episode(kind, seed, p_misclass, sumo_bin, route_file):
     np.random.seed(seed)
     noise = GPSNoise(NoiseConfig(gps_misclass_prob=p_misclass))
-    traci.start([sumo_bin, "-n", os.path.join(_HERE, "intersection.net.xml"),
-                 "-r", route_file, "--no-warnings", "--no-step-log",
-                 "--time-to-teleport", "300", "--seed", str(seed)])
+    traci.start(
+        [
+            sumo_bin,
+            "-n",
+            os.path.join(_HERE, "intersection.net.xml"),
+            "-r",
+            route_file,
+            "--no-warnings",
+            "--no-step-log",
+            "--time-to-teleport",
+            "300",
+            "--seed",
+            str(seed),
+        ]
+    )
     adapter = SUMOAdapter(verify_links=True)
 
     reactive = ReactivePriorityController(phase_len=25)
     base_cycle = ReactivePriorityController(phase_len=25)  # no emergencies fed
-    pas = PerceptionAwareShield(assumed_misclass_prob=max(p_misclass, 0.05),
-                                advance_rate=0.0)
+    pas = PerceptionAwareShield(assumed_misclass_prob=max(p_misclass, 0.05), advance_rate=0.0)
     current_zone = 1
     adapter.set_signal(current_zone)
 
@@ -123,23 +139,21 @@ def run_episode(kind, seed, p_misclass, sumo_bin, route_file):
                 current_zone = switch_with_yellow(adapter, current_zone, target)
             if amb_present and t % DECISION == 0:
                 ticks_total += 1
-                ticks_ok += (current_zone == true_zone)
+                ticks_ok += current_zone == true_zone
         else:
             base_zone = base_cycle.decide(dt=1)
             if t % DECISION == 0:
                 raw = base_zone - 1
                 if amb_present:
-                    zone_for_shield = (reported if kind == "shield"
-                                       else pas.filter.map_zone()[0])
-                    enacted, _ = shield_emergency_action(
-                        raw, zone_for_shield, current_zone)
+                    zone_for_shield = reported if kind == "shield" else pas.filter.map_zone()[0]
+                    enacted, _ = shield_emergency_action(raw, zone_for_shield, current_zone)
                 else:
                     enacted = raw
                 target = enacted + 1 if enacted < 4 else current_zone
                 current_zone = switch_with_yellow(adapter, current_zone, target)
                 if amb_present:
                     ticks_total += 1
-                    ticks_ok += (current_zone == true_zone)
+                    ticks_ok += current_zone == true_zone
 
         if t % DECISION == 0:
             queue_sum += sum(adapter.get_queue_lengths().values())
@@ -148,30 +162,35 @@ def run_episode(kind, seed, p_misclass, sumo_bin, route_file):
 
     traci.close()
     acc = 100.0 * ticks_ok / ticks_total if ticks_total else float("nan")
-    return {"acc": acc, "amb_delay": peak_wait,
-            "stop": 1.0 if peak_wait > 0 else 0.0,
-            "queue": queue_sum / max(queue_n, 1)}
+    return {
+        "acc": acc,
+        "amb_delay": peak_wait,
+        "stop": 1.0 if peak_wait > 0 else 0.0,
+        "queue": queue_sum / max(queue_n, 1),
+    }
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=30)
     ap.add_argument("--probs", type=float, nargs="+", default=[0.0, 0.317])
-    ap.add_argument("--kinds", nargs="+",
-                    default=["reactive", "shield", "pas"])
+    ap.add_argument("--kinds", nargs="+", default=["reactive", "shield", "pas"])
     args = ap.parse_args()
     sumo_bin = checkBinary("sumo")
 
     all_res = {}
     for p in args.probs:
-        all_res[p] = {k: {m: [] for m in ("acc", "amb_delay", "stop", "queue")}
-                      for k in args.kinds}
+        all_res[p] = {k: {m: [] for m in ("acc", "amb_delay", "stop", "queue")} for k in args.kinds}
         for s in range(args.seeds):
             rf = os.path.join(_HERE, f"_bp_routes_{s}.rou.xml")
-            generate_routes(pattern="medium", duration=DURATION,
-                            ambulance_zone=(s % 4) + 1,
-                            ambulance_time=120 + 10 * (s % 20),
-                            seed=s, output_file=rf)
+            generate_routes(
+                pattern="medium",
+                duration=DURATION,
+                ambulance_zone=(s % 4) + 1,
+                ambulance_time=120 + 10 * (s % 20),
+                seed=s,
+                output_file=rf,
+            )
             for kind in args.kinds:
                 r = run_episode(kind, s, p, sumo_bin, rf)
                 for m, v in r.items():
@@ -179,20 +198,24 @@ def main():
             os.remove(rf)
 
         print(f"\n=== p = {p} ===")
-        print(f"{'controller':<10} {'acc %':>10} {'amb delay s':>12} "
-              f"{'stop %':>8} {'mean queue':>11}")
+        print(
+            f"{'controller':<10} {'acc %':>10} {'amb delay s':>12} "
+            f"{'stop %':>8} {'mean queue':>11}"
+        )
         for kind in args.kinds:
             r = all_res[p][kind]
-            print(f"{kind:<10} "
-                  f"{np.nanmean(r['acc']):>6.1f}±{np.nanstd(r['acc']):<4.1f}"
-                  f"{np.mean(r['amb_delay']):>9.2f} "
-                  f"{100*np.mean(r['stop']):>8.1f} "
-                  f"{np.mean(r['queue']):>11.1f}")
+            print(
+                f"{kind:<10} "
+                f"{np.nanmean(r['acc']):>6.1f}±{np.nanstd(r['acc']):<4.1f}"
+                f"{np.mean(r['amb_delay']):>9.2f} "
+                f"{100*np.mean(r['stop']):>8.1f} "
+                f"{np.mean(r['queue']):>11.1f}"
+            )
 
     try:
         from scipy import stats
-        pairs = [("reactive", "shield"), ("reactive", "pas"),
-                 ("shield", "pas")]
+
+        pairs = [("reactive", "shield"), ("reactive", "pas"), ("shield", "pas")]
         for p in args.probs:
             for a, b in pairs:
                 if a not in args.kinds or b not in args.kinds:
@@ -205,8 +228,10 @@ def main():
                     if len(x) < 5 or not np.any(x != y):
                         continue
                     w = stats.wilcoxon(x, y)
-                    print(f"p={p} {metric}: {a} {x.mean():.2f} vs "
-                          f"{b} {y.mean():.2f} (Wilcoxon p={w.pvalue:.2e})")
+                    print(
+                        f"p={p} {metric}: {a} {x.mean():.2f} vs "
+                        f"{b} {y.mean():.2f} (Wilcoxon p={w.pvalue:.2e})"
+                    )
     except ImportError:
         pass
 

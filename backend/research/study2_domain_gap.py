@@ -11,6 +11,7 @@ producing a full transfer matrix. The diagonal is in-domain performance,
 the off-diagonal is transfer, and the mixed row tests whether the gap is
 a property of the environments or simply of never having trained on both.
 """
+
 import json
 import os
 import sys
@@ -87,10 +88,13 @@ def main():
                     seed_means[m].append(float(np.nanmean(res[m])))
             matrix[key] = {m: summarise(seed_means[m]) for m in METRICS}
             per_seed[key] = seed_means
-            print(f"[{time.strftime('%H:%M:%S')}] {key:38s} "
-                  f"acc={matrix[key]['emerg_acc']['mean']:5.1f} "
-                  f"delay={matrix[key]['amb_delay']['mean']:6.2f} "
-                  f"(n={matrix[key]['emerg_acc']['n']} training seeds)", flush=True)
+            print(
+                f"[{time.strftime('%H:%M:%S')}] {key:38s} "
+                f"acc={matrix[key]['emerg_acc']['mean']:5.1f} "
+                f"delay={matrix[key]['amb_delay']['mean']:6.2f} "
+                f"(n={matrix[key]['emerg_acc']['n']} training seeds)",
+                flush=True,
+            )
 
     # The headline question: does the same agent, trained in one
     # environment, lose accuracy when moved to the other — and does

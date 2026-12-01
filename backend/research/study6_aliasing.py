@@ -24,6 +24,7 @@ Both are reported alongside the occupancy statistics of the table (how
 many of the 4320 states are ever visited at all), which addresses the
 separate question of whether the state space is the right size.
 """
+
 import json
 import os
 import sys
@@ -55,17 +56,19 @@ def collect(policy_for_rollout, n_episodes=N_EPISODES):
     extractor = StateFeatureExtractor()
 
     def recording_policy(ctx):
-        samples.append((
-            int(ctx["state"]),
-            extractor.extract(
-                emergency_active=ctx["emergency_active"],
-                ambulance_zone=ctx["ambulance_zone"],
-                active_signal=ctx["active_signal"],
-                queue_lengths=ctx["queue_lengths"],
-                emergency_eta=ctx["emergency_eta"],
-                distance=ctx["distance"],
-            ),
-        ))
+        samples.append(
+            (
+                int(ctx["state"]),
+                extractor.extract(
+                    emergency_active=ctx["emergency_active"],
+                    ambulance_zone=ctx["ambulance_zone"],
+                    active_signal=ctx["active_signal"],
+                    queue_lengths=ctx["queue_lengths"],
+                    emergency_eta=ctx["emergency_eta"],
+                    distance=ctx["distance"],
+                ),
+            )
+        )
         return policy_for_rollout(ctx)
 
     for s in range(3000, 3000 + n_episodes):
@@ -125,8 +128,9 @@ def main():
         "state_occupancy_pct": round(100.0 * visited / N_STATES, 2),
         "aliasing_rate_pct": round(100.0 * disagreements / max(total, 1), 2),
         "cells_with_conflicting_actions": multi_action_cells,
-        "cells_with_conflicting_actions_pct": round(100.0 * multi_action_cells /
-                                                    max(visited, 1), 2),
+        "cells_with_conflicting_actions_pct": round(
+            100.0 * multi_action_cells / max(visited, 1), 2
+        ),
         "mean_within_cell_maxQ_std": float(np.mean(spreads)) if spreads else 0.0,
         "median_within_cell_maxQ_std": float(np.median(spreads)) if spreads else 0.0,
         "global_maxQ_std": float(np.std(maxq, ddof=1)),

@@ -7,6 +7,7 @@ reports a misplaced \noalign. Substituting the row bodies textually
 before compilation avoids the problem entirely and has the side benefit
 that the compiled source is a single auditable file.
 """
+
 import os
 import re
 import subprocess
@@ -29,8 +30,12 @@ out = os.path.join(HERE, "paper_build.tex")
 open(out, "w").write(src)
 
 for _ in range(2):
-    subprocess.run(["pdflatex", "-interaction=nonstopmode", "paper_build.tex"],
-                   cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(
+        ["pdflatex", "-interaction=nonstopmode", "paper_build.tex"],
+        cwd=HERE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 log = open(os.path.join(HERE, "paper_build.log")).read()
 errors = [l for l in log.splitlines() if l.startswith("!")]
 print(f"LaTeX errors: {len(errors)}")

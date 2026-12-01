@@ -19,6 +19,7 @@ attribution ranking and the true single-feature ablation effect, which is
 the ground truth this can be checked against for a 19-feature model
 because all 19 single-feature ablations are cheap to enumerate exactly.
 """
+
 import json
 import os
 import sys
@@ -51,14 +52,16 @@ def collect_states(n_episodes=N_EPISODES):
     out = []
 
     def rec(ctx):
-        out.append(ext.extract(
-            emergency_active=ctx["emergency_active"],
-            ambulance_zone=ctx["ambulance_zone"],
-            active_signal=ctx["active_signal"],
-            queue_lengths=ctx["queue_lengths"],
-            emergency_eta=ctx["emergency_eta"],
-            distance=ctx["distance"],
-        ))
+        out.append(
+            ext.extract(
+                emergency_active=ctx["emergency_active"],
+                ambulance_zone=ctx["ambulance_zone"],
+                active_signal=ctx["active_signal"],
+                queue_lengths=ctx["queue_lengths"],
+                emergency_eta=ctx["emergency_eta"],
+                distance=ctx["distance"],
+            )
+        )
         return base(ctx)
 
     for s in range(4000, 4000 + n_episodes):
@@ -142,19 +145,19 @@ def main():
         "deletion_curve_random_order_mean": rand_curve.tolist(),
         "normalised_area_between_curves": abpc,
         "top5_features_by_saliency": [
-            StateFeatureExtractor().get_feature_names()[i]
-            for i in np.argsort(-mean_saliency)[:5]
+            StateFeatureExtractor().get_feature_names()[i] for i in np.argsort(-mean_saliency)[:5]
         ],
         "top5_features_by_true_ablation": [
-            StateFeatureExtractor().get_feature_names()[i]
-            for i in np.argsort(-true_effect)[:5]
+            StateFeatureExtractor().get_feature_names()[i] for i in np.argsort(-true_effect)[:5]
         ],
         "wall_clock_s": round(time.time() - t0, 1),
     }
     with open(os.path.join(RES, "study8_explainability.json"), "w") as f:
         json.dump(out, f, indent=2)
-    print(json.dumps({k: v for k, v in out.items()
-                      if not k.startswith("deletion_curve")}, indent=2), flush=True)
+    print(
+        json.dumps({k: v for k, v in out.items() if not k.startswith("deletion_curve")}, indent=2),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

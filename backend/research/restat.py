@@ -17,6 +17,7 @@ tests are recomputed from the same numbers the original run produced.
 That is the practical argument for always storing raw data, and it is
 why these files do so.
 """
+
 import json
 import os
 import sys
@@ -36,9 +37,13 @@ def restat_flagship():
     ref = "DQN + Shield"
     fams = {}
     for metric in ("emerg_acc", "amb_delay"):
-        comps = [c for label in raw if label != ref and label not in oracles
-                 for c in [compare(ref, raw[ref][metric], label, raw[label][metric], metric)]
-                 if c]
+        comps = [
+            c
+            for label in raw
+            if label != ref and label not in oracles
+            for c in [compare(ref, raw[ref][metric], label, raw[label][metric], metric)]
+            if c
+        ]
         fams[metric] = family(comps, method="holm")
     d["confirmatory_family"] = fams
     d["restat"] = "recomputed with corrected degenerate-comparison handling"
@@ -55,10 +60,19 @@ def restat_shield():
     for label in labels:
         if label == "DQN":
             continue
-        for metric, bucket in (("avg_queue", cong), ("reward", cong),
-                               ("emerg_acc", emer), ("amb_delay", emer)):
-            c = compare("DQN + Shield", raw["DQN + Shield"][metric],
-                        f"{label} + Shield", raw[f"{label} + Shield"][metric], metric)
+        for metric, bucket in (
+            ("avg_queue", cong),
+            ("reward", cong),
+            ("emerg_acc", emer),
+            ("amb_delay", emer),
+        ):
+            c = compare(
+                "DQN + Shield",
+                raw["DQN + Shield"][metric],
+                f"{label} + Shield",
+                raw[f"{label} + Shield"][metric],
+                metric,
+            )
             if c:
                 bucket.append(c)
     d["shielded_congestion_family_holm"] = family(cong, method="holm")
@@ -77,9 +91,13 @@ def restat_noise():
     comps = []
     for regime in regimes:
         for label in controllers:
-            c = compare(f"clean|{label}", raw[f"clean|{label}"]["emerg_acc"],
-                        f"{regime}|{label}", raw[f"{regime}|{label}"]["emerg_acc"],
-                        "emerg_acc")
+            c = compare(
+                f"clean|{label}",
+                raw[f"clean|{label}"]["emerg_acc"],
+                f"{regime}|{label}",
+                raw[f"{regime}|{label}"]["emerg_acc"],
+                "emerg_acc",
+            )
             if c:
                 comps.append(c)
     d["degradation_family_bh"] = family(comps, method="bh")

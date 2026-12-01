@@ -16,6 +16,7 @@ variance, not about environment fidelity). Levene's and Bartlett's tests
 are reported on the cross-seed spread, alongside the usual paired
 comparison of central tendency.
 """
+
 import json
 import os
 import sys
@@ -36,9 +37,38 @@ from rl.state_features import StateFeatureExtractor  # noqa: E402
 RES = os.path.join(_BACKEND, "research", "results")
 os.makedirs(RES, exist_ok=True)
 
-TRAIN_SEEDS = [42, 1337, 7777, 2024, 9999, 101, 202, 303, 404, 505,
-               606, 707, 808, 909, 111, 222, 333, 444, 555, 666,
-               777, 888, 999, 1212, 2323, 3434, 4545, 5656, 6767, 7878]
+TRAIN_SEEDS = [
+    42,
+    1337,
+    7777,
+    2024,
+    9999,
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    111,
+    222,
+    333,
+    444,
+    555,
+    666,
+    777,
+    888,
+    999,
+    1212,
+    2323,
+    3434,
+    4545,
+    5656,
+    6767,
+    7878,
+]
 EVAL_SEEDS = list(range(2000, 2015))
 EPISODES = 300
 METRICS = ["reward", "emerg_acc", "amb_delay", "avg_queue"]
@@ -52,8 +82,7 @@ def evaluate(agent):
 
 def main():
     t0 = time.time()
-    arms = {"baseline": dict(dueling=False, per=False),
-            "dueling_per": dict(dueling=True, per=True)}
+    arms = {"baseline": dict(dueling=False, per=False), "dueling_per": dict(dueling=True, per=True)}
     results = {a: {m: [] for m in METRICS} for a in arms}
 
     for i, seed in enumerate(TRAIN_SEEDS):
@@ -62,11 +91,14 @@ def main():
             r = evaluate(agent)
             for m in METRICS:
                 results[arm][m].append(r[m])
-        print(f"[{time.strftime('%H:%M:%S')}] seed {seed} ({i+1}/{len(TRAIN_SEEDS)}) "
-              f"base R={results['baseline']['reward'][-1]:8.1f} "
-              f"acc={results['baseline']['emerg_acc'][-1]:5.1f} | "
-              f"D+PER R={results['dueling_per']['reward'][-1]:8.1f} "
-              f"acc={results['dueling_per']['emerg_acc'][-1]:5.1f}", flush=True)
+        print(
+            f"[{time.strftime('%H:%M:%S')}] seed {seed} ({i+1}/{len(TRAIN_SEEDS)}) "
+            f"base R={results['baseline']['reward'][-1]:8.1f} "
+            f"acc={results['baseline']['emerg_acc'][-1]:5.1f} | "
+            f"D+PER R={results['dueling_per']['reward'][-1]:8.1f} "
+            f"acc={results['dueling_per']['emerg_acc'][-1]:5.1f}",
+            flush=True,
+        )
 
     variance_tests = {}
     for m in METRICS:
@@ -79,15 +111,18 @@ def main():
         variance_tests[m] = {
             "std_baseline": float(np.std(a, ddof=1)),
             "std_dueling_per": float(np.std(b, ddof=1)),
-            "variance_ratio_baseline_over_variant": float(np.var(a, ddof=1) /
-                                                          max(np.var(b, ddof=1), 1e-9)),
+            "variance_ratio_baseline_over_variant": float(
+                np.var(a, ddof=1) / max(np.var(b, ddof=1), 1e-9)
+            ),
             "levene_p": float(lev_p),
             "bartlett_p": float(bar_p),
             "n": int(a.size),
         }
 
-    comps = [compare("baseline", results["baseline"][m],
-                     "dueling_per", results["dueling_per"][m], m) for m in METRICS]
+    comps = [
+        compare("baseline", results["baseline"][m], "dueling_per", results["dueling_per"][m], m)
+        for m in METRICS
+    ]
 
     out = {
         "study": "dueling_per_30seed",

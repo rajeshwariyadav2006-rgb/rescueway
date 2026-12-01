@@ -14,6 +14,7 @@ filename, and a manifest records the wall-clock cost and final training
 reward of each run so that no result in the paper can be traced to a run
 that is not on disk.
 """
+
 import json
 import os
 import sys
@@ -71,14 +72,16 @@ def main():
             "seed": seed,
             "path": os.path.relpath(path, _BACKEND),
             "episodes": len(curve),
-            "final_reward_last10pct": float(np.mean(curve[-max(1, len(curve) // 10):])),
+            "final_reward_last10pct": float(np.mean(curve[-max(1, len(curve) // 10) :])),
             "wall_clock_s": round(time.time() - t0, 1),
         }
         manifest.append(entry)
         with open(os.path.join(OUT, "manifest.json"), "w") as f:
             json.dump(manifest, f, indent=2)
-        log(f"  saved {entry['path']}  R={entry['final_reward_last10pct']:.1f}  "
-            f"({entry['wall_clock_s']}s)")
+        log(
+            f"  saved {entry['path']}  R={entry['final_reward_last10pct']:.1f}  "
+            f"({entry['wall_clock_s']}s)"
+        )
 
     # ── tabular ──────────────────────────────────────────────────────
     log(f"TABULAR / simple  ({len(SEEDS_CHEAP)} seeds x {TAB_SIMPLE_EPISODES} ep)")
@@ -109,8 +112,9 @@ def main():
         p = os.path.join(OUT, f"tab_mixed_{s}.npy")
         if already(p):
             continue
-        q, curve = train_tabular("simple", episodes=TAB_SUMO_EPISODES, seed=s,
-                                 mixed=True, progress=50)
+        q, curve = train_tabular(
+            "simple", episodes=TAB_SUMO_EPISODES, seed=s, mixed=True, progress=50
+        )
         np.save(p, q)
         np.save(os.path.join(OUT, f"curve_tab_mixed_{s}.npy"), np.array(curve))
         record("tabular", "mixed", s, p, curve, t0)
@@ -144,8 +148,9 @@ def main():
         p = os.path.join(OUT, f"dqn_mixed_{s}.pt")
         if already(p):
             continue
-        agent, curve = train_dqn("simple", episodes=DQN_SUMO_EPISODES, seed=s,
-                                 mixed=True, progress=50)
+        agent, curve = train_dqn(
+            "simple", episodes=DQN_SUMO_EPISODES, seed=s, mixed=True, progress=50
+        )
         agent.save(p)
         np.save(os.path.join(OUT, f"curve_dqn_mixed_{s}.npy"), np.array(curve))
         record("dqn", "mixed", s, p, curve, t0)

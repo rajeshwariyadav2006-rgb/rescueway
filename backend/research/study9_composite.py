@@ -19,6 +19,7 @@ survives an arbitrary weighting is a conclusion about the controllers; a
 conclusion that only survives the authors' own weighting is a conclusion
 about the authors.
 """
+
 import json
 import os
 import sys
@@ -75,7 +76,7 @@ def main():
 
     rng = np.random.default_rng(0)
     W = rng.dirichlet(np.ones(len(metrics)), size=N_DRAWS)
-    scores = M @ W.T                       # controllers x draws
+    scores = M @ W.T  # controllers x draws
     winners = np.argmax(scores, axis=0)
     win_counts = Counter(labels[i] for i in winners)
 

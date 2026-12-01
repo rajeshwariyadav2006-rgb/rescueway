@@ -4,6 +4,7 @@ this package reports the same battery: Shapiro-Wilk-gated primary test,
 Cohen's d, achieved power, and Holm-Bonferroni family-wise correction
 within each confirmatory family.
 """
+
 import os
 import sys
 
@@ -23,8 +24,11 @@ def summarise(values):
     v = np.array([x for x in values if not np.isnan(x)], dtype=float)
     if v.size == 0:
         return {"mean": float("nan"), "std": float("nan"), "n": 0}
-    return {"mean": float(np.mean(v)), "std": float(np.std(v, ddof=1)) if v.size > 1 else 0.0,
-            "n": int(v.size)}
+    return {
+        "mean": float(np.mean(v)),
+        "std": float(np.std(v, ddof=1)) if v.size > 1 else 0.0,
+        "n": int(v.size),
+    }
 
 
 def family(comparisons, method="holm", alpha=0.05):

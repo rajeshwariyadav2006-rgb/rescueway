@@ -7,6 +7,7 @@ script defines that macro from the JSON. If a study is re-run, the paper
 changes with it, and a number that appears in the paper but not in a
 result file cannot exist.
 """
+
 import json
 import os
 import re
@@ -40,10 +41,16 @@ d = load("study1_flagship.json")
 if d:
     s = d["summary"]
     mac("Nseeds", d["n_seeds"])
-    for key, tag in [("DQN + Shield", "DQNshield"), ("DQN (raw)", "DQNraw"),
-                     ("Q-Learning (raw)", "Qraw"), ("Rule-Based (oracle)", "Oracle"),
-                     ("Max-Pressure [external]", "MP"), ("SOTL [external]", "SOTL"),
-                     ("Webster [fixed-time]", "Webster"), ("Fixed-Timer", "Fixed")]:
+    for key, tag in [
+        ("DQN + Shield", "DQNshield"),
+        ("DQN (raw)", "DQNraw"),
+        ("Q-Learning (raw)", "Qraw"),
+        ("Rule-Based (oracle)", "Oracle"),
+        ("Max-Pressure [external]", "MP"),
+        ("SOTL [external]", "SOTL"),
+        ("Webster [fixed-time]", "Webster"),
+        ("Fixed-Timer", "Fixed"),
+    ]:
         if key in s:
             mac(f"{tag}acc", f(s[key]["emerg_acc"]["mean"]))
             mac(f"{tag}delay", f(s[key]["amb_delay"]["mean"], 2))
@@ -54,10 +61,14 @@ if d:
 d = load("study3_shield.json")
 if d:
     s = d["summary"]
-    for key, tag in [("DQN + Shield", "shDQN"), ("Random + Shield", "shRandom"),
-                     ("Max-Pressure + Shield", "shMP"), ("Webster + Shield", "shWebster"),
-                     ("Q-Learning + Shield", "shQ"),
-                     ("Fixed-Timer + Shield", "shFixed")]:
+    for key, tag in [
+        ("DQN + Shield", "shDQN"),
+        ("Random + Shield", "shRandom"),
+        ("Max-Pressure + Shield", "shMP"),
+        ("Webster + Shield", "shWebster"),
+        ("Q-Learning + Shield", "shQ"),
+        ("Fixed-Timer + Shield", "shFixed"),
+    ]:
         if key in s:
             mac(f"{tag}override", f(s[key]["shield_rate"]["mean"]))
             mac(f"{tag}queue", f(s[key]["avg_queue"]["mean"]))
@@ -75,11 +86,13 @@ if d:
         if v.get("paired"):
             mac(f"gap{tag}P", f(v["paired"]["primary"]["p_value"], 3))
     m = d["matrix"]
-    for k, tag in [("dqn|train=mixed|eval=sumo", "dqnMixedSumo"),
-                   ("dqn|train=sumo|eval=simple", "dqnSumoSimple"),
-                   ("tabular|train=simple|eval=sumo", "tabSimpleSumo"),
-                   ("tabular|train=sumo|eval=sumo", "tabSumoSumo"),
-                   ("tabular|train=simple|eval=simple", "tabSimpleSimple")]:
+    for k, tag in [
+        ("dqn|train=mixed|eval=sumo", "dqnMixedSumo"),
+        ("dqn|train=sumo|eval=simple", "dqnSumoSimple"),
+        ("tabular|train=simple|eval=sumo", "tabSimpleSumo"),
+        ("tabular|train=sumo|eval=sumo", "tabSumoSumo"),
+        ("tabular|train=simple|eval=simple", "tabSimpleSimple"),
+    ]:
         if k in m:
             mac(f"{tag}acc", f(m[k]["emerg_acc"]["mean"]))
 

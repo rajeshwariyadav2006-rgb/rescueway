@@ -27,6 +27,7 @@ Metric definitions (single source of truth for the revised paper):
   shield_rate     fraction of emergency ticks on which the shield had to
                   override the wrapped policy (0 when unshielded)
 """
+
 import os
 import random
 import sys
@@ -40,7 +41,6 @@ _SUMO_DIR = os.path.join(_BACKEND, "sumo")
 if _SUMO_DIR not in sys.path:
     sys.path.insert(0, _SUMO_DIR)
 
-from rl.ambulance_delay import estimate_clearance  # noqa: E402
 from rl.emergency_scoring import is_emergency_action_correct  # noqa: E402
 from rl.environment import TrafficEnv  # noqa: E402
 from rl.safety_shield import shield_emergency_action  # noqa: E402
@@ -133,8 +133,16 @@ def run_simple_episode(policy, seed, shield=False, patterns=None, max_steps=30):
 # ────────────────────────────── SUMO env ─────────────────────────────
 
 
-def run_sumo_episode(policy, seed, shield=False, pattern="medium", duration=300,
-                     ambulance_prob=1.0, discrete=True, zone_noise=None):
+def run_sumo_episode(
+    policy,
+    seed,
+    shield=False,
+    pattern="medium",
+    duration=300,
+    ambulance_prob=1.0,
+    discrete=True,
+    zone_noise=None,
+):
     """
     Run one episode of the microscopic SUMO/TraCI environment.
 

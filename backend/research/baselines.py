@@ -33,6 +33,7 @@ Neither controller is ambulance-aware, exactly as published. That is the
 point: they are the "what does a traffic engineer already have" reference
 that a learned emergency-preemption policy must beat on its own terms.
 """
+
 from controllers.base import BaseController
 
 ZONES = [1, 2, 3, 4]
@@ -43,10 +44,10 @@ class SOTLController(BaseController):
 
     def __init__(self, theta=45.0, phi_min=2, omega=3, mu=3):
         super().__init__(name="SOTL")
-        self.theta = theta          # demand-integral switching threshold
-        self.phi_min = phi_min      # minimum green, in decision steps
-        self.omega = omega          # platoon-protection window (vehicles)
-        self.mu = mu                # max platoon size protected
+        self.theta = theta  # demand-integral switching threshold
+        self.phi_min = phi_min  # minimum green, in decision steps
+        self.omega = omega  # platoon-protection window (vehicles)
+        self.mu = mu  # max platoon size protected
         self.kappa = {z: 0.0 for z in ZONES}
         self.steps_on_current = 0
 
@@ -131,7 +132,7 @@ class WebsterController(BaseController):
     #  fixed VEHICLE_CLEARANCE_RATE of 5 vehicles per one-second step.
     SATURATION = {"sumo": 0.5, "simple": 5.0}
     GREEN_STEP = {"sumo": 5.0, "simple": 1.0}
-    LOST_TIME_PER_PHASE = 3.0    # yellow + all-red, seconds
+    LOST_TIME_PER_PHASE = 3.0  # yellow + all-red, seconds
 
     #  Design demand in veh/s per approach. The simplified environment's
     #  rates come from traffic/simulator.py; the SUMO rates come from
@@ -165,7 +166,7 @@ class WebsterController(BaseController):
         saturation = self.SATURATION[self.env_kind]
         step_s = self.GREEN_STEP[self.env_kind]
         y = {z: flows[z] / saturation for z in ZONES}
-        Y = min(sum(y.values()), 0.90)   # Webster's C diverges as Y -> 1
+        Y = min(sum(y.values()), 0.90)  # Webster's C diverges as Y -> 1
         L = self.LOST_TIME_PER_PHASE * len(ZONES)
         cycle = (1.5 * L + 5.0) / (1.0 - Y)
         effective_green = max(cycle - L, len(ZONES) * step_s)
