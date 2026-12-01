@@ -52,10 +52,47 @@ docker compose up --build
 See [`DEPLOYMENT.md`](DEPLOYMENT.md) for configuration, security posture, and what has and
 hasn't been verified about the container images.
 
-**Local (no Docker):**
-```bash
-cd backend && pip install -r requirements-dev.txt && uvicorn main:app --reload --port 8000
-cd frontend && npm install && npm run dev
+**Local (no Docker, Windows / PowerShell):**
+
+Requirements: Python 3.13 and Node.js 18+.
+
+First time only (setup):
+```powershell
+# Backend
+cd backend
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+cd ..
+
+# Frontend
+cd frontend
+npm install
+cd ..
+```
+
+Every time (start), in two PowerShell windows opened in the project root:
+```powershell
+# Window 1: backend
+cd backend
+.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
+```
+```powershell
+# Window 2: frontend
+cd frontend
+npm run dev
+```
+Then open **http://localhost:5173**. Press `Ctrl+C` in each window to stop.
+
+Optional one-click launcher: save this as `start_rescueway.bat` in the project root and
+double-click it. It starts both servers and opens the browser.
+```bat
+@echo off
+start "RescueWay Backend" cmd /k "cd /d "%~dp0backend" && .venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000"
+timeout /t 5 >nul
+start "RescueWay Frontend" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+timeout /t 5 >nul
+start http://localhost:5173
 ```
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full local setup, linting, and test commands.
 
